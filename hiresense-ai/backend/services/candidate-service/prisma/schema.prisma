@@ -1,0 +1,173 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum CandidateSource {
+  UPLOAD
+  REFERRAL
+  PORTAL
+}
+
+enum StorageProvider {
+  LOCAL
+  S3
+  CLOUDINARY
+}
+
+enum ParsingStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum ApplicationStatus {
+  APPLIED
+  SCREENING
+  SHORTLISTED
+  INTERVIEWING
+  OFFER
+  REJECTED
+  HIRED
+}
+
+model Candidate {
+  id                   String          @id @default(uuid()) @db.Uuid
+  companyId            String          @map("company_id") @db.Uuid
+  userId               String?         @map("user_id") @db.Uuid
+  fullName             String          @map("full_name")
+  email                String
+  phone                String?
+  location             String?
+  linkedinUrl          String?         @map("linkedin_url")
+  githubUrl            String?         @map("github_url")
+  portfolioUrl         String?         @map("portfolio_url")
+  totalExperienceYears Float?          @map("total_experience_years")
+  currentTitle         String?         @map("current_title")
+  source               CandidateSource @default(UPLOAD)
+  deletedAt            DateTime?       @map("deleted_at")
+  createdAt            DateTime        @default(now()) @map("created_at")
+  updatedAt            DateTime        @updatedAt @map("updated_at")
+
+  resumes      Resume[]
+  applications Application[]
+  activities   CandidateActivity[]
+
+  @@unique([companyId, email])
+  @@index([companyId, createdAt])
+  @@index([userId])
+  @@map("candidates")
+}
+
+model CandidatePortalProfile {
+  id                   String          @id @default(uuid()) @db.Uuid
+  userId               String          @unique @map("user_id") @db.Uuid
+  email                String
+  fullName             String          @map("full_name")
+  phone                String?
+  location             String?
+  currentTitle         String?         @map("current_title")
+  totalExperienceYears Float?          @map("total_experience_years")
+  linkedinUrl          String?         @map("linkedin_url")
+  githubUrl            String?         @map("github_url")
+  portfolioUrl         String?         @map("portfolio_url")
+  latestResumeId       String?         @map("latest_resume_id") @db.Uuid
+  originalFileName     String?         @map("original_file_name")
+  mimeType             String?         @map("mime_type")
+  fileSizeBytes        Int?            @map("file_size_bytes")
+  storageProvider      StorageProvider? @map("storage_provider")
+  storageKey           String?         @map("storage_key")
+  fileUrl              String?         @map("file_url")
+  checksumSha256       String?         @map("checksum_sha256")
+  parsingStatus        ParsingStatus   @default(PENDING) @map("parsing_status")
+  extractionMethod     String?         @map("extraction_method")
+  rawOcrText           String?         @map("raw_ocr_text")
+  aiSummary            String?         @map("ai_summary")
+  extractedProfile     Json?           @map("extracted_profile")
+  createdAt            DateTime        @default(now()) @map("created_at")
+  updatedAt            DateTime        @updatedAt @map("updated_at")
+
+  @@index([email])
+  @@map("candidate_portal_profiles")
+}
+
+model Resume {
+  id               String          @id @default(uuid()) @db.Uuid
+  companyId        String          @map("company_id") @db.Uuid
+  candidateId      String          @map("candidate_id") @db.Uuid
+  originalFileName String          @map("original_file_name")
+  mimeType         String          @map("mime_type")
+  fileSizeBytes    Int             @map("file_size_bytes")
+  storageProvider  StorageProvider @default(LOCAL) @map("storage_provider")
+  storageKey       String          @map("storage_key")
+  fileUrl          String          @map("file_url")
+  checksumSha256   String          @map("checksum_sha256")
+  parsingStatus    ParsingStatus   @default(PENDING) @map("parsing_status")
+  createdAt        DateTime        @default(now()) @map("created_at")
+  updatedAt        DateTime        @updatedAt @map("updated_at")
+
+  candidate    Candidate     @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  applications Application[]
+
+  @@index([companyId, candidateId])
+  @@map("resumes")
+}
+
+model Application {
+  id               String            @id @default(uuid()) @db.Uuid
+  companyId        String            @map("company_id") @db.Uuid
+  jobId            String            @map("job_id") @db.Uuid
+  candidateId      String            @map("candidate_id") @db.Uuid
+  resumeId         String?           @map("resume_id") @db.Uuid
+  status           ApplicationStatus @default(APPLIED)
+  aiMatchScore     Float?            @map("ai_match_score")
+  recruiterNotes   String?           @map("recruiter_notes")
+  reviewedByUserId String?           @map("reviewed_by_user_id") @db.Uuid
+  createdAt        DateTime          @default(now()) @map("created_at")
+  updatedAt        DateTime          @updatedAt @map("updated_at")
+
+  candidate     Candidate                 @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  resume        Resume?                   @relation(fields: [resumeId], references: [id], onDelete: SetNull)
+  statusHistory ApplicationStatusHistory[]
+
+  @@unique([jobId, candidateId])
+  @@index([companyId, jobId, status])
+  @@map("applications")
+}
+
+model ApplicationStatusHistory {
+  id              String             @id @default(uuid()) @db.Uuid
+  companyId       String             @map("company_id") @db.Uuid
+  applicationId   String             @map("application_id") @db.Uuid
+  fromStatus      ApplicationStatus? @map("from_status")
+  toStatus        ApplicationStatus  @map("to_status")
+  changedByUserId String             @map("changed_by_user_id") @db.Uuid
+  reason          String?
+  createdAt       DateTime           @default(now()) @map("created_at")
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@index([applicationId])
+  @@map("application_status_history")
+}
+
+model CandidateActivity {
+  id          String   @id @default(uuid()) @db.Uuid
+  companyId   String   @map("company_id") @db.Uuid
+  candidateId String   @map("candidate_id") @db.Uuid
+  actorUserId String?  @map("actor_user_id") @db.Uuid
+  actionType  String   @map("action_type")
+  metadata    Json?
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  candidate Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+
+  @@index([companyId, candidateId])
+  @@map("candidate_activity")
+}

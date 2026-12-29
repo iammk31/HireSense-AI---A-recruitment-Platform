@@ -1,0 +1,28 @@
+{
+  "name": "ai-resume-service",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "prisma:generate": "node ../../../scripts/run-prisma.mjs ai ai_resume_schema generate",
+    "prisma:validate": "node ../../../scripts/run-prisma.mjs ai ai_resume_schema validate",
+    "prisma:migrate": "node ../../../scripts/run-prisma.mjs ai ai_resume_schema migrate deploy",
+    "prisma:push": "node ../../../scripts/run-prisma.mjs ai ai_resume_schema db push",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.734.0",
+    "@hiresense/ai-shared": "*",
+    "@hiresense/backend-shared": "*",
+    "@prisma/client": "^6.3.1",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "prisma": "^6.3.1"
+  }
+}

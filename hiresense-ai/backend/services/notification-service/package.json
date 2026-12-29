@@ -1,0 +1,30 @@
+{
+  "name": "notification-service",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "prisma:generate": "node ../../../scripts/run-prisma.mjs backend notification_schema generate",
+    "prisma:validate": "node ../../../scripts/run-prisma.mjs backend notification_schema validate",
+    "prisma:migrate": "node ../../../scripts/run-prisma.mjs backend notification_schema migrate deploy",
+    "prisma:push": "node ../../../scripts/run-prisma.mjs backend notification_schema db push",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@hiresense/backend-shared": "*",
+    "@prisma/client": "^6.3.1",
+    "@socket.io/redis-adapter": "^8.3.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "nodemailer": "^6.10.0",
+    "socket.io": "^4.8.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "prisma": "^6.3.1"
+  }
+}

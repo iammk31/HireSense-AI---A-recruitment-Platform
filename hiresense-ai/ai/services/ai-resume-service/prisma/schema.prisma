@@ -1,0 +1,145 @@
+generator client {
+  provider        = "prisma-client-js"
+  output          = "../src/generated/prisma"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [vector(schema: "public")]
+}
+
+enum AiJobStatus {
+  QUEUED
+  EXTRACTING
+  EMBEDDING
+  MATCHING
+  COMPLETED
+  FAILED
+}
+
+enum SkillCategory {
+  TECHNICAL
+  SOFT
+  TOOL
+  DOMAIN
+}
+
+enum EmbeddingSection {
+  SUMMARY
+  EXPERIENCE
+  SKILLS
+  PROJECTS
+  EDUCATION
+  FULL
+}
+
+model AiProcessingJob {
+  id               String      @id @default(uuid()) @db.Uuid
+  companyId        String      @map("company_id") @db.Uuid
+  resumeId         String      @map("resume_id") @db.Uuid
+  jobId            String?     @map("job_id") @db.Uuid
+  bullJobId        String?     @unique @map("bull_job_id")
+  idempotencyKey   String      @unique @map("idempotency_key")
+  status           AiJobStatus @default(QUEUED)
+  attempts         Int         @default(0)
+  errorMessage     String?     @map("error_message")
+  processingTimeMs Int?        @map("processing_time_ms")
+  createdAt        DateTime    @default(now()) @map("created_at")
+  updatedAt        DateTime    @updatedAt @map("updated_at")
+
+  @@index([companyId, jobId, status])
+  @@index([resumeId])
+  @@map("ai_processing_jobs")
+}
+
+model ResumeAnalysis {
+  id                String   @id @default(uuid()) @db.Uuid
+  companyId         String   @map("company_id") @db.Uuid
+  resumeId          String   @unique @map("resume_id") @db.Uuid
+  candidateId       String   @map("candidate_id") @db.Uuid
+  rawTextHash       String   @map("raw_text_hash")
+  rawText           String?  @map("raw_text")
+  extractionMethod  String?  @map("extraction_method")
+  structuredProfile Json     @map("structured_profile")
+  aiSummary         String   @map("ai_summary")
+  modelUsed         String   @map("model_used")
+  promptVersion     String   @default("v1") @map("prompt_version")
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  skills ExtractedSkill[]
+
+  @@index([companyId, candidateId])
+  @@map("resume_analysis")
+}
+
+model ExtractedSkill {
+  id              String        @id @default(uuid()) @db.Uuid
+  companyId       String        @map("company_id") @db.Uuid
+  analysisId      String        @map("analysis_id") @db.Uuid
+  skillName       String        @map("skill_name")
+  normalizedName  String        @map("normalized_name")
+  category        SkillCategory @default(TECHNICAL)
+  proficiencyHint String?       @map("proficiency_hint")
+  yearsUsed       Float?        @map("years_used")
+  createdAt       DateTime      @default(now()) @map("created_at")
+
+  analysis ResumeAnalysis @relation(fields: [analysisId], references: [id], onDelete: Cascade)
+
+  @@index([analysisId])
+  @@index([companyId, normalizedName])
+  @@map("extracted_skills")
+}
+
+model ResumeEmbedding {
+  id          String                       @id @default(uuid()) @db.Uuid
+  companyId   String                       @map("company_id") @db.Uuid
+  resumeId    String                       @map("resume_id") @db.Uuid
+  candidateId String                       @map("candidate_id") @db.Uuid
+  chunkIndex  Int                          @map("chunk_index")
+  sectionType EmbeddingSection             @default(FULL) @map("section_type")
+  chunkText   String                       @map("chunk_text")
+  embedding   Unsupported("public.vector(1536)")?
+  createdAt   DateTime                     @default(now()) @map("created_at")
+
+  @@index([companyId, candidateId])
+  @@index([resumeId])
+  @@map("resume_embeddings")
+}
+
+model JobEmbedding {
+  id          String                       @id @default(uuid()) @db.Uuid
+  companyId   String                       @map("company_id") @db.Uuid
+  jobId       String                       @unique @map("job_id") @db.Uuid
+  contentText String                       @map("content_text")
+  embedding   Unsupported("public.vector(1536)")?
+  createdAt   DateTime                     @default(now()) @map("created_at")
+  updatedAt   DateTime                     @updatedAt @map("updated_at")
+
+  @@index([companyId])
+  @@map("job_embeddings")
+}
+
+model JobMatchResult {
+  id                   String   @id @default(uuid()) @db.Uuid
+  companyId            String   @map("company_id") @db.Uuid
+  jobId                String   @map("job_id") @db.Uuid
+  candidateId          String   @map("candidate_id") @db.Uuid
+  resumeId             String   @map("resume_id") @db.Uuid
+  overallScore         Float    @map("overall_score")
+  semanticSimilarity   Float    @map("semantic_similarity")
+  skillMatchScore      Float    @map("skill_match_score")
+  experienceMatchScore Float    @map("experience_match_score")
+  matchedSkills        Json     @map("matched_skills")
+  missingSkills        Json     @map("missing_skills")
+  explanation          String
+  evidenceSnippets     Json     @map("evidence_snippets")
+  createdAt            DateTime @default(now()) @map("created_at")
+  updatedAt            DateTime @updatedAt @map("updated_at")
+
+  @@unique([jobId, candidateId])
+  @@index([companyId, jobId, overallScore])
+  @@map("job_match_results")
+}

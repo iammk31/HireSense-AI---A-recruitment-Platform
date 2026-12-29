@@ -1,0 +1,93 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum EmploymentType {
+  FULL_TIME
+  PART_TIME
+  CONTRACT
+  INTERNSHIP
+}
+
+enum WorkMode {
+  REMOTE
+  HYBRID
+  ONSITE
+}
+
+enum JobStatus {
+  DRAFT
+  PUBLISHED
+  ON_HOLD
+  CLOSED
+}
+
+enum RequirementCategory {
+  EDUCATION
+  EXPERIENCE
+  CERTIFICATION
+  RESPONSIBILITY
+}
+
+model Job {
+  id                 String         @id @default(uuid()) @db.Uuid
+  companyId          String         @map("company_id") @db.Uuid
+  createdByUserId    String         @map("created_by_user_id") @db.Uuid
+  title              String
+  department         String
+  description        String
+  employmentType     EmploymentType @default(FULL_TIME) @map("employment_type")
+  workMode           WorkMode       @default(HYBRID) @map("work_mode")
+  location           String
+  minExperienceYears Float          @default(0) @map("min_experience_years")
+  maxExperienceYears Float?         @map("max_experience_years")
+  salaryRange        Json?          @map("salary_range")
+  status             JobStatus      @default(DRAFT)
+  applicantsCount    Int            @default(0) @map("applicants_count")
+  publishedAt        DateTime?      @map("published_at")
+  closedAt           DateTime?      @map("closed_at")
+  createdAt          DateTime       @default(now()) @map("created_at")
+  updatedAt          DateTime       @updatedAt @map("updated_at")
+
+  skills       JobSkill[]
+  requirements JobRequirement[]
+
+  @@index([companyId, status])
+  @@index([companyId, createdAt])
+  @@map("jobs")
+}
+
+model JobSkill {
+  id             String   @id @default(uuid()) @db.Uuid
+  jobId          String   @map("job_id") @db.Uuid
+  skillName      String   @map("skill_name")
+  normalizedName String   @map("normalized_name")
+  isRequired     Boolean  @default(true) @map("is_required")
+  weight         Float    @default(1.0)
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  job Job @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([jobId])
+  @@map("job_skills")
+}
+
+model JobRequirement {
+  id          String              @id @default(uuid()) @db.Uuid
+  jobId       String              @map("job_id") @db.Uuid
+  category    RequirementCategory @default(RESPONSIBILITY)
+  description String
+  isMandatory Boolean             @default(true) @map("is_mandatory")
+  createdAt   DateTime            @default(now()) @map("created_at")
+
+  job Job @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([jobId])
+  @@map("job_requirements")
+}

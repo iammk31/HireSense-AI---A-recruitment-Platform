@@ -1,0 +1,29 @@
+{
+  "name": "hiresense-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HireSense AI - Enterprise AI Recruitment & Talent Intelligence Platform",
+  "type": "module",
+  "workspaces": [
+    "frontend",
+    "backend/shared",
+    "backend/api-gateway",
+    "backend/services/*",
+    "ai/shared",
+    "ai/services/*"
+  ],
+  "scripts": {
+    "dev:all": "node scripts/start-all.mjs",
+    "dev:ai": "node ai/start.mjs",
+    "seed": "node scripts/seed.mjs",
+    "prisma:generate:all": "npm run prisma:generate --workspace=auth-service --workspace=company-service --workspace=job-service --workspace=candidate-service --workspace=analytics-service --workspace=notification-service --workspace=ai-resume-service --workspace=ai-interview-service",
+    "prisma:validate:all": "npm run prisma:validate --workspace=auth-service --workspace=company-service --workspace=job-service --workspace=candidate-service --workspace=analytics-service --workspace=notification-service --workspace=ai-resume-service --workspace=ai-interview-service",
+    "test:all": "npm test --workspaces --if-present",
+    "docker:up": "docker compose up -d redis",
+    "docker:down": "docker compose down"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}

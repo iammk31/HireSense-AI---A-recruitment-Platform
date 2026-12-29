@@ -1,0 +1,235 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum InterviewType {
+  TECHNICAL
+  BEHAVIORAL
+  HR
+  MIXED
+}
+
+enum InterviewStatus {
+  SCHEDULED
+  IN_PROGRESS
+  COMPLETED
+  EVALUATED
+}
+
+enum QuestionCategory {
+  TECHNICAL
+  BEHAVIORAL
+  HR
+}
+
+enum DifficultyLevel {
+  EASY
+  MEDIUM
+  HARD
+}
+
+model Interview {
+  id                String          @id @default(uuid()) @db.Uuid
+  companyId         String          @map("company_id") @db.Uuid
+  jobId             String          @map("job_id") @db.Uuid
+  candidateId       String          @map("candidate_id") @db.Uuid
+  applicationId     String?         @map("application_id") @db.Uuid
+  interviewerUserId String          @map("interviewer_user_id") @db.Uuid
+  title             String
+  interviewType     InterviewType   @default(MIXED) @map("interview_type")
+  status            InterviewStatus @default(SCHEDULED)
+  scheduledAt       DateTime?       @map("scheduled_at")
+  completedAt       DateTime?       @map("completed_at")
+  createdAt         DateTime        @default(now()) @map("created_at")
+  updatedAt         DateTime        @updatedAt @map("updated_at")
+
+  questions   InterviewQuestion[]
+  answers     InterviewAnswer[]
+  evaluations InterviewEvaluation[]
+  report      InterviewReport?
+
+  @@index([companyId, jobId])
+  @@index([companyId, candidateId])
+  @@map("interviews")
+}
+
+model InterviewQuestion {
+  id                String           @id @default(uuid()) @db.Uuid
+  interviewId       String           @map("interview_id") @db.Uuid
+  orderIndex        Int              @map("order_index")
+  category          QuestionCategory
+  difficulty        DifficultyLevel  @default(MEDIUM)
+  questionText      String           @map("question_text")
+  expectedKeyPoints Json             @map("expected_key_points")
+  rationale         String?
+  createdAt         DateTime         @default(now()) @map("created_at")
+
+  interview Interview        @relation(fields: [interviewId], references: [id], onDelete: Cascade)
+  answer    InterviewAnswer?
+
+  @@index([interviewId])
+  @@map("interview_questions")
+}
+
+model InterviewAnswer {
+  id                String   @id @default(uuid()) @db.Uuid
+  interviewId       String   @map("interview_id") @db.Uuid
+  questionId        String   @unique @map("question_id") @db.Uuid
+  answerText        String   @map("answer_text")
+  recordingNotes    String?  @map("recording_notes")
+  submittedByUserId String   @map("submitted_by_user_id") @db.Uuid
+  submittedAt       DateTime @default(now()) @map("submitted_at")
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  interview  Interview            @relation(fields: [interviewId], references: [id], onDelete: Cascade)
+  question   InterviewQuestion    @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  evaluation InterviewEvaluation?
+
+  @@index([interviewId])
+  @@map("interview_answers")
+}
+
+model InterviewEvaluation {
+  id                    String   @id @default(uuid()) @db.Uuid
+  interviewId           String   @map("interview_id") @db.Uuid
+  answerId              String   @unique @map("answer_id") @db.Uuid
+  overallScore          Float    @map("overall_score")
+  technicalCorrectness  Float    @map("technical_correctness")
+  problemSolving        Float    @map("problem_solving")
+  communication         Float    @map("communication")
+  relevance             Float
+  depthOfKnowledge      Float    @map("depth_of_knowledge")
+  explanation           String
+  strengths             Json
+  weaknesses            Json
+  suggestedImprovements Json     @map("suggested_improvements")
+  modelUsed             String   @map("model_used")
+  createdAt             DateTime @default(now()) @map("created_at")
+
+  interview Interview       @relation(fields: [interviewId], references: [id], onDelete: Cascade)
+  answer    InterviewAnswer @relation(fields: [answerId], references: [id], onDelete: Cascade)
+
+  @@index([interviewId])
+  @@map("interview_evaluations")
+}
+
+model InterviewReport {
+  id                 String   @id @default(uuid()) @db.Uuid
+  companyId          String   @map("company_id") @db.Uuid
+  interviewId        String   @unique @map("interview_id") @db.Uuid
+  averageScore       Float    @map("average_score")
+  executiveSummary   String   @map("executive_summary")
+  strengthsSummary   Json     @map("strengths_summary")
+  areasOfConcern     Json     @map("areas_of_concern")
+  recommendationNote String   @map("recommendation_note")
+  generatedAt        DateTime @default(now()) @map("generated_at")
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  interview Interview @relation(fields: [interviewId], references: [id], onDelete: Cascade)
+
+  @@index([companyId])
+  @@map("interview_reports")
+}
+
+enum AssessmentStatus {
+  DRAFT
+  ASSIGNED
+  IN_PROGRESS
+  SUBMITTED
+  EVALUATED
+}
+
+enum AssessmentQuestionType {
+  MCQ
+  CODING
+}
+
+model Assessment {
+  id               String           @id @default(uuid()) @db.Uuid
+  companyId        String           @map("company_id") @db.Uuid
+  jobId            String           @map("job_id") @db.Uuid
+  candidateId      String           @map("candidate_id") @db.Uuid
+  candidateUserId  String?          @map("candidate_user_id") @db.Uuid
+  candidateEmail   String?          @map("candidate_email")
+  applicationId    String?          @map("application_id") @db.Uuid
+  createdByUserId  String           @map("created_by_user_id") @db.Uuid
+  title            String
+  description      String?
+  difficulty       DifficultyLevel  @default(MEDIUM)
+  durationMinutes  Int              @default(45) @map("duration_minutes")
+  allowedLanguages Json             @map("allowed_languages")
+  status           AssessmentStatus @default(ASSIGNED)
+  mcqScore         Float?           @map("mcq_score")
+  codingScore      Float?           @map("coding_score")
+  totalScore       Float?           @map("total_score")
+  aiFeedback       String?          @map("ai_feedback")
+  startedAt        DateTime?        @map("started_at")
+  submittedAt      DateTime?        @map("submitted_at")
+  evaluatedAt      DateTime?        @map("evaluated_at")
+  createdAt        DateTime         @default(now()) @map("created_at")
+  updatedAt        DateTime         @updatedAt @map("updated_at")
+
+  questions   AssessmentQuestion[]
+  submissions AssessmentSubmission[]
+
+  @@index([companyId, jobId])
+  @@index([companyId, candidateId])
+  @@index([candidateUserId])
+  @@index([candidateEmail])
+  @@map("assessments")
+}
+
+model AssessmentQuestion {
+  id                 String                 @id @default(uuid()) @db.Uuid
+  assessmentId       String                 @map("assessment_id") @db.Uuid
+  orderIndex         Int                    @map("order_index")
+  questionType       AssessmentQuestionType @map("question_type")
+  difficulty         DifficultyLevel        @default(MEDIUM)
+  topic              String?
+  points             Int                    @default(10)
+  questionText       String                 @map("question_text")
+  options            Json?
+  correctOptionIndex Int?                   @map("correct_option_index")
+  explanation        String?
+  constraints        String?
+  starterCode        Json?                  @map("starter_code")
+  testCases          Json?                  @map("test_cases")
+  createdAt          DateTime               @default(now()) @map("created_at")
+
+  assessment Assessment            @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  submission AssessmentSubmission?
+
+  @@index([assessmentId])
+  @@map("assessment_questions")
+}
+
+model AssessmentSubmission {
+  id                  String   @id @default(uuid()) @db.Uuid
+  assessmentId        String   @map("assessment_id") @db.Uuid
+  questionId          String   @unique @map("question_id") @db.Uuid
+  selectedOptionIndex Int?     @map("selected_option_index")
+  isCorrect           Boolean? @map("is_correct")
+  language            String?
+  sourceCode          String?  @map("source_code")
+  compilerOutput      Json?    @map("compiler_output")
+  passedTestCases     Int?     @map("passed_test_cases")
+  totalTestCases      Int?     @map("total_test_cases")
+  scoreEarned         Float?   @map("score_earned")
+  aiCodeReview        String?  @map("ai_code_review")
+  submittedAt         DateTime @default(now()) @map("submitted_at")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+
+  assessment Assessment         @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  question   AssessmentQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([assessmentId])
+  @@map("assessment_submissions")
+}

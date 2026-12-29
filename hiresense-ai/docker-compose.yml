@@ -1,0 +1,252 @@
+name: hiresense-ai
+
+x-backend-urls: &backend-service-urls
+  REDIS_URL: redis://redis:6379
+  AUTH_SERVICE_URL: http://auth-service:5001
+  COMPANY_SERVICE_URL: http://company-service:5002
+  JOB_SERVICE_URL: http://job-service:5003
+  CANDIDATE_SERVICE_URL: http://candidate-service:5004
+  AI_RESUME_SERVICE_URL: http://ai-resume-service:5005
+  AI_INTERVIEW_SERVICE_URL: http://ai-interview-service:5006
+  ANALYTICS_SERVICE_URL: http://analytics-service:5007
+  NOTIFICATION_SERVICE_URL: http://notification-service:5008
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: hiresense-redis
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - ./infrastructure/redis/redis.conf:/usr/local/etc/redis/redis.conf:ro
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - hiresense-net
+
+  # Optional local PostgreSQL with pgvector (use `--profile local-db` when not using Neon)
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: hiresense-postgres
+    profiles: ["local-db"]
+    environment:
+      POSTGRES_USER: ${LOCAL_PG_USER:-hiresense}
+      POSTGRES_PASSWORD: ${LOCAL_PG_PASSWORD:-hiresense_dev_pass}
+      POSTGRES_DB: ${LOCAL_PG_DB:-hiresense}
+    ports:
+      - "${LOCAL_PG_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/docker/postgres/init-schemas.sql:/docker-entrypoint-initdb.d/01-init-schemas.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${LOCAL_PG_USER:-hiresense} -d ${LOCAL_PG_DB:-hiresense}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - hiresense-net
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: backend/api-gateway/Dockerfile
+    container_name: hiresense-api-gateway
+    env_file:
+      - ./backend/.env
+    environment:
+      <<: *backend-service-urls
+      SERVICE_NAME: api-gateway
+      PORT: 5000
+    ports:
+      - "5000:5000"
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - hiresense-net
+
+  auth-service:
+    build:
+      context: .
+      dockerfile: backend/services/auth-service/Dockerfile
+    container_name: hiresense-auth-service
+    env_file:
+      - ./backend/.env
+    environment:
+      <<: *backend-service-urls
+      SERVICE_NAME: auth-service
+      PORT: 5001
+    ports:
+      - "5001:5001"
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - hiresense-net
+
+  company-service:
+    build:
+      context: .
+      dockerfile: backend/services/company-service/Dockerfile
+    container_name: hiresense-company-service
+    env_file:
+      - ./backend/.env
+    environment:
+      <<: *backend-service-urls
+      SERVICE_NAME: company-service
+      PORT: 5002
+    ports:
+      - "5002:5002"
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - hiresense-net
+
+  job-service:
+    build:
+      context: .
+      dockerfile: backend/services/job-service/Dockerfile
+    container_name: hiresense-job-service
+    env_file:
+      - ./backend/.env
+    environment:
+      <<: *backend-service-urls
+      SERVICE_NAME: job-service
+      PORT: 5003
+    ports:
+      - "5003:5003"
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - hiresense-net
+
+  candidate-service:
+    build:
+      context: .
+      dockerfile: backend/services/candidate-service/Dockerfile
+    container_name: hiresense-candidate-service
+    env_file:
+      - ./backend/.env
+    environment:
+      <<: *backend-service-urls
+      SERVICE_NAME: candidate-service
+      PORT: 5004
+      LOCAL_UPLOAD_DIR: /app/uploads
+    ports:
+      - "5004:5004"
+    volumes:
+      - uploads_data:/app/uploads
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - hiresense-net
+
+  ai-resume-service:
+    build:
+      context: .
+      dockerfile: ai/services/ai-resume-service/Dockerfile
+    container_name: hiresense-ai-resume-service
+    env_file:
+      - ./ai/.env
+    environment:
+      <<: *backend-service-urls
+      SERVICE_NAME: ai-resume-service
+      PORT: 5005
+      LOCAL_UPLOAD_DIR: /app/uploads
+    ports:
+      - "5005:5005"
+    volumes:
+      - uploads_data:/app/uploads
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - hiresense-net
+
+  ai-interview-service:
+    build:
+      context: .
+      dockerfile: ai/services/ai-interview-service/Dockerfile
+    container_name: hiresense-ai-interview-service
+    env_file:
+      - ./ai/.env
+    environment:
+      <<: *backend-service-urls
+      SERVICE_NAME: ai-interview-service
+      PORT: 5006
+    ports:
+      - "5006:5006"
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - hiresense-net
+
+  analytics-service:
+    build:
+      context: .
+      dockerfile: backend/services/analytics-service/Dockerfile
+    container_name: hiresense-analytics-service
+    env_file:
+      - ./backend/.env
+    environment:
+      <<: *backend-service-urls
+      SERVICE_NAME: analytics-service
+      PORT: 5007
+    ports:
+      - "5007:5007"
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - hiresense-net
+
+  notification-service:
+    build:
+      context: .
+      dockerfile: backend/services/notification-service/Dockerfile
+    container_name: hiresense-notification-service
+    env_file:
+      - ./backend/.env
+    environment:
+      <<: *backend-service-urls
+      SERVICE_NAME: notification-service
+      PORT: 5008
+    ports:
+      - "5008:5008"
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - hiresense-net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: hiresense-frontend
+    env_file:
+      - ./frontend/.env
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api-gateway
+    networks:
+      - hiresense-net
+
+volumes:
+  redis_data:
+  postgres_data:
+  uploads_data:
+
+networks:
+  hiresense-net:
+    driver: bridge

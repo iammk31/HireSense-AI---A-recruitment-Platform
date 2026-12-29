@@ -1,0 +1,94 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum MemberStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum InvitationStatus {
+  PENDING
+  ACCEPTED
+  EXPIRED
+  REVOKED
+}
+
+model Company {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String
+  slug        String   @unique
+  industry    String?
+  size        String?
+  website     String?
+  logoUrl     String?  @map("logo_url")
+  description String?
+  ownerUserId String   @map("owner_user_id") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  members     CompanyMember[]
+  invitations Invitation[]
+  settings    CompanySettings?
+
+  @@map("companies")
+}
+
+model CompanyMember {
+  id          String       @id @default(uuid()) @db.Uuid
+  companyId   String       @map("company_id") @db.Uuid
+  userId      String       @map("user_id") @db.Uuid
+  role        String
+  permissions Json?
+  status      MemberStatus @default(ACTIVE)
+  joinedAt    DateTime     @default(now()) @map("joined_at")
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime     @updatedAt @map("updated_at")
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@unique([companyId, userId])
+  @@index([userId])
+  @@map("company_members")
+}
+
+model Invitation {
+  id              String           @id @default(uuid()) @db.Uuid
+  companyId       String           @map("company_id") @db.Uuid
+  email           String
+  role            String
+  tokenHash       String           @unique @map("token_hash")
+  invitedByUserId String           @map("invited_by_user_id") @db.Uuid
+  status          InvitationStatus @default(PENDING)
+  expiresAt       DateTime         @map("expires_at")
+  createdAt       DateTime         @default(now()) @map("created_at")
+  updatedAt       DateTime         @updatedAt @map("updated_at")
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([companyId])
+  @@index([email])
+  @@map("invitations")
+}
+
+model CompanySettings {
+  id                        String   @id @default(uuid()) @db.Uuid
+  companyId                 String   @unique @map("company_id") @db.Uuid
+  aiAutoScreenEnabled       Boolean  @default(true) @map("ai_auto_screen_enabled")
+  minShortlistScoreHint     Int      @default(70) @map("min_shortlist_score_hint")
+  emailNotificationsEnabled Boolean  @default(true) @map("email_notifications_enabled")
+  inAppNotificationsEnabled Boolean  @default(true) @map("in_app_notifications_enabled")
+  dataRetentionDays         Int      @default(365) @map("data_retention_days")
+  createdAt                 DateTime @default(now()) @map("created_at")
+  updatedAt                 DateTime @updatedAt @map("updated_at")
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@map("company_settings")
+}
