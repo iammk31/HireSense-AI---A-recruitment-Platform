@@ -29,6 +29,7 @@ import { SettingsPage } from './pages/SettingsPage.jsx';
 
 import { CandidateJobsPage } from './pages/candidate/CandidateJobsPage.jsx';
 import { CandidateResumePage } from './pages/candidate/CandidateResumePage.jsx';
+import { CandidateProfilePage } from './pages/candidate/CandidateProfilePage.jsx';
 import { CandidateApplicationsPage } from './pages/candidate/CandidateApplicationsPage.jsx';
 import { CandidateTestsPage } from './pages/candidate/CandidateTestsPage.jsx';
 import { CandidateTestRunnerPage } from './pages/candidate/CandidateTestRunnerPage.jsx';
@@ -99,6 +100,7 @@ export function App() {
                 >
                   <Route path={APP_ROUTES.CANDIDATE_JOBS} element={<CandidateJobsPage />} />
                   <Route path={APP_ROUTES.CANDIDATE_RESUME} element={<CandidateResumePage />} />
+                  <Route path={APP_ROUTES.CANDIDATE_PROFILE} element={<CandidateProfilePage />} />
                   <Route path={APP_ROUTES.CANDIDATE_APPLICATIONS} element={<CandidateApplicationsPage />} />
                   <Route path={APP_ROUTES.CANDIDATE_TESTS} element={<CandidateTestsPage />} />
                   <Route path={APP_ROUTES.CANDIDATE_TEST_RUNNER} element={<CandidateTestRunnerPage />} />

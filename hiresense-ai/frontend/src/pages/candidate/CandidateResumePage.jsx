@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { Upload, FileText, Sparkles, Save, RefreshCw } from 'lucide-react';
+import { Upload, FileText, Sparkles, RefreshCw, Download, UserCircle } from 'lucide-react';
 import { candidateApi } from '../../api/candidateApi.js';
+import { APP_ROUTES } from '../../constants/routes.js';
 import { useToast } from '../../context/ToastContext.jsx';
 import { StatusBadge } from '../../components/common/StatusBadge.jsx';
 import { LoadingSkeleton } from '../../components/common/LoadingSkeleton.jsx';
@@ -11,17 +13,6 @@ export function CandidateResumePage() {
   const queryClient = useQueryClient();
 
   const [file, setFile] = useState(null);
-  const [showRawText, setShowRawText] = useState(false);
-  const [formState, setFormState] = useState({
-    fullName: '',
-    phone: '',
-    location: '',
-    currentTitle: '',
-    totalExperienceYears: '',
-    linkedinUrl: '',
-    githubUrl: '',
-    portfolioUrl: '',
-  });
 
   const { data: profileRes, isLoading, refetch } = useQuery({
     queryKey: ['portal-profile'],
@@ -34,20 +25,6 @@ export function CandidateResumePage() {
 
   const profile = profileRes?.data;
 
-  useEffect(() => {
-    if (!profile) return;
-    setFormState({
-      fullName: profile.fullName || '',
-      phone: profile.phone || '',
-      location: profile.location || '',
-      currentTitle: profile.currentTitle || '',
-      totalExperienceYears: profile.totalExperienceYears ?? '',
-      linkedinUrl: profile.linkedinUrl || '',
-      githubUrl: profile.githubUrl || '',
-      portfolioUrl: profile.portfolioUrl || '',
-    });
-  }, [profile]);
-
   const uploadMutation = useMutation({
     mutationFn: (selectedFile) => candidateApi.uploadPortalResume(selectedFile),
     onSuccess: () => {
@@ -55,7 +32,7 @@ export function CandidateResumePage() {
       queryClient.invalidateQueries({ queryKey: ['portal-profile'] });
       showToast({
         title: 'Resume uploaded for OCR extraction',
-        message: 'Extracting all details automatically...',
+        message: 'All details are being extracted and synced to your Profile.',
         type: 'success',
       });
     },
@@ -64,16 +41,19 @@ export function CandidateResumePage() {
     },
   });
 
-  const updateMutation = useMutation({
-    mutationFn: (payload) => candidateApi.updatePortalProfile(payload),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['portal-profile'] });
-      showToast({ title: 'Profile details saved', type: 'success' });
-    },
-    onError: (err) => {
-      showToast({ title: 'Save failed', message: err.response?.data?.message, type: 'error' });
-    },
-  });
+  const handleDownload = async () => {
+    try {
+      const res = await candidateApi.downloadPortalResume();
+      const url = window.URL.createObjectURL(new Blob([res.data]));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = profile?.originalFileName || 'resume.pdf';
+      a.click();
+      window.URL.revokeObjectURL(url);
+    } catch {
+      showToast({ title: 'Could not download resume', type: 'error' });
+    }
+  };
 
   if (isLoading) return <LoadingSkeleton rows={6} />;
 
@@ -83,19 +63,27 @@ export function CandidateResumePage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">My Resume & OCR Extraction</h1>
+          <h1 className="text-2xl font-bold text-slate-900">Resume & OCR Extraction</h1>
           <p className="text-sm text-slate-500">
-            Upload PDF, DOCX, or scanned resume images (PNG/JPG/WEBP). All skills, experience, education & projects are extracted automatically via OCR.
+            Upload your resume (PDF, DOCX, or scanned image). OCR automatically extracts all details and updates your Profile.
           </p>
         </div>
-        {profile?.parsingStatus && <StatusBadge status={profile.parsingStatus} />}
+        <div className="flex items-center gap-2.5">
+          {profile?.parsingStatus && <StatusBadge status={profile.parsingStatus} />}
+          <Link
+            to={APP_ROUTES.CANDIDATE_PROFILE}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+          >
+            <UserCircle className="h-4 w-4 text-indigo-600" /> View Profile
+          </Link>
+        </div>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-indigo-600" />
-            <h2 className="text-base font-semibold text-slate-900">Upload Resume for OCR Parsing</h2>
+            <h2 className="text-base font-semibold text-slate-900">Upload Resume Document</h2>
             {profile?.extractionMethod && (
               <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-700">
                 Method: {profile.extractionMethod}
@@ -113,12 +101,14 @@ export function CandidateResumePage() {
           )}
         </div>
 
-        <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 p-6 cursor-pointer hover:border-indigo-400">
-          <Upload className="h-7 w-7 text-indigo-600 mb-2" />
+        <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 p-8 cursor-pointer hover:border-indigo-400 transition">
+          <Upload className="h-8 w-8 text-indigo-600 mb-2" />
           <p className="text-sm font-semibold text-slate-800">
-            {file ? file.name : profile?.originalFileName ? `Current: ${profile.originalFileName} (Click to replace)` : 'Choose Resume File'}
+            {file ? file.name : profile?.originalFileName ? `Replace Resume (${profile.originalFileName})` : 'Choose Resume File'}
           </p>
-          <p className="text-xs text-slate-500 mt-0.5">Supports PDF (digital & scanned), DOCX, DOC, PNG, JPG, WEBP</p>
+          <p className="text-xs text-slate-500 mt-1">
+            Supports PDF (digital & scanned), DOCX, DOC, PNG, JPG, WEBP
+          </p>
           <input
             type="file"
             accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp"
@@ -127,216 +117,68 @@ export function CandidateResumePage() {
           />
         </label>
 
-        {file && (
-          <div className="flex justify-end">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          {profile?.originalFileName ? (
+            <div className="flex items-center gap-3 text-xs text-slate-600">
+              <span className="inline-flex items-center gap-1.5 font-medium text-slate-800">
+                <FileText className="h-4 w-4 text-indigo-600" />
+                {profile.originalFileName}
+              </span>
+              {profile.fileSizeBytes && (
+                <span>({Math.round(profile.fileSizeBytes / 1024)} KB)</span>
+              )}
+              <button
+                type="button"
+                onClick={handleDownload}
+                className="inline-flex items-center gap-1 rounded-md border border-slate-200 px-2.5 py-1 font-semibold text-slate-700 hover:bg-slate-50"
+              >
+                <Download className="h-3.5 w-3.5" /> Download
+              </button>
+            </div>
+          ) : (
+            <span className="text-xs text-slate-400">No resume uploaded yet.</span>
+          )}
+
+          {file && (
             <button
               type="button"
               disabled={uploadMutation.isPending}
               onClick={() => uploadMutation.mutate(file)}
               className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
             >
-              {uploadMutation.isPending ? 'Uploading & Running OCR...' : 'Extract Details via OCR'}
+              {uploadMutation.isPending ? 'Uploading & Running OCR...' : 'Upload & Extract via OCR'}
             </button>
-          </div>
-        )}
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-3">
-          <h2 className="text-base font-semibold text-slate-900">Contact & Profile Details</h2>
-          <div className="space-y-3 text-sm">
-            <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">Full Name</label>
-              <input
-                value={formState.fullName}
-                onChange={(e) => setFormState((s) => ({ ...s, fullName: e.target.value }))}
-                className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">Email</label>
-              <input
-                value={profile?.email || ''}
-                disabled
-                className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm text-slate-500"
-              />
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Phone</label>
-                <input
-                  value={formState.phone}
-                  onChange={(e) => setFormState((s) => ({ ...s, phone: e.target.value }))}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Experience (Yrs)</label>
-                <input
-                  type="number"
-                  step="0.5"
-                  value={formState.totalExperienceYears}
-                  onChange={(e) => setFormState((s) => ({ ...s, totalExperienceYears: e.target.value }))}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
-                />
-              </div>
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">Current Title</label>
-              <input
-                value={formState.currentTitle}
-                onChange={(e) => setFormState((s) => ({ ...s, currentTitle: e.target.value }))}
-                className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">Location</label>
-              <input
-                value={formState.location}
-                onChange={(e) => setFormState((s) => ({ ...s, location: e.target.value }))}
-                className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">LinkedIn URL</label>
-              <input
-                value={formState.linkedinUrl}
-                onChange={(e) => setFormState((s) => ({ ...s, linkedinUrl: e.target.value }))}
-                placeholder="https://linkedin.com/in/..."
-                className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">GitHub URL</label>
-              <input
-                value={formState.githubUrl}
-                onChange={(e) => setFormState((s) => ({ ...s, githubUrl: e.target.value }))}
-                placeholder="https://github.com/..."
-                className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
-              />
-            </div>
-            <button
-              type="button"
-              disabled={updateMutation.isPending}
-              onClick={() =>
-                updateMutation.mutate({
-                  ...formState,
-                  totalExperienceYears:
-                    formState.totalExperienceYears === '' ? null : Number(formState.totalExperienceYears),
-                })
-              }
-              className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
-            >
-              <Save className="h-3.5 w-3.5" /> Save Profile
-            </button>
-          </div>
-        </div>
-
-        <div className="lg:col-span-2 space-y-5">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-3">
-            <h2 className="text-base font-semibold text-slate-900">AI & OCR Extracted Summary</h2>
-            <p className="text-sm text-slate-700 leading-relaxed">
-              {profile?.aiSummary || 'Upload your resume above to automatically extract your skills, experience, education, and projects.'}
-            </p>
-
-            {extracted.technicalSkills?.length > 0 && (
-              <div>
-                <p className="text-xs font-semibold uppercase text-slate-500 mb-1.5">Technical Skills</p>
-                <div className="flex flex-wrap gap-1.5">
-                  {extracted.technicalSkills.map((skill) => (
-                    <span key={skill} className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-700">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {extracted.softSkills?.length > 0 && (
-              <div>
-                <p className="text-xs font-semibold uppercase text-slate-500 mb-1.5">Soft Skills</p>
-                <div className="flex flex-wrap gap-1.5">
-                  {extracted.softSkills.map((skill) => (
-                    <span key={skill} className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-
-          {extracted.experience?.length > 0 && (
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-3">
-              <h2 className="text-base font-semibold text-slate-900">Extracted Work Experience</h2>
-              <div className="space-y-3">
-                {extracted.experience.map((exp, idx) => (
-                  <div key={idx} className="border-l-2 border-indigo-200 pl-3.5">
-                    <p className="text-sm font-semibold text-slate-900">
-                      {exp.role} · <span className="text-indigo-600">{exp.company}</span>
-                    </p>
-                    {exp.duration && <p className="text-xs text-slate-400">{exp.duration}</p>}
-                    <ul className="mt-1 list-disc list-inside text-xs text-slate-600 space-y-0.5">
-                      {(exp.highlights || []).map((h, i) => (
-                        <li key={i}>{h}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {extracted.education?.length > 0 && (
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-2">
-                <h2 className="text-sm font-semibold text-slate-900">Education</h2>
-                {extracted.education.map((ed, idx) => (
-                  <div key={idx} className="text-xs border-b border-slate-100 pb-2 last:border-0">
-                    <p className="font-semibold text-slate-800">{ed.degree} {ed.field ? `in ${ed.field}` : ''}</p>
-                    <p className="text-slate-500">{ed.institution} {ed.year ? `(${ed.year})` : ''}</p>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {extracted.projects?.length > 0 && (
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-2">
-                <h2 className="text-sm font-semibold text-slate-900">Projects</h2>
-                {extracted.projects.map((proj, idx) => (
-                  <div key={idx} className="text-xs border-b border-slate-100 pb-2 last:border-0">
-                    <p className="font-semibold text-slate-800">{proj.name}</p>
-                    <p className="text-slate-600 mt-0.5">{proj.description}</p>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {profile?.rawOcrText && (
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <FileText className="h-4 w-4 text-slate-500" />
-                  <h2 className="text-sm font-semibold text-slate-900">Raw OCR Extracted Text</h2>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setShowRawText((v) => !v)}
-                  className="text-xs font-semibold text-indigo-600"
-                >
-                  {showRawText ? 'Hide' : 'Show Raw Text'}
-                </button>
-              </div>
-              {showRawText && (
-                <pre className="mt-3 max-h-64 overflow-y-auto rounded-xl bg-slate-900 text-slate-100 p-4 text-xs whitespace-pre-wrap">
-                  {profile.rawOcrText}
-                </pre>
-              )}
-            </div>
           )}
         </div>
       </div>
+
+      {profile?.extractedProfile && (
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-base font-semibold text-slate-900">OCR Parsed Summary & Fields</h2>
+            <Link to={APP_ROUTES.CANDIDATE_PROFILE} className="text-xs font-semibold text-indigo-600 hover:text-indigo-700">
+              Edit in Profile →
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div className="rounded-lg bg-slate-50 p-3">
+              <p className="text-slate-400">Extracted Name</p>
+              <p className="font-semibold text-slate-900 mt-0.5">{extracted.fullName || profile.fullName || '—'}</p>
+            </div>
+            <div className="rounded-lg bg-slate-50 p-3">
+              <p className="text-slate-400">Detected Role</p>
+              <p className="font-semibold text-slate-900 mt-0.5">{extracted.currentTitle || profile.currentTitle || '—'}</p>
+            </div>
+            <div className="rounded-lg bg-slate-50 p-3">
+              <p className="text-slate-400">Skills Found</p>
+              <p className="font-semibold text-slate-900 mt-0.5">
+                {(extracted.technicalSkills?.length || 0) + (extracted.softSkills?.length || 0)} skills
+              </p>
+            </div>
+          </div>
+          {profile.aiSummary && <p className="text-sm text-slate-700 leading-relaxed">{profile.aiSummary}</p>}
+        </div>
+      )}
     </div>
   );
 }

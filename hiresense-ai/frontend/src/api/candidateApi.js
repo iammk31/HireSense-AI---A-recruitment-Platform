@@ -37,6 +37,8 @@ export const candidateApi = {
       })
       .then((r) => r.data);
   },
+  downloadPortalResume: () =>
+    axiosClient.get(API_CONFIG.CANDIDATES.PORTAL_RESUME_DOWNLOAD, { responseType: 'blob' }),
   getPortalApplications: () =>
     axiosClient.get(API_CONFIG.CANDIDATES.PORTAL_APPLICATIONS).then((r) => r.data),
   applyToJob: (jobId, file = null) => {
