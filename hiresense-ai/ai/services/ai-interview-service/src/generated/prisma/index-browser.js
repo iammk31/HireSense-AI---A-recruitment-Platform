@@ -254,6 +254,46 @@ exports.Prisma.AssessmentSubmissionScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.VideoInterviewRoomScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  roomCode: 'roomCode',
+  title: 'title',
+  jobId: 'jobId',
+  candidateId: 'candidateId',
+  createdByUserId: 'createdByUserId',
+  createdByEmail: 'createdByEmail',
+  maxParticipants: 'maxParticipants',
+  allowedEmails: 'allowedEmails',
+  scheduledAt: 'scheduledAt',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.VideoInterviewRecordingScalarFieldEnum = {
+  id: 'id',
+  roomId: 'roomId',
+  companyId: 'companyId',
+  recordedByEmail: 'recordedByEmail',
+  fileName: 'fileName',
+  mimeType: 'mimeType',
+  fileSizeBytes: 'fileSizeBytes',
+  storagePath: 'storagePath',
+  durationSeconds: 'durationSeconds',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.VideoInterviewInviteLogScalarFieldEnum = {
+  id: 'id',
+  roomId: 'roomId',
+  recipientEmail: 'recipientEmail',
+  recipientRole: 'recipientRole',
+  status: 'status',
+  errorMessage: 'errorMessage',
+  sentAt: 'sentAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -322,6 +362,12 @@ exports.AssessmentQuestionType = exports.$Enums.AssessmentQuestionType = {
   CODING: 'CODING'
 };
 
+exports.VideoRoomStatus = exports.$Enums.VideoRoomStatus = {
+  SCHEDULED: 'SCHEDULED',
+  LIVE: 'LIVE',
+  ENDED: 'ENDED'
+};
+
 exports.Prisma.ModelName = {
   Interview: 'Interview',
   InterviewQuestion: 'InterviewQuestion',
@@ -330,7 +376,10 @@ exports.Prisma.ModelName = {
   InterviewReport: 'InterviewReport',
   Assessment: 'Assessment',
   AssessmentQuestion: 'AssessmentQuestion',
-  AssessmentSubmission: 'AssessmentSubmission'
+  AssessmentSubmission: 'AssessmentSubmission',
+  VideoInterviewRoom: 'VideoInterviewRoom',
+  VideoInterviewRecording: 'VideoInterviewRecording',
+  VideoInterviewInviteLog: 'VideoInterviewInviteLog'
 };
 
 /**

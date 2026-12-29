@@ -17,6 +17,7 @@ const CANDIDATE_ALLOWED_PREFIXES = [
   '/api/v1/candidates/portal',
   '/api/v1/ai/interviews/portal',
   '/api/v1/ai/interviews/compiler',
+  '/api/v1/ai/interviews/video-rooms/join/',
   '/api/v1/notifications',
 ];
 
@@ -30,11 +31,17 @@ export function jwtAuthMiddleware(req, _res, next) {
   }
 
   const authHeader = req.headers.authorization;
-  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+  let token = authHeader && authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : null;
+
+  // Allow query ?token= strictly for HTML5 <video> / <a download> media stream endpoints
+  if (!token && req.query?.token && /\/recordings\/[^/]+\/stream$/.test(req.path)) {
+    token = String(req.query.token).trim();
+  }
+
+  if (!token) {
     return next(new ApiError(401, 'Authentication token required', 'UNAUTHORIZED'));
   }
 
-  const token = authHeader.slice(7).trim();
   try {
     const payload = jwt.verify(token, env.JWT_ACCESS_SECRET);
     req.user = {

@@ -182,8 +182,12 @@ services:
       <<: *backend-service-urls
       SERVICE_NAME: ai-interview-service
       PORT: 5006
+      LOCAL_UPLOAD_DIR: /app/uploads
+      FRONTEND_URL: http://localhost:5173
     ports:
       - "5006:5006"
+    volumes:
+      - uploads_data:/app/uploads
     depends_on:
       redis:
         condition: service_healthy

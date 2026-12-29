@@ -97,6 +97,14 @@ export function LoginPage() {
       const user = res.data.user;
       showToast({ title: 'Welcome back', message: `Signed in as ${user?.role?.replace(/_/g, ' ')}`, type: 'success' });
 
+      if (location.state?.from?.pathname) {
+        const fromPath = location.state.from.pathname;
+        if (fromPath.startsWith('/interview-room/')) {
+          navigate(fromPath, { replace: true });
+          return;
+        }
+      }
+
       if (user?.role === ROLES.CANDIDATE) {
         navigate(APP_ROUTES.CANDIDATE_JOBS, { replace: true });
         return;

@@ -112,6 +112,16 @@ export const API_CONFIG = Object.freeze({
     PORTAL_ASSESSMENT_DETAIL: (id) => `${SERVICE_PREFIXES.AI_INTERVIEW}/portal/assessments/${id}`,
     PORTAL_ASSESSMENT_START: (id) => `${SERVICE_PREFIXES.AI_INTERVIEW}/portal/assessments/${id}/start`,
     PORTAL_ASSESSMENT_SUBMIT: (id) => `${SERVICE_PREFIXES.AI_INTERVIEW}/portal/assessments/${id}/submit`,
+    VIDEO_ROOMS: `${SERVICE_PREFIXES.AI_INTERVIEW}/video-rooms`,
+    VIDEO_ROOM_DETAIL: (roomId) => `${SERVICE_PREFIXES.AI_INTERVIEW}/video-rooms/${roomId}`,
+    VIDEO_ROOM_EMAILS: (roomId) => `${SERVICE_PREFIXES.AI_INTERVIEW}/video-rooms/${roomId}/emails`,
+    VIDEO_ROOM_STATUS: (roomId) => `${SERVICE_PREFIXES.AI_INTERVIEW}/video-rooms/${roomId}/status`,
+    VIDEO_ROOM_INVITES: (roomId) => `${SERVICE_PREFIXES.AI_INTERVIEW}/video-rooms/${roomId}/invites`,
+    VIDEO_ROOM_JOIN: (roomCode) => `${SERVICE_PREFIXES.AI_INTERVIEW}/video-rooms/join/${roomCode}`,
+    VIDEO_ROOM_RECORDING_UPLOAD: (roomCode) =>
+      `${SERVICE_PREFIXES.AI_INTERVIEW}/video-rooms/join/${roomCode}/recordings`,
+    VIDEO_ROOM_RECORDING_STREAM: (roomId, recordingId) =>
+      `${SERVICE_PREFIXES.AI_INTERVIEW}/video-rooms/${roomId}/recordings/${recordingId}/stream`,
   },
 
   ANALYTICS: {

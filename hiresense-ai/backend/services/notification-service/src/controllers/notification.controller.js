@@ -32,3 +32,14 @@ export const markAllRead = asyncHandler(async (req, res) => {
   );
   return ApiResponse.success(res, result, 'All notifications marked as read');
 });
+
+export const sendInternalEmail = asyncHandler(async (req, res) => {
+  const log = await notificationService.sendEmail({
+    companyId: req.body.companyId || req.authContext.companyId || '00000000-0000-0000-0000-000000000000',
+    to: req.body.to,
+    subject: req.body.subject,
+    html: req.body.html,
+    templateName: req.body.templateName || 'video_interview_invite',
+  });
+  return ApiResponse.success(res, log, 'Email processed');
+});

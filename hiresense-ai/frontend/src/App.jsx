@@ -22,6 +22,8 @@ import { CandidatesPage } from './pages/CandidatesPage.jsx';
 import { CandidateDetailPage } from './pages/CandidateDetailPage.jsx';
 import { ResumeScreeningPage } from './pages/ResumeScreeningPage.jsx';
 import { AiInterviewsPage } from './pages/AiInterviewsPage.jsx';
+import { VideoInterviewsPage } from './pages/VideoInterviewsPage.jsx';
+import { InterviewRoomPage } from './pages/InterviewRoomPage.jsx';
 import { AiAssessmentsPage } from './pages/AiAssessmentsPage.jsx';
 import { AnalyticsPage } from './pages/AnalyticsPage.jsx';
 import { TeamPage } from './pages/TeamPage.jsx';
@@ -84,6 +86,7 @@ export function App() {
                   <Route path={APP_ROUTES.CANDIDATE_DETAIL} element={<CandidateDetailPage />} />
                   <Route path={APP_ROUTES.RESUME_SCREENING} element={<ResumeScreeningPage />} />
                   <Route path={APP_ROUTES.ASSESSMENTS} element={<AiAssessmentsPage />} />
+                  <Route path={APP_ROUTES.VIDEO_INTERVIEWS} element={<VideoInterviewsPage />} />
                   <Route path={APP_ROUTES.AI_INTERVIEWS} element={<AiInterviewsPage />} />
                   <Route path={APP_ROUTES.ANALYTICS} element={<AnalyticsPage />} />
                   <Route path={APP_ROUTES.TEAM} element={<TeamPage />} />
@@ -105,6 +108,16 @@ export function App() {
                   <Route path={APP_ROUTES.CANDIDATE_TESTS} element={<CandidateTestsPage />} />
                   <Route path={APP_ROUTES.CANDIDATE_TEST_RUNNER} element={<CandidateTestRunnerPage />} />
                 </Route>
+
+                {/* Live Video Interview Room (accessible to any authenticated participant registered on the link) */}
+                <Route
+                  path={APP_ROUTES.INTERVIEW_ROOM}
+                  element={
+                    <ProtectedRoute requireCompany={false}>
+                      <InterviewRoomPage />
+                    </ProtectedRoute>
+                  }
+                />
 
                 <Route path="*" element={<Navigate to={APP_ROUTES.DASHBOARD} replace />} />
               </Routes>

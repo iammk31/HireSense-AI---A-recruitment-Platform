@@ -17,6 +17,7 @@ import {
   Send,
   Code2,
   UserCircle,
+  Video,
   PanelLeftClose,
   PanelLeftOpen,
 } from 'lucide-react';
@@ -31,6 +32,7 @@ const HR_NAV_ITEMS = [
   { label: 'Candidates', to: APP_ROUTES.CANDIDATES, icon: Users },
   { label: 'Resume Screening', to: APP_ROUTES.RESUME_SCREENING, icon: Sparkles },
   { label: 'Assessments', to: APP_ROUTES.ASSESSMENTS, icon: ClipboardCheck },
+  { label: 'Video Interviews', to: APP_ROUTES.VIDEO_INTERVIEWS, icon: Video },
   { label: 'AI Interviews', to: APP_ROUTES.AI_INTERVIEWS, icon: MessageSquareCode },
   { label: 'Analytics', to: APP_ROUTES.ANALYTICS, icon: BarChart3 },
   { label: 'Team', to: APP_ROUTES.TEAM, icon: UserPlus },

@@ -5,11 +5,11 @@ import { env } from '../config/env.js';
 
 let mailTransport;
 function getMailTransport() {
-  if (!mailTransport && env.SMTP_HOST && env.SMTP_USER) {
+  if (!mailTransport && env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASS) {
     mailTransport = nodemailer.createTransport({
       host: env.SMTP_HOST,
       port: env.SMTP_PORT,
-      secure: env.SMTP_PORT === 465,
+      secure: Boolean(env.SMTP_SECURE_BOOL),
       auth: { user: env.SMTP_USER, pass: env.SMTP_PASS },
     });
   }

@@ -11,6 +11,9 @@ const aiInterviewEnvSchema = createAiEnvSchema({
   JOB_SERVICE_URL: z.string().url().default('http://localhost:5003'),
   CANDIDATE_SERVICE_URL: z.string().url().default('http://localhost:5004'),
   AI_RESUME_SERVICE_URL: z.string().url().default('http://localhost:5005'),
+  NOTIFICATION_SERVICE_URL: z.string().url().default('http://localhost:5008'),
+  FRONTEND_URL: z.string().url().default('http://localhost:5173'),
+  LOCAL_UPLOAD_DIR: z.string().default('/app/uploads'),
 });
 
 export const env = validateEnv(aiInterviewEnvSchema, 'ai-interview-service', {

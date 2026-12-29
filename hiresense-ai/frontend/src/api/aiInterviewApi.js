@@ -39,4 +39,33 @@ export const aiInterviewApi = {
     axiosClient.post(API_CONFIG.AI_INTERVIEW.PORTAL_ASSESSMENT_START(id)).then((r) => r.data),
   submitPortalAssessment: (id, payload) =>
     axiosClient.post(API_CONFIG.AI_INTERVIEW.PORTAL_ASSESSMENT_SUBMIT(id), payload).then((r) => r.data),
+
+  // Video Interview Rooms & Recordings
+  listVideoRooms: () =>
+    axiosClient.get(API_CONFIG.AI_INTERVIEW.VIDEO_ROOMS).then((r) => r.data),
+  createVideoRoom: (payload) =>
+    axiosClient.post(API_CONFIG.AI_INTERVIEW.VIDEO_ROOMS, payload).then((r) => r.data),
+  getVideoRoomById: (roomId) =>
+    axiosClient.get(API_CONFIG.AI_INTERVIEW.VIDEO_ROOM_DETAIL(roomId)).then((r) => r.data),
+  updateVideoRoomEmails: (roomId, allowedEmails) =>
+    axiosClient.patch(API_CONFIG.AI_INTERVIEW.VIDEO_ROOM_EMAILS(roomId), { allowedEmails }).then((r) => r.data),
+  updateVideoRoomStatus: (roomId, status) =>
+    axiosClient.patch(API_CONFIG.AI_INTERVIEW.VIDEO_ROOM_STATUS(roomId), { status }).then((r) => r.data),
+  sendVideoRoomInvites: (roomId, payload) =>
+    axiosClient.post(API_CONFIG.AI_INTERVIEW.VIDEO_ROOM_INVITES(roomId), payload).then((r) => r.data),
+  joinVideoRoom: (roomCode) =>
+    axiosClient.get(API_CONFIG.AI_INTERVIEW.VIDEO_ROOM_JOIN(roomCode)).then((r) => r.data),
+  uploadVideoRecording: (roomCode, blob, durationSeconds) => {
+    const formData = new FormData();
+    formData.append('recording', blob, `interview-${roomCode}-${Date.now()}.webm`);
+    if (durationSeconds !== undefined) formData.append('durationSeconds', String(durationSeconds));
+    return axiosClient
+      .post(API_CONFIG.AI_INTERVIEW.VIDEO_ROOM_RECORDING_UPLOAD(roomCode), formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+        timeout: 120000,
+      })
+      .then((r) => r.data);
+  },
+  getRecordingStreamUrl: (roomId, recordingId, accessToken) =>
+    `${API_CONFIG.BASE_URL}${API_CONFIG.AI_INTERVIEW.VIDEO_ROOM_RECORDING_STREAM(roomId, recordingId)}?token=${encodeURIComponent(accessToken || '')}`,
 };

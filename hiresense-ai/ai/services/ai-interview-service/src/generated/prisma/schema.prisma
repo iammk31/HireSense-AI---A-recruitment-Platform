@@ -233,3 +233,66 @@ model AssessmentSubmission {
   @@index([assessmentId])
   @@map("assessment_submissions")
 }
+
+enum VideoRoomStatus {
+  SCHEDULED
+  LIVE
+  ENDED
+}
+
+model VideoInterviewRoom {
+  id              String          @id @default(uuid()) @db.Uuid
+  companyId       String          @map("company_id") @db.Uuid
+  roomCode        String          @unique @map("room_code")
+  title           String
+  jobId           String?         @map("job_id") @db.Uuid
+  candidateId     String?         @map("candidate_id") @db.Uuid
+  createdByUserId String          @map("created_by_user_id") @db.Uuid
+  createdByEmail  String?         @map("created_by_email")
+  maxParticipants Int             @default(10) @map("max_participants")
+  allowedEmails   Json            @map("allowed_emails")
+  scheduledAt     DateTime?       @map("scheduled_at")
+  status          VideoRoomStatus @default(SCHEDULED)
+  createdAt       DateTime        @default(now()) @map("created_at")
+  updatedAt       DateTime        @updatedAt @map("updated_at")
+
+  recordings VideoInterviewRecording[]
+  invites    VideoInterviewInviteLog[]
+
+  @@index([companyId, createdAt])
+  @@map("video_interview_rooms")
+}
+
+model VideoInterviewRecording {
+  id              String   @id @default(uuid()) @db.Uuid
+  roomId          String   @map("room_id") @db.Uuid
+  companyId       String   @map("company_id") @db.Uuid
+  recordedByEmail String?  @map("recorded_by_email")
+  fileName        String   @map("file_name")
+  mimeType        String   @map("mime_type")
+  fileSizeBytes   Int      @map("file_size_bytes")
+  storagePath     String   @map("storage_path")
+  durationSeconds Int?     @map("duration_seconds")
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  room VideoInterviewRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@index([roomId])
+  @@index([companyId, createdAt])
+  @@map("video_interview_recordings")
+}
+
+model VideoInterviewInviteLog {
+  id             String   @id @default(uuid()) @db.Uuid
+  roomId         String   @map("room_id") @db.Uuid
+  recipientEmail String   @map("recipient_email")
+  recipientRole  String   @default("PARTICIPANT") @map("recipient_role")
+  status         String   @default("SENT")
+  errorMessage   String?  @map("error_message")
+  sentAt         DateTime @default(now()) @map("sent_at")
+
+  room VideoInterviewRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@index([roomId])
+  @@map("video_interview_invite_logs")
+}

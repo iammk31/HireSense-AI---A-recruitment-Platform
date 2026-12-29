@@ -53,6 +53,21 @@ export type AssessmentQuestion = $Result.DefaultSelection<Prisma.$AssessmentQues
  * 
  */
 export type AssessmentSubmission = $Result.DefaultSelection<Prisma.$AssessmentSubmissionPayload>
+/**
+ * Model VideoInterviewRoom
+ * 
+ */
+export type VideoInterviewRoom = $Result.DefaultSelection<Prisma.$VideoInterviewRoomPayload>
+/**
+ * Model VideoInterviewRecording
+ * 
+ */
+export type VideoInterviewRecording = $Result.DefaultSelection<Prisma.$VideoInterviewRecordingPayload>
+/**
+ * Model VideoInterviewInviteLog
+ * 
+ */
+export type VideoInterviewInviteLog = $Result.DefaultSelection<Prisma.$VideoInterviewInviteLogPayload>
 
 /**
  * Enums
@@ -114,6 +129,15 @@ export const AssessmentQuestionType: {
 
 export type AssessmentQuestionType = (typeof AssessmentQuestionType)[keyof typeof AssessmentQuestionType]
 
+
+export const VideoRoomStatus: {
+  SCHEDULED: 'SCHEDULED',
+  LIVE: 'LIVE',
+  ENDED: 'ENDED'
+};
+
+export type VideoRoomStatus = (typeof VideoRoomStatus)[keyof typeof VideoRoomStatus]
+
 }
 
 export type InterviewType = $Enums.InterviewType
@@ -139,6 +163,10 @@ export const AssessmentStatus: typeof $Enums.AssessmentStatus
 export type AssessmentQuestionType = $Enums.AssessmentQuestionType
 
 export const AssessmentQuestionType: typeof $Enums.AssessmentQuestionType
+
+export type VideoRoomStatus = $Enums.VideoRoomStatus
+
+export const VideoRoomStatus: typeof $Enums.VideoRoomStatus
 
 /**
  * ##  Prisma Client ʲˢ
@@ -337,6 +365,36 @@ export class PrismaClient<
     * ```
     */
   get assessmentSubmission(): Prisma.AssessmentSubmissionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.videoInterviewRoom`: Exposes CRUD operations for the **VideoInterviewRoom** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more VideoInterviewRooms
+    * const videoInterviewRooms = await prisma.videoInterviewRoom.findMany()
+    * ```
+    */
+  get videoInterviewRoom(): Prisma.VideoInterviewRoomDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.videoInterviewRecording`: Exposes CRUD operations for the **VideoInterviewRecording** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more VideoInterviewRecordings
+    * const videoInterviewRecordings = await prisma.videoInterviewRecording.findMany()
+    * ```
+    */
+  get videoInterviewRecording(): Prisma.VideoInterviewRecordingDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.videoInterviewInviteLog`: Exposes CRUD operations for the **VideoInterviewInviteLog** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more VideoInterviewInviteLogs
+    * const videoInterviewInviteLogs = await prisma.videoInterviewInviteLog.findMany()
+    * ```
+    */
+  get videoInterviewInviteLog(): Prisma.VideoInterviewInviteLogDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -785,7 +843,10 @@ export namespace Prisma {
     InterviewReport: 'InterviewReport',
     Assessment: 'Assessment',
     AssessmentQuestion: 'AssessmentQuestion',
-    AssessmentSubmission: 'AssessmentSubmission'
+    AssessmentSubmission: 'AssessmentSubmission',
+    VideoInterviewRoom: 'VideoInterviewRoom',
+    VideoInterviewRecording: 'VideoInterviewRecording',
+    VideoInterviewInviteLog: 'VideoInterviewInviteLog'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -804,7 +865,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "interview" | "interviewQuestion" | "interviewAnswer" | "interviewEvaluation" | "interviewReport" | "assessment" | "assessmentQuestion" | "assessmentSubmission"
+      modelProps: "interview" | "interviewQuestion" | "interviewAnswer" | "interviewEvaluation" | "interviewReport" | "assessment" | "assessmentQuestion" | "assessmentSubmission" | "videoInterviewRoom" | "videoInterviewRecording" | "videoInterviewInviteLog"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1400,6 +1461,228 @@ export namespace Prisma {
           }
         }
       }
+      VideoInterviewRoom: {
+        payload: Prisma.$VideoInterviewRoomPayload<ExtArgs>
+        fields: Prisma.VideoInterviewRoomFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.VideoInterviewRoomFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewRoomPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.VideoInterviewRoomFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewRoomPayload>
+          }
+          findFirst: {
+            args: Prisma.VideoInterviewRoomFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewRoomPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.VideoInterviewRoomFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewRoomPayload>
+          }
+          findMany: {
+            args: Prisma.VideoInterviewRoomFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewRoomPayload>[]
+          }
+          create: {
+            args: Prisma.VideoInterviewRoomCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewRoomPayload>
+          }
+          createMany: {
+            args: Prisma.VideoInterviewRoomCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.VideoInterviewRoomCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewRoomPayload>[]
+          }
+          delete: {
+            args: Prisma.VideoInterviewRoomDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewRoomPayload>
+          }
+          update: {
+            args: Prisma.VideoInterviewRoomUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewRoomPayload>
+          }
+          deleteMany: {
+            args: Prisma.VideoInterviewRoomDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.VideoInterviewRoomUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.VideoInterviewRoomUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewRoomPayload>[]
+          }
+          upsert: {
+            args: Prisma.VideoInterviewRoomUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewRoomPayload>
+          }
+          aggregate: {
+            args: Prisma.VideoInterviewRoomAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateVideoInterviewRoom>
+          }
+          groupBy: {
+            args: Prisma.VideoInterviewRoomGroupByArgs<ExtArgs>
+            result: $Utils.Optional<VideoInterviewRoomGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.VideoInterviewRoomCountArgs<ExtArgs>
+            result: $Utils.Optional<VideoInterviewRoomCountAggregateOutputType> | number
+          }
+        }
+      }
+      VideoInterviewRecording: {
+        payload: Prisma.$VideoInterviewRecordingPayload<ExtArgs>
+        fields: Prisma.VideoInterviewRecordingFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.VideoInterviewRecordingFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewRecordingPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.VideoInterviewRecordingFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewRecordingPayload>
+          }
+          findFirst: {
+            args: Prisma.VideoInterviewRecordingFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewRecordingPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.VideoInterviewRecordingFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewRecordingPayload>
+          }
+          findMany: {
+            args: Prisma.VideoInterviewRecordingFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewRecordingPayload>[]
+          }
+          create: {
+            args: Prisma.VideoInterviewRecordingCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewRecordingPayload>
+          }
+          createMany: {
+            args: Prisma.VideoInterviewRecordingCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.VideoInterviewRecordingCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewRecordingPayload>[]
+          }
+          delete: {
+            args: Prisma.VideoInterviewRecordingDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewRecordingPayload>
+          }
+          update: {
+            args: Prisma.VideoInterviewRecordingUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewRecordingPayload>
+          }
+          deleteMany: {
+            args: Prisma.VideoInterviewRecordingDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.VideoInterviewRecordingUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.VideoInterviewRecordingUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewRecordingPayload>[]
+          }
+          upsert: {
+            args: Prisma.VideoInterviewRecordingUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewRecordingPayload>
+          }
+          aggregate: {
+            args: Prisma.VideoInterviewRecordingAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateVideoInterviewRecording>
+          }
+          groupBy: {
+            args: Prisma.VideoInterviewRecordingGroupByArgs<ExtArgs>
+            result: $Utils.Optional<VideoInterviewRecordingGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.VideoInterviewRecordingCountArgs<ExtArgs>
+            result: $Utils.Optional<VideoInterviewRecordingCountAggregateOutputType> | number
+          }
+        }
+      }
+      VideoInterviewInviteLog: {
+        payload: Prisma.$VideoInterviewInviteLogPayload<ExtArgs>
+        fields: Prisma.VideoInterviewInviteLogFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.VideoInterviewInviteLogFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewInviteLogPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.VideoInterviewInviteLogFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewInviteLogPayload>
+          }
+          findFirst: {
+            args: Prisma.VideoInterviewInviteLogFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewInviteLogPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.VideoInterviewInviteLogFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewInviteLogPayload>
+          }
+          findMany: {
+            args: Prisma.VideoInterviewInviteLogFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewInviteLogPayload>[]
+          }
+          create: {
+            args: Prisma.VideoInterviewInviteLogCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewInviteLogPayload>
+          }
+          createMany: {
+            args: Prisma.VideoInterviewInviteLogCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.VideoInterviewInviteLogCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewInviteLogPayload>[]
+          }
+          delete: {
+            args: Prisma.VideoInterviewInviteLogDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewInviteLogPayload>
+          }
+          update: {
+            args: Prisma.VideoInterviewInviteLogUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewInviteLogPayload>
+          }
+          deleteMany: {
+            args: Prisma.VideoInterviewInviteLogDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.VideoInterviewInviteLogUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.VideoInterviewInviteLogUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewInviteLogPayload>[]
+          }
+          upsert: {
+            args: Prisma.VideoInterviewInviteLogUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VideoInterviewInviteLogPayload>
+          }
+          aggregate: {
+            args: Prisma.VideoInterviewInviteLogAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateVideoInterviewInviteLog>
+          }
+          groupBy: {
+            args: Prisma.VideoInterviewInviteLogGroupByArgs<ExtArgs>
+            result: $Utils.Optional<VideoInterviewInviteLogGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.VideoInterviewInviteLogCountArgs<ExtArgs>
+            result: $Utils.Optional<VideoInterviewInviteLogCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1504,6 +1787,9 @@ export namespace Prisma {
     assessment?: AssessmentOmit
     assessmentQuestion?: AssessmentQuestionOmit
     assessmentSubmission?: AssessmentSubmissionOmit
+    videoInterviewRoom?: VideoInterviewRoomOmit
+    videoInterviewRecording?: VideoInterviewRecordingOmit
+    videoInterviewInviteLog?: VideoInterviewInviteLogOmit
   }
 
   /* Types for Logging */
@@ -1665,6 +1951,46 @@ export namespace Prisma {
    */
   export type AssessmentCountOutputTypeCountSubmissionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: AssessmentSubmissionWhereInput
+  }
+
+
+  /**
+   * Count Type VideoInterviewRoomCountOutputType
+   */
+
+  export type VideoInterviewRoomCountOutputType = {
+    recordings: number
+    invites: number
+  }
+
+  export type VideoInterviewRoomCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    recordings?: boolean | VideoInterviewRoomCountOutputTypeCountRecordingsArgs
+    invites?: boolean | VideoInterviewRoomCountOutputTypeCountInvitesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * VideoInterviewRoomCountOutputType without action
+   */
+  export type VideoInterviewRoomCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewRoomCountOutputType
+     */
+    select?: VideoInterviewRoomCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * VideoInterviewRoomCountOutputType without action
+   */
+  export type VideoInterviewRoomCountOutputTypeCountRecordingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: VideoInterviewRecordingWhereInput
+  }
+
+  /**
+   * VideoInterviewRoomCountOutputType without action
+   */
+  export type VideoInterviewRoomCountOutputTypeCountInvitesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: VideoInterviewInviteLogWhereInput
   }
 
 
@@ -11470,6 +11796,3496 @@ export namespace Prisma {
 
 
   /**
+   * Model VideoInterviewRoom
+   */
+
+  export type AggregateVideoInterviewRoom = {
+    _count: VideoInterviewRoomCountAggregateOutputType | null
+    _avg: VideoInterviewRoomAvgAggregateOutputType | null
+    _sum: VideoInterviewRoomSumAggregateOutputType | null
+    _min: VideoInterviewRoomMinAggregateOutputType | null
+    _max: VideoInterviewRoomMaxAggregateOutputType | null
+  }
+
+  export type VideoInterviewRoomAvgAggregateOutputType = {
+    maxParticipants: number | null
+  }
+
+  export type VideoInterviewRoomSumAggregateOutputType = {
+    maxParticipants: number | null
+  }
+
+  export type VideoInterviewRoomMinAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    roomCode: string | null
+    title: string | null
+    jobId: string | null
+    candidateId: string | null
+    createdByUserId: string | null
+    createdByEmail: string | null
+    maxParticipants: number | null
+    scheduledAt: Date | null
+    status: $Enums.VideoRoomStatus | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type VideoInterviewRoomMaxAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    roomCode: string | null
+    title: string | null
+    jobId: string | null
+    candidateId: string | null
+    createdByUserId: string | null
+    createdByEmail: string | null
+    maxParticipants: number | null
+    scheduledAt: Date | null
+    status: $Enums.VideoRoomStatus | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type VideoInterviewRoomCountAggregateOutputType = {
+    id: number
+    companyId: number
+    roomCode: number
+    title: number
+    jobId: number
+    candidateId: number
+    createdByUserId: number
+    createdByEmail: number
+    maxParticipants: number
+    allowedEmails: number
+    scheduledAt: number
+    status: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type VideoInterviewRoomAvgAggregateInputType = {
+    maxParticipants?: true
+  }
+
+  export type VideoInterviewRoomSumAggregateInputType = {
+    maxParticipants?: true
+  }
+
+  export type VideoInterviewRoomMinAggregateInputType = {
+    id?: true
+    companyId?: true
+    roomCode?: true
+    title?: true
+    jobId?: true
+    candidateId?: true
+    createdByUserId?: true
+    createdByEmail?: true
+    maxParticipants?: true
+    scheduledAt?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type VideoInterviewRoomMaxAggregateInputType = {
+    id?: true
+    companyId?: true
+    roomCode?: true
+    title?: true
+    jobId?: true
+    candidateId?: true
+    createdByUserId?: true
+    createdByEmail?: true
+    maxParticipants?: true
+    scheduledAt?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type VideoInterviewRoomCountAggregateInputType = {
+    id?: true
+    companyId?: true
+    roomCode?: true
+    title?: true
+    jobId?: true
+    candidateId?: true
+    createdByUserId?: true
+    createdByEmail?: true
+    maxParticipants?: true
+    allowedEmails?: true
+    scheduledAt?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type VideoInterviewRoomAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which VideoInterviewRoom to aggregate.
+     */
+    where?: VideoInterviewRoomWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VideoInterviewRooms to fetch.
+     */
+    orderBy?: VideoInterviewRoomOrderByWithRelationInput | VideoInterviewRoomOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: VideoInterviewRoomWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VideoInterviewRooms from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VideoInterviewRooms.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned VideoInterviewRooms
+    **/
+    _count?: true | VideoInterviewRoomCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: VideoInterviewRoomAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: VideoInterviewRoomSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: VideoInterviewRoomMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: VideoInterviewRoomMaxAggregateInputType
+  }
+
+  export type GetVideoInterviewRoomAggregateType<T extends VideoInterviewRoomAggregateArgs> = {
+        [P in keyof T & keyof AggregateVideoInterviewRoom]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateVideoInterviewRoom[P]>
+      : GetScalarType<T[P], AggregateVideoInterviewRoom[P]>
+  }
+
+
+
+
+  export type VideoInterviewRoomGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: VideoInterviewRoomWhereInput
+    orderBy?: VideoInterviewRoomOrderByWithAggregationInput | VideoInterviewRoomOrderByWithAggregationInput[]
+    by: VideoInterviewRoomScalarFieldEnum[] | VideoInterviewRoomScalarFieldEnum
+    having?: VideoInterviewRoomScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: VideoInterviewRoomCountAggregateInputType | true
+    _avg?: VideoInterviewRoomAvgAggregateInputType
+    _sum?: VideoInterviewRoomSumAggregateInputType
+    _min?: VideoInterviewRoomMinAggregateInputType
+    _max?: VideoInterviewRoomMaxAggregateInputType
+  }
+
+  export type VideoInterviewRoomGroupByOutputType = {
+    id: string
+    companyId: string
+    roomCode: string
+    title: string
+    jobId: string | null
+    candidateId: string | null
+    createdByUserId: string
+    createdByEmail: string | null
+    maxParticipants: number
+    allowedEmails: JsonValue
+    scheduledAt: Date | null
+    status: $Enums.VideoRoomStatus
+    createdAt: Date
+    updatedAt: Date
+    _count: VideoInterviewRoomCountAggregateOutputType | null
+    _avg: VideoInterviewRoomAvgAggregateOutputType | null
+    _sum: VideoInterviewRoomSumAggregateOutputType | null
+    _min: VideoInterviewRoomMinAggregateOutputType | null
+    _max: VideoInterviewRoomMaxAggregateOutputType | null
+  }
+
+  type GetVideoInterviewRoomGroupByPayload<T extends VideoInterviewRoomGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<VideoInterviewRoomGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof VideoInterviewRoomGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], VideoInterviewRoomGroupByOutputType[P]>
+            : GetScalarType<T[P], VideoInterviewRoomGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type VideoInterviewRoomSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    roomCode?: boolean
+    title?: boolean
+    jobId?: boolean
+    candidateId?: boolean
+    createdByUserId?: boolean
+    createdByEmail?: boolean
+    maxParticipants?: boolean
+    allowedEmails?: boolean
+    scheduledAt?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    recordings?: boolean | VideoInterviewRoom$recordingsArgs<ExtArgs>
+    invites?: boolean | VideoInterviewRoom$invitesArgs<ExtArgs>
+    _count?: boolean | VideoInterviewRoomCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["videoInterviewRoom"]>
+
+  export type VideoInterviewRoomSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    roomCode?: boolean
+    title?: boolean
+    jobId?: boolean
+    candidateId?: boolean
+    createdByUserId?: boolean
+    createdByEmail?: boolean
+    maxParticipants?: boolean
+    allowedEmails?: boolean
+    scheduledAt?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["videoInterviewRoom"]>
+
+  export type VideoInterviewRoomSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    roomCode?: boolean
+    title?: boolean
+    jobId?: boolean
+    candidateId?: boolean
+    createdByUserId?: boolean
+    createdByEmail?: boolean
+    maxParticipants?: boolean
+    allowedEmails?: boolean
+    scheduledAt?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["videoInterviewRoom"]>
+
+  export type VideoInterviewRoomSelectScalar = {
+    id?: boolean
+    companyId?: boolean
+    roomCode?: boolean
+    title?: boolean
+    jobId?: boolean
+    candidateId?: boolean
+    createdByUserId?: boolean
+    createdByEmail?: boolean
+    maxParticipants?: boolean
+    allowedEmails?: boolean
+    scheduledAt?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type VideoInterviewRoomOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyId" | "roomCode" | "title" | "jobId" | "candidateId" | "createdByUserId" | "createdByEmail" | "maxParticipants" | "allowedEmails" | "scheduledAt" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["videoInterviewRoom"]>
+  export type VideoInterviewRoomInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    recordings?: boolean | VideoInterviewRoom$recordingsArgs<ExtArgs>
+    invites?: boolean | VideoInterviewRoom$invitesArgs<ExtArgs>
+    _count?: boolean | VideoInterviewRoomCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type VideoInterviewRoomIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type VideoInterviewRoomIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $VideoInterviewRoomPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "VideoInterviewRoom"
+    objects: {
+      recordings: Prisma.$VideoInterviewRecordingPayload<ExtArgs>[]
+      invites: Prisma.$VideoInterviewInviteLogPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      companyId: string
+      roomCode: string
+      title: string
+      jobId: string | null
+      candidateId: string | null
+      createdByUserId: string
+      createdByEmail: string | null
+      maxParticipants: number
+      allowedEmails: Prisma.JsonValue
+      scheduledAt: Date | null
+      status: $Enums.VideoRoomStatus
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["videoInterviewRoom"]>
+    composites: {}
+  }
+
+  type VideoInterviewRoomGetPayload<S extends boolean | null | undefined | VideoInterviewRoomDefaultArgs> = $Result.GetResult<Prisma.$VideoInterviewRoomPayload, S>
+
+  type VideoInterviewRoomCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<VideoInterviewRoomFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: VideoInterviewRoomCountAggregateInputType | true
+    }
+
+  export interface VideoInterviewRoomDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['VideoInterviewRoom'], meta: { name: 'VideoInterviewRoom' } }
+    /**
+     * Find zero or one VideoInterviewRoom that matches the filter.
+     * @param {VideoInterviewRoomFindUniqueArgs} args - Arguments to find a VideoInterviewRoom
+     * @example
+     * // Get one VideoInterviewRoom
+     * const videoInterviewRoom = await prisma.videoInterviewRoom.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends VideoInterviewRoomFindUniqueArgs>(args: SelectSubset<T, VideoInterviewRoomFindUniqueArgs<ExtArgs>>): Prisma__VideoInterviewRoomClient<$Result.GetResult<Prisma.$VideoInterviewRoomPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one VideoInterviewRoom that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {VideoInterviewRoomFindUniqueOrThrowArgs} args - Arguments to find a VideoInterviewRoom
+     * @example
+     * // Get one VideoInterviewRoom
+     * const videoInterviewRoom = await prisma.videoInterviewRoom.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends VideoInterviewRoomFindUniqueOrThrowArgs>(args: SelectSubset<T, VideoInterviewRoomFindUniqueOrThrowArgs<ExtArgs>>): Prisma__VideoInterviewRoomClient<$Result.GetResult<Prisma.$VideoInterviewRoomPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first VideoInterviewRoom that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VideoInterviewRoomFindFirstArgs} args - Arguments to find a VideoInterviewRoom
+     * @example
+     * // Get one VideoInterviewRoom
+     * const videoInterviewRoom = await prisma.videoInterviewRoom.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends VideoInterviewRoomFindFirstArgs>(args?: SelectSubset<T, VideoInterviewRoomFindFirstArgs<ExtArgs>>): Prisma__VideoInterviewRoomClient<$Result.GetResult<Prisma.$VideoInterviewRoomPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first VideoInterviewRoom that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VideoInterviewRoomFindFirstOrThrowArgs} args - Arguments to find a VideoInterviewRoom
+     * @example
+     * // Get one VideoInterviewRoom
+     * const videoInterviewRoom = await prisma.videoInterviewRoom.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends VideoInterviewRoomFindFirstOrThrowArgs>(args?: SelectSubset<T, VideoInterviewRoomFindFirstOrThrowArgs<ExtArgs>>): Prisma__VideoInterviewRoomClient<$Result.GetResult<Prisma.$VideoInterviewRoomPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more VideoInterviewRooms that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VideoInterviewRoomFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all VideoInterviewRooms
+     * const videoInterviewRooms = await prisma.videoInterviewRoom.findMany()
+     * 
+     * // Get first 10 VideoInterviewRooms
+     * const videoInterviewRooms = await prisma.videoInterviewRoom.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const videoInterviewRoomWithIdOnly = await prisma.videoInterviewRoom.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends VideoInterviewRoomFindManyArgs>(args?: SelectSubset<T, VideoInterviewRoomFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VideoInterviewRoomPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a VideoInterviewRoom.
+     * @param {VideoInterviewRoomCreateArgs} args - Arguments to create a VideoInterviewRoom.
+     * @example
+     * // Create one VideoInterviewRoom
+     * const VideoInterviewRoom = await prisma.videoInterviewRoom.create({
+     *   data: {
+     *     // ... data to create a VideoInterviewRoom
+     *   }
+     * })
+     * 
+     */
+    create<T extends VideoInterviewRoomCreateArgs>(args: SelectSubset<T, VideoInterviewRoomCreateArgs<ExtArgs>>): Prisma__VideoInterviewRoomClient<$Result.GetResult<Prisma.$VideoInterviewRoomPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many VideoInterviewRooms.
+     * @param {VideoInterviewRoomCreateManyArgs} args - Arguments to create many VideoInterviewRooms.
+     * @example
+     * // Create many VideoInterviewRooms
+     * const videoInterviewRoom = await prisma.videoInterviewRoom.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends VideoInterviewRoomCreateManyArgs>(args?: SelectSubset<T, VideoInterviewRoomCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many VideoInterviewRooms and returns the data saved in the database.
+     * @param {VideoInterviewRoomCreateManyAndReturnArgs} args - Arguments to create many VideoInterviewRooms.
+     * @example
+     * // Create many VideoInterviewRooms
+     * const videoInterviewRoom = await prisma.videoInterviewRoom.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many VideoInterviewRooms and only return the `id`
+     * const videoInterviewRoomWithIdOnly = await prisma.videoInterviewRoom.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends VideoInterviewRoomCreateManyAndReturnArgs>(args?: SelectSubset<T, VideoInterviewRoomCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VideoInterviewRoomPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a VideoInterviewRoom.
+     * @param {VideoInterviewRoomDeleteArgs} args - Arguments to delete one VideoInterviewRoom.
+     * @example
+     * // Delete one VideoInterviewRoom
+     * const VideoInterviewRoom = await prisma.videoInterviewRoom.delete({
+     *   where: {
+     *     // ... filter to delete one VideoInterviewRoom
+     *   }
+     * })
+     * 
+     */
+    delete<T extends VideoInterviewRoomDeleteArgs>(args: SelectSubset<T, VideoInterviewRoomDeleteArgs<ExtArgs>>): Prisma__VideoInterviewRoomClient<$Result.GetResult<Prisma.$VideoInterviewRoomPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one VideoInterviewRoom.
+     * @param {VideoInterviewRoomUpdateArgs} args - Arguments to update one VideoInterviewRoom.
+     * @example
+     * // Update one VideoInterviewRoom
+     * const videoInterviewRoom = await prisma.videoInterviewRoom.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends VideoInterviewRoomUpdateArgs>(args: SelectSubset<T, VideoInterviewRoomUpdateArgs<ExtArgs>>): Prisma__VideoInterviewRoomClient<$Result.GetResult<Prisma.$VideoInterviewRoomPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more VideoInterviewRooms.
+     * @param {VideoInterviewRoomDeleteManyArgs} args - Arguments to filter VideoInterviewRooms to delete.
+     * @example
+     * // Delete a few VideoInterviewRooms
+     * const { count } = await prisma.videoInterviewRoom.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends VideoInterviewRoomDeleteManyArgs>(args?: SelectSubset<T, VideoInterviewRoomDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more VideoInterviewRooms.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VideoInterviewRoomUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many VideoInterviewRooms
+     * const videoInterviewRoom = await prisma.videoInterviewRoom.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends VideoInterviewRoomUpdateManyArgs>(args: SelectSubset<T, VideoInterviewRoomUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more VideoInterviewRooms and returns the data updated in the database.
+     * @param {VideoInterviewRoomUpdateManyAndReturnArgs} args - Arguments to update many VideoInterviewRooms.
+     * @example
+     * // Update many VideoInterviewRooms
+     * const videoInterviewRoom = await prisma.videoInterviewRoom.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more VideoInterviewRooms and only return the `id`
+     * const videoInterviewRoomWithIdOnly = await prisma.videoInterviewRoom.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends VideoInterviewRoomUpdateManyAndReturnArgs>(args: SelectSubset<T, VideoInterviewRoomUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VideoInterviewRoomPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one VideoInterviewRoom.
+     * @param {VideoInterviewRoomUpsertArgs} args - Arguments to update or create a VideoInterviewRoom.
+     * @example
+     * // Update or create a VideoInterviewRoom
+     * const videoInterviewRoom = await prisma.videoInterviewRoom.upsert({
+     *   create: {
+     *     // ... data to create a VideoInterviewRoom
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the VideoInterviewRoom we want to update
+     *   }
+     * })
+     */
+    upsert<T extends VideoInterviewRoomUpsertArgs>(args: SelectSubset<T, VideoInterviewRoomUpsertArgs<ExtArgs>>): Prisma__VideoInterviewRoomClient<$Result.GetResult<Prisma.$VideoInterviewRoomPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of VideoInterviewRooms.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VideoInterviewRoomCountArgs} args - Arguments to filter VideoInterviewRooms to count.
+     * @example
+     * // Count the number of VideoInterviewRooms
+     * const count = await prisma.videoInterviewRoom.count({
+     *   where: {
+     *     // ... the filter for the VideoInterviewRooms we want to count
+     *   }
+     * })
+    **/
+    count<T extends VideoInterviewRoomCountArgs>(
+      args?: Subset<T, VideoInterviewRoomCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], VideoInterviewRoomCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a VideoInterviewRoom.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VideoInterviewRoomAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends VideoInterviewRoomAggregateArgs>(args: Subset<T, VideoInterviewRoomAggregateArgs>): Prisma.PrismaPromise<GetVideoInterviewRoomAggregateType<T>>
+
+    /**
+     * Group by VideoInterviewRoom.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VideoInterviewRoomGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends VideoInterviewRoomGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: VideoInterviewRoomGroupByArgs['orderBy'] }
+        : { orderBy?: VideoInterviewRoomGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, VideoInterviewRoomGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetVideoInterviewRoomGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the VideoInterviewRoom model
+   */
+  readonly fields: VideoInterviewRoomFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for VideoInterviewRoom.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__VideoInterviewRoomClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    recordings<T extends VideoInterviewRoom$recordingsArgs<ExtArgs> = {}>(args?: Subset<T, VideoInterviewRoom$recordingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VideoInterviewRecordingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    invites<T extends VideoInterviewRoom$invitesArgs<ExtArgs> = {}>(args?: Subset<T, VideoInterviewRoom$invitesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VideoInterviewInviteLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the VideoInterviewRoom model
+   */
+  interface VideoInterviewRoomFieldRefs {
+    readonly id: FieldRef<"VideoInterviewRoom", 'String'>
+    readonly companyId: FieldRef<"VideoInterviewRoom", 'String'>
+    readonly roomCode: FieldRef<"VideoInterviewRoom", 'String'>
+    readonly title: FieldRef<"VideoInterviewRoom", 'String'>
+    readonly jobId: FieldRef<"VideoInterviewRoom", 'String'>
+    readonly candidateId: FieldRef<"VideoInterviewRoom", 'String'>
+    readonly createdByUserId: FieldRef<"VideoInterviewRoom", 'String'>
+    readonly createdByEmail: FieldRef<"VideoInterviewRoom", 'String'>
+    readonly maxParticipants: FieldRef<"VideoInterviewRoom", 'Int'>
+    readonly allowedEmails: FieldRef<"VideoInterviewRoom", 'Json'>
+    readonly scheduledAt: FieldRef<"VideoInterviewRoom", 'DateTime'>
+    readonly status: FieldRef<"VideoInterviewRoom", 'VideoRoomStatus'>
+    readonly createdAt: FieldRef<"VideoInterviewRoom", 'DateTime'>
+    readonly updatedAt: FieldRef<"VideoInterviewRoom", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * VideoInterviewRoom findUnique
+   */
+  export type VideoInterviewRoomFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewRoom
+     */
+    select?: VideoInterviewRoomSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewRoom
+     */
+    omit?: VideoInterviewRoomOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewRoomInclude<ExtArgs> | null
+    /**
+     * Filter, which VideoInterviewRoom to fetch.
+     */
+    where: VideoInterviewRoomWhereUniqueInput
+  }
+
+  /**
+   * VideoInterviewRoom findUniqueOrThrow
+   */
+  export type VideoInterviewRoomFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewRoom
+     */
+    select?: VideoInterviewRoomSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewRoom
+     */
+    omit?: VideoInterviewRoomOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewRoomInclude<ExtArgs> | null
+    /**
+     * Filter, which VideoInterviewRoom to fetch.
+     */
+    where: VideoInterviewRoomWhereUniqueInput
+  }
+
+  /**
+   * VideoInterviewRoom findFirst
+   */
+  export type VideoInterviewRoomFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewRoom
+     */
+    select?: VideoInterviewRoomSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewRoom
+     */
+    omit?: VideoInterviewRoomOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewRoomInclude<ExtArgs> | null
+    /**
+     * Filter, which VideoInterviewRoom to fetch.
+     */
+    where?: VideoInterviewRoomWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VideoInterviewRooms to fetch.
+     */
+    orderBy?: VideoInterviewRoomOrderByWithRelationInput | VideoInterviewRoomOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for VideoInterviewRooms.
+     */
+    cursor?: VideoInterviewRoomWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VideoInterviewRooms from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VideoInterviewRooms.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of VideoInterviewRooms.
+     */
+    distinct?: VideoInterviewRoomScalarFieldEnum | VideoInterviewRoomScalarFieldEnum[]
+  }
+
+  /**
+   * VideoInterviewRoom findFirstOrThrow
+   */
+  export type VideoInterviewRoomFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewRoom
+     */
+    select?: VideoInterviewRoomSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewRoom
+     */
+    omit?: VideoInterviewRoomOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewRoomInclude<ExtArgs> | null
+    /**
+     * Filter, which VideoInterviewRoom to fetch.
+     */
+    where?: VideoInterviewRoomWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VideoInterviewRooms to fetch.
+     */
+    orderBy?: VideoInterviewRoomOrderByWithRelationInput | VideoInterviewRoomOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for VideoInterviewRooms.
+     */
+    cursor?: VideoInterviewRoomWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VideoInterviewRooms from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VideoInterviewRooms.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of VideoInterviewRooms.
+     */
+    distinct?: VideoInterviewRoomScalarFieldEnum | VideoInterviewRoomScalarFieldEnum[]
+  }
+
+  /**
+   * VideoInterviewRoom findMany
+   */
+  export type VideoInterviewRoomFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewRoom
+     */
+    select?: VideoInterviewRoomSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewRoom
+     */
+    omit?: VideoInterviewRoomOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewRoomInclude<ExtArgs> | null
+    /**
+     * Filter, which VideoInterviewRooms to fetch.
+     */
+    where?: VideoInterviewRoomWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VideoInterviewRooms to fetch.
+     */
+    orderBy?: VideoInterviewRoomOrderByWithRelationInput | VideoInterviewRoomOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing VideoInterviewRooms.
+     */
+    cursor?: VideoInterviewRoomWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VideoInterviewRooms from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VideoInterviewRooms.
+     */
+    skip?: number
+    distinct?: VideoInterviewRoomScalarFieldEnum | VideoInterviewRoomScalarFieldEnum[]
+  }
+
+  /**
+   * VideoInterviewRoom create
+   */
+  export type VideoInterviewRoomCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewRoom
+     */
+    select?: VideoInterviewRoomSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewRoom
+     */
+    omit?: VideoInterviewRoomOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewRoomInclude<ExtArgs> | null
+    /**
+     * The data needed to create a VideoInterviewRoom.
+     */
+    data: XOR<VideoInterviewRoomCreateInput, VideoInterviewRoomUncheckedCreateInput>
+  }
+
+  /**
+   * VideoInterviewRoom createMany
+   */
+  export type VideoInterviewRoomCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many VideoInterviewRooms.
+     */
+    data: VideoInterviewRoomCreateManyInput | VideoInterviewRoomCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * VideoInterviewRoom createManyAndReturn
+   */
+  export type VideoInterviewRoomCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewRoom
+     */
+    select?: VideoInterviewRoomSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewRoom
+     */
+    omit?: VideoInterviewRoomOmit<ExtArgs> | null
+    /**
+     * The data used to create many VideoInterviewRooms.
+     */
+    data: VideoInterviewRoomCreateManyInput | VideoInterviewRoomCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * VideoInterviewRoom update
+   */
+  export type VideoInterviewRoomUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewRoom
+     */
+    select?: VideoInterviewRoomSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewRoom
+     */
+    omit?: VideoInterviewRoomOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewRoomInclude<ExtArgs> | null
+    /**
+     * The data needed to update a VideoInterviewRoom.
+     */
+    data: XOR<VideoInterviewRoomUpdateInput, VideoInterviewRoomUncheckedUpdateInput>
+    /**
+     * Choose, which VideoInterviewRoom to update.
+     */
+    where: VideoInterviewRoomWhereUniqueInput
+  }
+
+  /**
+   * VideoInterviewRoom updateMany
+   */
+  export type VideoInterviewRoomUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update VideoInterviewRooms.
+     */
+    data: XOR<VideoInterviewRoomUpdateManyMutationInput, VideoInterviewRoomUncheckedUpdateManyInput>
+    /**
+     * Filter which VideoInterviewRooms to update
+     */
+    where?: VideoInterviewRoomWhereInput
+    /**
+     * Limit how many VideoInterviewRooms to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * VideoInterviewRoom updateManyAndReturn
+   */
+  export type VideoInterviewRoomUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewRoom
+     */
+    select?: VideoInterviewRoomSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewRoom
+     */
+    omit?: VideoInterviewRoomOmit<ExtArgs> | null
+    /**
+     * The data used to update VideoInterviewRooms.
+     */
+    data: XOR<VideoInterviewRoomUpdateManyMutationInput, VideoInterviewRoomUncheckedUpdateManyInput>
+    /**
+     * Filter which VideoInterviewRooms to update
+     */
+    where?: VideoInterviewRoomWhereInput
+    /**
+     * Limit how many VideoInterviewRooms to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * VideoInterviewRoom upsert
+   */
+  export type VideoInterviewRoomUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewRoom
+     */
+    select?: VideoInterviewRoomSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewRoom
+     */
+    omit?: VideoInterviewRoomOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewRoomInclude<ExtArgs> | null
+    /**
+     * The filter to search for the VideoInterviewRoom to update in case it exists.
+     */
+    where: VideoInterviewRoomWhereUniqueInput
+    /**
+     * In case the VideoInterviewRoom found by the `where` argument doesn't exist, create a new VideoInterviewRoom with this data.
+     */
+    create: XOR<VideoInterviewRoomCreateInput, VideoInterviewRoomUncheckedCreateInput>
+    /**
+     * In case the VideoInterviewRoom was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<VideoInterviewRoomUpdateInput, VideoInterviewRoomUncheckedUpdateInput>
+  }
+
+  /**
+   * VideoInterviewRoom delete
+   */
+  export type VideoInterviewRoomDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewRoom
+     */
+    select?: VideoInterviewRoomSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewRoom
+     */
+    omit?: VideoInterviewRoomOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewRoomInclude<ExtArgs> | null
+    /**
+     * Filter which VideoInterviewRoom to delete.
+     */
+    where: VideoInterviewRoomWhereUniqueInput
+  }
+
+  /**
+   * VideoInterviewRoom deleteMany
+   */
+  export type VideoInterviewRoomDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which VideoInterviewRooms to delete
+     */
+    where?: VideoInterviewRoomWhereInput
+    /**
+     * Limit how many VideoInterviewRooms to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * VideoInterviewRoom.recordings
+   */
+  export type VideoInterviewRoom$recordingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewRecording
+     */
+    select?: VideoInterviewRecordingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewRecording
+     */
+    omit?: VideoInterviewRecordingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewRecordingInclude<ExtArgs> | null
+    where?: VideoInterviewRecordingWhereInput
+    orderBy?: VideoInterviewRecordingOrderByWithRelationInput | VideoInterviewRecordingOrderByWithRelationInput[]
+    cursor?: VideoInterviewRecordingWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: VideoInterviewRecordingScalarFieldEnum | VideoInterviewRecordingScalarFieldEnum[]
+  }
+
+  /**
+   * VideoInterviewRoom.invites
+   */
+  export type VideoInterviewRoom$invitesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewInviteLog
+     */
+    select?: VideoInterviewInviteLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewInviteLog
+     */
+    omit?: VideoInterviewInviteLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewInviteLogInclude<ExtArgs> | null
+    where?: VideoInterviewInviteLogWhereInput
+    orderBy?: VideoInterviewInviteLogOrderByWithRelationInput | VideoInterviewInviteLogOrderByWithRelationInput[]
+    cursor?: VideoInterviewInviteLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: VideoInterviewInviteLogScalarFieldEnum | VideoInterviewInviteLogScalarFieldEnum[]
+  }
+
+  /**
+   * VideoInterviewRoom without action
+   */
+  export type VideoInterviewRoomDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewRoom
+     */
+    select?: VideoInterviewRoomSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewRoom
+     */
+    omit?: VideoInterviewRoomOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewRoomInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model VideoInterviewRecording
+   */
+
+  export type AggregateVideoInterviewRecording = {
+    _count: VideoInterviewRecordingCountAggregateOutputType | null
+    _avg: VideoInterviewRecordingAvgAggregateOutputType | null
+    _sum: VideoInterviewRecordingSumAggregateOutputType | null
+    _min: VideoInterviewRecordingMinAggregateOutputType | null
+    _max: VideoInterviewRecordingMaxAggregateOutputType | null
+  }
+
+  export type VideoInterviewRecordingAvgAggregateOutputType = {
+    fileSizeBytes: number | null
+    durationSeconds: number | null
+  }
+
+  export type VideoInterviewRecordingSumAggregateOutputType = {
+    fileSizeBytes: number | null
+    durationSeconds: number | null
+  }
+
+  export type VideoInterviewRecordingMinAggregateOutputType = {
+    id: string | null
+    roomId: string | null
+    companyId: string | null
+    recordedByEmail: string | null
+    fileName: string | null
+    mimeType: string | null
+    fileSizeBytes: number | null
+    storagePath: string | null
+    durationSeconds: number | null
+    createdAt: Date | null
+  }
+
+  export type VideoInterviewRecordingMaxAggregateOutputType = {
+    id: string | null
+    roomId: string | null
+    companyId: string | null
+    recordedByEmail: string | null
+    fileName: string | null
+    mimeType: string | null
+    fileSizeBytes: number | null
+    storagePath: string | null
+    durationSeconds: number | null
+    createdAt: Date | null
+  }
+
+  export type VideoInterviewRecordingCountAggregateOutputType = {
+    id: number
+    roomId: number
+    companyId: number
+    recordedByEmail: number
+    fileName: number
+    mimeType: number
+    fileSizeBytes: number
+    storagePath: number
+    durationSeconds: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type VideoInterviewRecordingAvgAggregateInputType = {
+    fileSizeBytes?: true
+    durationSeconds?: true
+  }
+
+  export type VideoInterviewRecordingSumAggregateInputType = {
+    fileSizeBytes?: true
+    durationSeconds?: true
+  }
+
+  export type VideoInterviewRecordingMinAggregateInputType = {
+    id?: true
+    roomId?: true
+    companyId?: true
+    recordedByEmail?: true
+    fileName?: true
+    mimeType?: true
+    fileSizeBytes?: true
+    storagePath?: true
+    durationSeconds?: true
+    createdAt?: true
+  }
+
+  export type VideoInterviewRecordingMaxAggregateInputType = {
+    id?: true
+    roomId?: true
+    companyId?: true
+    recordedByEmail?: true
+    fileName?: true
+    mimeType?: true
+    fileSizeBytes?: true
+    storagePath?: true
+    durationSeconds?: true
+    createdAt?: true
+  }
+
+  export type VideoInterviewRecordingCountAggregateInputType = {
+    id?: true
+    roomId?: true
+    companyId?: true
+    recordedByEmail?: true
+    fileName?: true
+    mimeType?: true
+    fileSizeBytes?: true
+    storagePath?: true
+    durationSeconds?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type VideoInterviewRecordingAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which VideoInterviewRecording to aggregate.
+     */
+    where?: VideoInterviewRecordingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VideoInterviewRecordings to fetch.
+     */
+    orderBy?: VideoInterviewRecordingOrderByWithRelationInput | VideoInterviewRecordingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: VideoInterviewRecordingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VideoInterviewRecordings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VideoInterviewRecordings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned VideoInterviewRecordings
+    **/
+    _count?: true | VideoInterviewRecordingCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: VideoInterviewRecordingAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: VideoInterviewRecordingSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: VideoInterviewRecordingMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: VideoInterviewRecordingMaxAggregateInputType
+  }
+
+  export type GetVideoInterviewRecordingAggregateType<T extends VideoInterviewRecordingAggregateArgs> = {
+        [P in keyof T & keyof AggregateVideoInterviewRecording]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateVideoInterviewRecording[P]>
+      : GetScalarType<T[P], AggregateVideoInterviewRecording[P]>
+  }
+
+
+
+
+  export type VideoInterviewRecordingGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: VideoInterviewRecordingWhereInput
+    orderBy?: VideoInterviewRecordingOrderByWithAggregationInput | VideoInterviewRecordingOrderByWithAggregationInput[]
+    by: VideoInterviewRecordingScalarFieldEnum[] | VideoInterviewRecordingScalarFieldEnum
+    having?: VideoInterviewRecordingScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: VideoInterviewRecordingCountAggregateInputType | true
+    _avg?: VideoInterviewRecordingAvgAggregateInputType
+    _sum?: VideoInterviewRecordingSumAggregateInputType
+    _min?: VideoInterviewRecordingMinAggregateInputType
+    _max?: VideoInterviewRecordingMaxAggregateInputType
+  }
+
+  export type VideoInterviewRecordingGroupByOutputType = {
+    id: string
+    roomId: string
+    companyId: string
+    recordedByEmail: string | null
+    fileName: string
+    mimeType: string
+    fileSizeBytes: number
+    storagePath: string
+    durationSeconds: number | null
+    createdAt: Date
+    _count: VideoInterviewRecordingCountAggregateOutputType | null
+    _avg: VideoInterviewRecordingAvgAggregateOutputType | null
+    _sum: VideoInterviewRecordingSumAggregateOutputType | null
+    _min: VideoInterviewRecordingMinAggregateOutputType | null
+    _max: VideoInterviewRecordingMaxAggregateOutputType | null
+  }
+
+  type GetVideoInterviewRecordingGroupByPayload<T extends VideoInterviewRecordingGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<VideoInterviewRecordingGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof VideoInterviewRecordingGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], VideoInterviewRecordingGroupByOutputType[P]>
+            : GetScalarType<T[P], VideoInterviewRecordingGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type VideoInterviewRecordingSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    roomId?: boolean
+    companyId?: boolean
+    recordedByEmail?: boolean
+    fileName?: boolean
+    mimeType?: boolean
+    fileSizeBytes?: boolean
+    storagePath?: boolean
+    durationSeconds?: boolean
+    createdAt?: boolean
+    room?: boolean | VideoInterviewRoomDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["videoInterviewRecording"]>
+
+  export type VideoInterviewRecordingSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    roomId?: boolean
+    companyId?: boolean
+    recordedByEmail?: boolean
+    fileName?: boolean
+    mimeType?: boolean
+    fileSizeBytes?: boolean
+    storagePath?: boolean
+    durationSeconds?: boolean
+    createdAt?: boolean
+    room?: boolean | VideoInterviewRoomDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["videoInterviewRecording"]>
+
+  export type VideoInterviewRecordingSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    roomId?: boolean
+    companyId?: boolean
+    recordedByEmail?: boolean
+    fileName?: boolean
+    mimeType?: boolean
+    fileSizeBytes?: boolean
+    storagePath?: boolean
+    durationSeconds?: boolean
+    createdAt?: boolean
+    room?: boolean | VideoInterviewRoomDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["videoInterviewRecording"]>
+
+  export type VideoInterviewRecordingSelectScalar = {
+    id?: boolean
+    roomId?: boolean
+    companyId?: boolean
+    recordedByEmail?: boolean
+    fileName?: boolean
+    mimeType?: boolean
+    fileSizeBytes?: boolean
+    storagePath?: boolean
+    durationSeconds?: boolean
+    createdAt?: boolean
+  }
+
+  export type VideoInterviewRecordingOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "roomId" | "companyId" | "recordedByEmail" | "fileName" | "mimeType" | "fileSizeBytes" | "storagePath" | "durationSeconds" | "createdAt", ExtArgs["result"]["videoInterviewRecording"]>
+  export type VideoInterviewRecordingInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    room?: boolean | VideoInterviewRoomDefaultArgs<ExtArgs>
+  }
+  export type VideoInterviewRecordingIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    room?: boolean | VideoInterviewRoomDefaultArgs<ExtArgs>
+  }
+  export type VideoInterviewRecordingIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    room?: boolean | VideoInterviewRoomDefaultArgs<ExtArgs>
+  }
+
+  export type $VideoInterviewRecordingPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "VideoInterviewRecording"
+    objects: {
+      room: Prisma.$VideoInterviewRoomPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      roomId: string
+      companyId: string
+      recordedByEmail: string | null
+      fileName: string
+      mimeType: string
+      fileSizeBytes: number
+      storagePath: string
+      durationSeconds: number | null
+      createdAt: Date
+    }, ExtArgs["result"]["videoInterviewRecording"]>
+    composites: {}
+  }
+
+  type VideoInterviewRecordingGetPayload<S extends boolean | null | undefined | VideoInterviewRecordingDefaultArgs> = $Result.GetResult<Prisma.$VideoInterviewRecordingPayload, S>
+
+  type VideoInterviewRecordingCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<VideoInterviewRecordingFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: VideoInterviewRecordingCountAggregateInputType | true
+    }
+
+  export interface VideoInterviewRecordingDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['VideoInterviewRecording'], meta: { name: 'VideoInterviewRecording' } }
+    /**
+     * Find zero or one VideoInterviewRecording that matches the filter.
+     * @param {VideoInterviewRecordingFindUniqueArgs} args - Arguments to find a VideoInterviewRecording
+     * @example
+     * // Get one VideoInterviewRecording
+     * const videoInterviewRecording = await prisma.videoInterviewRecording.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends VideoInterviewRecordingFindUniqueArgs>(args: SelectSubset<T, VideoInterviewRecordingFindUniqueArgs<ExtArgs>>): Prisma__VideoInterviewRecordingClient<$Result.GetResult<Prisma.$VideoInterviewRecordingPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one VideoInterviewRecording that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {VideoInterviewRecordingFindUniqueOrThrowArgs} args - Arguments to find a VideoInterviewRecording
+     * @example
+     * // Get one VideoInterviewRecording
+     * const videoInterviewRecording = await prisma.videoInterviewRecording.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends VideoInterviewRecordingFindUniqueOrThrowArgs>(args: SelectSubset<T, VideoInterviewRecordingFindUniqueOrThrowArgs<ExtArgs>>): Prisma__VideoInterviewRecordingClient<$Result.GetResult<Prisma.$VideoInterviewRecordingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first VideoInterviewRecording that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VideoInterviewRecordingFindFirstArgs} args - Arguments to find a VideoInterviewRecording
+     * @example
+     * // Get one VideoInterviewRecording
+     * const videoInterviewRecording = await prisma.videoInterviewRecording.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends VideoInterviewRecordingFindFirstArgs>(args?: SelectSubset<T, VideoInterviewRecordingFindFirstArgs<ExtArgs>>): Prisma__VideoInterviewRecordingClient<$Result.GetResult<Prisma.$VideoInterviewRecordingPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first VideoInterviewRecording that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VideoInterviewRecordingFindFirstOrThrowArgs} args - Arguments to find a VideoInterviewRecording
+     * @example
+     * // Get one VideoInterviewRecording
+     * const videoInterviewRecording = await prisma.videoInterviewRecording.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends VideoInterviewRecordingFindFirstOrThrowArgs>(args?: SelectSubset<T, VideoInterviewRecordingFindFirstOrThrowArgs<ExtArgs>>): Prisma__VideoInterviewRecordingClient<$Result.GetResult<Prisma.$VideoInterviewRecordingPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more VideoInterviewRecordings that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VideoInterviewRecordingFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all VideoInterviewRecordings
+     * const videoInterviewRecordings = await prisma.videoInterviewRecording.findMany()
+     * 
+     * // Get first 10 VideoInterviewRecordings
+     * const videoInterviewRecordings = await prisma.videoInterviewRecording.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const videoInterviewRecordingWithIdOnly = await prisma.videoInterviewRecording.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends VideoInterviewRecordingFindManyArgs>(args?: SelectSubset<T, VideoInterviewRecordingFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VideoInterviewRecordingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a VideoInterviewRecording.
+     * @param {VideoInterviewRecordingCreateArgs} args - Arguments to create a VideoInterviewRecording.
+     * @example
+     * // Create one VideoInterviewRecording
+     * const VideoInterviewRecording = await prisma.videoInterviewRecording.create({
+     *   data: {
+     *     // ... data to create a VideoInterviewRecording
+     *   }
+     * })
+     * 
+     */
+    create<T extends VideoInterviewRecordingCreateArgs>(args: SelectSubset<T, VideoInterviewRecordingCreateArgs<ExtArgs>>): Prisma__VideoInterviewRecordingClient<$Result.GetResult<Prisma.$VideoInterviewRecordingPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many VideoInterviewRecordings.
+     * @param {VideoInterviewRecordingCreateManyArgs} args - Arguments to create many VideoInterviewRecordings.
+     * @example
+     * // Create many VideoInterviewRecordings
+     * const videoInterviewRecording = await prisma.videoInterviewRecording.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends VideoInterviewRecordingCreateManyArgs>(args?: SelectSubset<T, VideoInterviewRecordingCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many VideoInterviewRecordings and returns the data saved in the database.
+     * @param {VideoInterviewRecordingCreateManyAndReturnArgs} args - Arguments to create many VideoInterviewRecordings.
+     * @example
+     * // Create many VideoInterviewRecordings
+     * const videoInterviewRecording = await prisma.videoInterviewRecording.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many VideoInterviewRecordings and only return the `id`
+     * const videoInterviewRecordingWithIdOnly = await prisma.videoInterviewRecording.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends VideoInterviewRecordingCreateManyAndReturnArgs>(args?: SelectSubset<T, VideoInterviewRecordingCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VideoInterviewRecordingPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a VideoInterviewRecording.
+     * @param {VideoInterviewRecordingDeleteArgs} args - Arguments to delete one VideoInterviewRecording.
+     * @example
+     * // Delete one VideoInterviewRecording
+     * const VideoInterviewRecording = await prisma.videoInterviewRecording.delete({
+     *   where: {
+     *     // ... filter to delete one VideoInterviewRecording
+     *   }
+     * })
+     * 
+     */
+    delete<T extends VideoInterviewRecordingDeleteArgs>(args: SelectSubset<T, VideoInterviewRecordingDeleteArgs<ExtArgs>>): Prisma__VideoInterviewRecordingClient<$Result.GetResult<Prisma.$VideoInterviewRecordingPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one VideoInterviewRecording.
+     * @param {VideoInterviewRecordingUpdateArgs} args - Arguments to update one VideoInterviewRecording.
+     * @example
+     * // Update one VideoInterviewRecording
+     * const videoInterviewRecording = await prisma.videoInterviewRecording.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends VideoInterviewRecordingUpdateArgs>(args: SelectSubset<T, VideoInterviewRecordingUpdateArgs<ExtArgs>>): Prisma__VideoInterviewRecordingClient<$Result.GetResult<Prisma.$VideoInterviewRecordingPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more VideoInterviewRecordings.
+     * @param {VideoInterviewRecordingDeleteManyArgs} args - Arguments to filter VideoInterviewRecordings to delete.
+     * @example
+     * // Delete a few VideoInterviewRecordings
+     * const { count } = await prisma.videoInterviewRecording.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends VideoInterviewRecordingDeleteManyArgs>(args?: SelectSubset<T, VideoInterviewRecordingDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more VideoInterviewRecordings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VideoInterviewRecordingUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many VideoInterviewRecordings
+     * const videoInterviewRecording = await prisma.videoInterviewRecording.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends VideoInterviewRecordingUpdateManyArgs>(args: SelectSubset<T, VideoInterviewRecordingUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more VideoInterviewRecordings and returns the data updated in the database.
+     * @param {VideoInterviewRecordingUpdateManyAndReturnArgs} args - Arguments to update many VideoInterviewRecordings.
+     * @example
+     * // Update many VideoInterviewRecordings
+     * const videoInterviewRecording = await prisma.videoInterviewRecording.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more VideoInterviewRecordings and only return the `id`
+     * const videoInterviewRecordingWithIdOnly = await prisma.videoInterviewRecording.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends VideoInterviewRecordingUpdateManyAndReturnArgs>(args: SelectSubset<T, VideoInterviewRecordingUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VideoInterviewRecordingPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one VideoInterviewRecording.
+     * @param {VideoInterviewRecordingUpsertArgs} args - Arguments to update or create a VideoInterviewRecording.
+     * @example
+     * // Update or create a VideoInterviewRecording
+     * const videoInterviewRecording = await prisma.videoInterviewRecording.upsert({
+     *   create: {
+     *     // ... data to create a VideoInterviewRecording
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the VideoInterviewRecording we want to update
+     *   }
+     * })
+     */
+    upsert<T extends VideoInterviewRecordingUpsertArgs>(args: SelectSubset<T, VideoInterviewRecordingUpsertArgs<ExtArgs>>): Prisma__VideoInterviewRecordingClient<$Result.GetResult<Prisma.$VideoInterviewRecordingPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of VideoInterviewRecordings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VideoInterviewRecordingCountArgs} args - Arguments to filter VideoInterviewRecordings to count.
+     * @example
+     * // Count the number of VideoInterviewRecordings
+     * const count = await prisma.videoInterviewRecording.count({
+     *   where: {
+     *     // ... the filter for the VideoInterviewRecordings we want to count
+     *   }
+     * })
+    **/
+    count<T extends VideoInterviewRecordingCountArgs>(
+      args?: Subset<T, VideoInterviewRecordingCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], VideoInterviewRecordingCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a VideoInterviewRecording.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VideoInterviewRecordingAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends VideoInterviewRecordingAggregateArgs>(args: Subset<T, VideoInterviewRecordingAggregateArgs>): Prisma.PrismaPromise<GetVideoInterviewRecordingAggregateType<T>>
+
+    /**
+     * Group by VideoInterviewRecording.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VideoInterviewRecordingGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends VideoInterviewRecordingGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: VideoInterviewRecordingGroupByArgs['orderBy'] }
+        : { orderBy?: VideoInterviewRecordingGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, VideoInterviewRecordingGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetVideoInterviewRecordingGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the VideoInterviewRecording model
+   */
+  readonly fields: VideoInterviewRecordingFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for VideoInterviewRecording.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__VideoInterviewRecordingClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    room<T extends VideoInterviewRoomDefaultArgs<ExtArgs> = {}>(args?: Subset<T, VideoInterviewRoomDefaultArgs<ExtArgs>>): Prisma__VideoInterviewRoomClient<$Result.GetResult<Prisma.$VideoInterviewRoomPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the VideoInterviewRecording model
+   */
+  interface VideoInterviewRecordingFieldRefs {
+    readonly id: FieldRef<"VideoInterviewRecording", 'String'>
+    readonly roomId: FieldRef<"VideoInterviewRecording", 'String'>
+    readonly companyId: FieldRef<"VideoInterviewRecording", 'String'>
+    readonly recordedByEmail: FieldRef<"VideoInterviewRecording", 'String'>
+    readonly fileName: FieldRef<"VideoInterviewRecording", 'String'>
+    readonly mimeType: FieldRef<"VideoInterviewRecording", 'String'>
+    readonly fileSizeBytes: FieldRef<"VideoInterviewRecording", 'Int'>
+    readonly storagePath: FieldRef<"VideoInterviewRecording", 'String'>
+    readonly durationSeconds: FieldRef<"VideoInterviewRecording", 'Int'>
+    readonly createdAt: FieldRef<"VideoInterviewRecording", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * VideoInterviewRecording findUnique
+   */
+  export type VideoInterviewRecordingFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewRecording
+     */
+    select?: VideoInterviewRecordingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewRecording
+     */
+    omit?: VideoInterviewRecordingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewRecordingInclude<ExtArgs> | null
+    /**
+     * Filter, which VideoInterviewRecording to fetch.
+     */
+    where: VideoInterviewRecordingWhereUniqueInput
+  }
+
+  /**
+   * VideoInterviewRecording findUniqueOrThrow
+   */
+  export type VideoInterviewRecordingFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewRecording
+     */
+    select?: VideoInterviewRecordingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewRecording
+     */
+    omit?: VideoInterviewRecordingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewRecordingInclude<ExtArgs> | null
+    /**
+     * Filter, which VideoInterviewRecording to fetch.
+     */
+    where: VideoInterviewRecordingWhereUniqueInput
+  }
+
+  /**
+   * VideoInterviewRecording findFirst
+   */
+  export type VideoInterviewRecordingFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewRecording
+     */
+    select?: VideoInterviewRecordingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewRecording
+     */
+    omit?: VideoInterviewRecordingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewRecordingInclude<ExtArgs> | null
+    /**
+     * Filter, which VideoInterviewRecording to fetch.
+     */
+    where?: VideoInterviewRecordingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VideoInterviewRecordings to fetch.
+     */
+    orderBy?: VideoInterviewRecordingOrderByWithRelationInput | VideoInterviewRecordingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for VideoInterviewRecordings.
+     */
+    cursor?: VideoInterviewRecordingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VideoInterviewRecordings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VideoInterviewRecordings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of VideoInterviewRecordings.
+     */
+    distinct?: VideoInterviewRecordingScalarFieldEnum | VideoInterviewRecordingScalarFieldEnum[]
+  }
+
+  /**
+   * VideoInterviewRecording findFirstOrThrow
+   */
+  export type VideoInterviewRecordingFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewRecording
+     */
+    select?: VideoInterviewRecordingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewRecording
+     */
+    omit?: VideoInterviewRecordingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewRecordingInclude<ExtArgs> | null
+    /**
+     * Filter, which VideoInterviewRecording to fetch.
+     */
+    where?: VideoInterviewRecordingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VideoInterviewRecordings to fetch.
+     */
+    orderBy?: VideoInterviewRecordingOrderByWithRelationInput | VideoInterviewRecordingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for VideoInterviewRecordings.
+     */
+    cursor?: VideoInterviewRecordingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VideoInterviewRecordings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VideoInterviewRecordings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of VideoInterviewRecordings.
+     */
+    distinct?: VideoInterviewRecordingScalarFieldEnum | VideoInterviewRecordingScalarFieldEnum[]
+  }
+
+  /**
+   * VideoInterviewRecording findMany
+   */
+  export type VideoInterviewRecordingFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewRecording
+     */
+    select?: VideoInterviewRecordingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewRecording
+     */
+    omit?: VideoInterviewRecordingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewRecordingInclude<ExtArgs> | null
+    /**
+     * Filter, which VideoInterviewRecordings to fetch.
+     */
+    where?: VideoInterviewRecordingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VideoInterviewRecordings to fetch.
+     */
+    orderBy?: VideoInterviewRecordingOrderByWithRelationInput | VideoInterviewRecordingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing VideoInterviewRecordings.
+     */
+    cursor?: VideoInterviewRecordingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VideoInterviewRecordings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VideoInterviewRecordings.
+     */
+    skip?: number
+    distinct?: VideoInterviewRecordingScalarFieldEnum | VideoInterviewRecordingScalarFieldEnum[]
+  }
+
+  /**
+   * VideoInterviewRecording create
+   */
+  export type VideoInterviewRecordingCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewRecording
+     */
+    select?: VideoInterviewRecordingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewRecording
+     */
+    omit?: VideoInterviewRecordingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewRecordingInclude<ExtArgs> | null
+    /**
+     * The data needed to create a VideoInterviewRecording.
+     */
+    data: XOR<VideoInterviewRecordingCreateInput, VideoInterviewRecordingUncheckedCreateInput>
+  }
+
+  /**
+   * VideoInterviewRecording createMany
+   */
+  export type VideoInterviewRecordingCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many VideoInterviewRecordings.
+     */
+    data: VideoInterviewRecordingCreateManyInput | VideoInterviewRecordingCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * VideoInterviewRecording createManyAndReturn
+   */
+  export type VideoInterviewRecordingCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewRecording
+     */
+    select?: VideoInterviewRecordingSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewRecording
+     */
+    omit?: VideoInterviewRecordingOmit<ExtArgs> | null
+    /**
+     * The data used to create many VideoInterviewRecordings.
+     */
+    data: VideoInterviewRecordingCreateManyInput | VideoInterviewRecordingCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewRecordingIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * VideoInterviewRecording update
+   */
+  export type VideoInterviewRecordingUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewRecording
+     */
+    select?: VideoInterviewRecordingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewRecording
+     */
+    omit?: VideoInterviewRecordingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewRecordingInclude<ExtArgs> | null
+    /**
+     * The data needed to update a VideoInterviewRecording.
+     */
+    data: XOR<VideoInterviewRecordingUpdateInput, VideoInterviewRecordingUncheckedUpdateInput>
+    /**
+     * Choose, which VideoInterviewRecording to update.
+     */
+    where: VideoInterviewRecordingWhereUniqueInput
+  }
+
+  /**
+   * VideoInterviewRecording updateMany
+   */
+  export type VideoInterviewRecordingUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update VideoInterviewRecordings.
+     */
+    data: XOR<VideoInterviewRecordingUpdateManyMutationInput, VideoInterviewRecordingUncheckedUpdateManyInput>
+    /**
+     * Filter which VideoInterviewRecordings to update
+     */
+    where?: VideoInterviewRecordingWhereInput
+    /**
+     * Limit how many VideoInterviewRecordings to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * VideoInterviewRecording updateManyAndReturn
+   */
+  export type VideoInterviewRecordingUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewRecording
+     */
+    select?: VideoInterviewRecordingSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewRecording
+     */
+    omit?: VideoInterviewRecordingOmit<ExtArgs> | null
+    /**
+     * The data used to update VideoInterviewRecordings.
+     */
+    data: XOR<VideoInterviewRecordingUpdateManyMutationInput, VideoInterviewRecordingUncheckedUpdateManyInput>
+    /**
+     * Filter which VideoInterviewRecordings to update
+     */
+    where?: VideoInterviewRecordingWhereInput
+    /**
+     * Limit how many VideoInterviewRecordings to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewRecordingIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * VideoInterviewRecording upsert
+   */
+  export type VideoInterviewRecordingUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewRecording
+     */
+    select?: VideoInterviewRecordingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewRecording
+     */
+    omit?: VideoInterviewRecordingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewRecordingInclude<ExtArgs> | null
+    /**
+     * The filter to search for the VideoInterviewRecording to update in case it exists.
+     */
+    where: VideoInterviewRecordingWhereUniqueInput
+    /**
+     * In case the VideoInterviewRecording found by the `where` argument doesn't exist, create a new VideoInterviewRecording with this data.
+     */
+    create: XOR<VideoInterviewRecordingCreateInput, VideoInterviewRecordingUncheckedCreateInput>
+    /**
+     * In case the VideoInterviewRecording was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<VideoInterviewRecordingUpdateInput, VideoInterviewRecordingUncheckedUpdateInput>
+  }
+
+  /**
+   * VideoInterviewRecording delete
+   */
+  export type VideoInterviewRecordingDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewRecording
+     */
+    select?: VideoInterviewRecordingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewRecording
+     */
+    omit?: VideoInterviewRecordingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewRecordingInclude<ExtArgs> | null
+    /**
+     * Filter which VideoInterviewRecording to delete.
+     */
+    where: VideoInterviewRecordingWhereUniqueInput
+  }
+
+  /**
+   * VideoInterviewRecording deleteMany
+   */
+  export type VideoInterviewRecordingDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which VideoInterviewRecordings to delete
+     */
+    where?: VideoInterviewRecordingWhereInput
+    /**
+     * Limit how many VideoInterviewRecordings to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * VideoInterviewRecording without action
+   */
+  export type VideoInterviewRecordingDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewRecording
+     */
+    select?: VideoInterviewRecordingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewRecording
+     */
+    omit?: VideoInterviewRecordingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewRecordingInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model VideoInterviewInviteLog
+   */
+
+  export type AggregateVideoInterviewInviteLog = {
+    _count: VideoInterviewInviteLogCountAggregateOutputType | null
+    _min: VideoInterviewInviteLogMinAggregateOutputType | null
+    _max: VideoInterviewInviteLogMaxAggregateOutputType | null
+  }
+
+  export type VideoInterviewInviteLogMinAggregateOutputType = {
+    id: string | null
+    roomId: string | null
+    recipientEmail: string | null
+    recipientRole: string | null
+    status: string | null
+    errorMessage: string | null
+    sentAt: Date | null
+  }
+
+  export type VideoInterviewInviteLogMaxAggregateOutputType = {
+    id: string | null
+    roomId: string | null
+    recipientEmail: string | null
+    recipientRole: string | null
+    status: string | null
+    errorMessage: string | null
+    sentAt: Date | null
+  }
+
+  export type VideoInterviewInviteLogCountAggregateOutputType = {
+    id: number
+    roomId: number
+    recipientEmail: number
+    recipientRole: number
+    status: number
+    errorMessage: number
+    sentAt: number
+    _all: number
+  }
+
+
+  export type VideoInterviewInviteLogMinAggregateInputType = {
+    id?: true
+    roomId?: true
+    recipientEmail?: true
+    recipientRole?: true
+    status?: true
+    errorMessage?: true
+    sentAt?: true
+  }
+
+  export type VideoInterviewInviteLogMaxAggregateInputType = {
+    id?: true
+    roomId?: true
+    recipientEmail?: true
+    recipientRole?: true
+    status?: true
+    errorMessage?: true
+    sentAt?: true
+  }
+
+  export type VideoInterviewInviteLogCountAggregateInputType = {
+    id?: true
+    roomId?: true
+    recipientEmail?: true
+    recipientRole?: true
+    status?: true
+    errorMessage?: true
+    sentAt?: true
+    _all?: true
+  }
+
+  export type VideoInterviewInviteLogAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which VideoInterviewInviteLog to aggregate.
+     */
+    where?: VideoInterviewInviteLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VideoInterviewInviteLogs to fetch.
+     */
+    orderBy?: VideoInterviewInviteLogOrderByWithRelationInput | VideoInterviewInviteLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: VideoInterviewInviteLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VideoInterviewInviteLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VideoInterviewInviteLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned VideoInterviewInviteLogs
+    **/
+    _count?: true | VideoInterviewInviteLogCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: VideoInterviewInviteLogMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: VideoInterviewInviteLogMaxAggregateInputType
+  }
+
+  export type GetVideoInterviewInviteLogAggregateType<T extends VideoInterviewInviteLogAggregateArgs> = {
+        [P in keyof T & keyof AggregateVideoInterviewInviteLog]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateVideoInterviewInviteLog[P]>
+      : GetScalarType<T[P], AggregateVideoInterviewInviteLog[P]>
+  }
+
+
+
+
+  export type VideoInterviewInviteLogGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: VideoInterviewInviteLogWhereInput
+    orderBy?: VideoInterviewInviteLogOrderByWithAggregationInput | VideoInterviewInviteLogOrderByWithAggregationInput[]
+    by: VideoInterviewInviteLogScalarFieldEnum[] | VideoInterviewInviteLogScalarFieldEnum
+    having?: VideoInterviewInviteLogScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: VideoInterviewInviteLogCountAggregateInputType | true
+    _min?: VideoInterviewInviteLogMinAggregateInputType
+    _max?: VideoInterviewInviteLogMaxAggregateInputType
+  }
+
+  export type VideoInterviewInviteLogGroupByOutputType = {
+    id: string
+    roomId: string
+    recipientEmail: string
+    recipientRole: string
+    status: string
+    errorMessage: string | null
+    sentAt: Date
+    _count: VideoInterviewInviteLogCountAggregateOutputType | null
+    _min: VideoInterviewInviteLogMinAggregateOutputType | null
+    _max: VideoInterviewInviteLogMaxAggregateOutputType | null
+  }
+
+  type GetVideoInterviewInviteLogGroupByPayload<T extends VideoInterviewInviteLogGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<VideoInterviewInviteLogGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof VideoInterviewInviteLogGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], VideoInterviewInviteLogGroupByOutputType[P]>
+            : GetScalarType<T[P], VideoInterviewInviteLogGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type VideoInterviewInviteLogSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    roomId?: boolean
+    recipientEmail?: boolean
+    recipientRole?: boolean
+    status?: boolean
+    errorMessage?: boolean
+    sentAt?: boolean
+    room?: boolean | VideoInterviewRoomDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["videoInterviewInviteLog"]>
+
+  export type VideoInterviewInviteLogSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    roomId?: boolean
+    recipientEmail?: boolean
+    recipientRole?: boolean
+    status?: boolean
+    errorMessage?: boolean
+    sentAt?: boolean
+    room?: boolean | VideoInterviewRoomDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["videoInterviewInviteLog"]>
+
+  export type VideoInterviewInviteLogSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    roomId?: boolean
+    recipientEmail?: boolean
+    recipientRole?: boolean
+    status?: boolean
+    errorMessage?: boolean
+    sentAt?: boolean
+    room?: boolean | VideoInterviewRoomDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["videoInterviewInviteLog"]>
+
+  export type VideoInterviewInviteLogSelectScalar = {
+    id?: boolean
+    roomId?: boolean
+    recipientEmail?: boolean
+    recipientRole?: boolean
+    status?: boolean
+    errorMessage?: boolean
+    sentAt?: boolean
+  }
+
+  export type VideoInterviewInviteLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "roomId" | "recipientEmail" | "recipientRole" | "status" | "errorMessage" | "sentAt", ExtArgs["result"]["videoInterviewInviteLog"]>
+  export type VideoInterviewInviteLogInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    room?: boolean | VideoInterviewRoomDefaultArgs<ExtArgs>
+  }
+  export type VideoInterviewInviteLogIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    room?: boolean | VideoInterviewRoomDefaultArgs<ExtArgs>
+  }
+  export type VideoInterviewInviteLogIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    room?: boolean | VideoInterviewRoomDefaultArgs<ExtArgs>
+  }
+
+  export type $VideoInterviewInviteLogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "VideoInterviewInviteLog"
+    objects: {
+      room: Prisma.$VideoInterviewRoomPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      roomId: string
+      recipientEmail: string
+      recipientRole: string
+      status: string
+      errorMessage: string | null
+      sentAt: Date
+    }, ExtArgs["result"]["videoInterviewInviteLog"]>
+    composites: {}
+  }
+
+  type VideoInterviewInviteLogGetPayload<S extends boolean | null | undefined | VideoInterviewInviteLogDefaultArgs> = $Result.GetResult<Prisma.$VideoInterviewInviteLogPayload, S>
+
+  type VideoInterviewInviteLogCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<VideoInterviewInviteLogFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: VideoInterviewInviteLogCountAggregateInputType | true
+    }
+
+  export interface VideoInterviewInviteLogDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['VideoInterviewInviteLog'], meta: { name: 'VideoInterviewInviteLog' } }
+    /**
+     * Find zero or one VideoInterviewInviteLog that matches the filter.
+     * @param {VideoInterviewInviteLogFindUniqueArgs} args - Arguments to find a VideoInterviewInviteLog
+     * @example
+     * // Get one VideoInterviewInviteLog
+     * const videoInterviewInviteLog = await prisma.videoInterviewInviteLog.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends VideoInterviewInviteLogFindUniqueArgs>(args: SelectSubset<T, VideoInterviewInviteLogFindUniqueArgs<ExtArgs>>): Prisma__VideoInterviewInviteLogClient<$Result.GetResult<Prisma.$VideoInterviewInviteLogPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one VideoInterviewInviteLog that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {VideoInterviewInviteLogFindUniqueOrThrowArgs} args - Arguments to find a VideoInterviewInviteLog
+     * @example
+     * // Get one VideoInterviewInviteLog
+     * const videoInterviewInviteLog = await prisma.videoInterviewInviteLog.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends VideoInterviewInviteLogFindUniqueOrThrowArgs>(args: SelectSubset<T, VideoInterviewInviteLogFindUniqueOrThrowArgs<ExtArgs>>): Prisma__VideoInterviewInviteLogClient<$Result.GetResult<Prisma.$VideoInterviewInviteLogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first VideoInterviewInviteLog that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VideoInterviewInviteLogFindFirstArgs} args - Arguments to find a VideoInterviewInviteLog
+     * @example
+     * // Get one VideoInterviewInviteLog
+     * const videoInterviewInviteLog = await prisma.videoInterviewInviteLog.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends VideoInterviewInviteLogFindFirstArgs>(args?: SelectSubset<T, VideoInterviewInviteLogFindFirstArgs<ExtArgs>>): Prisma__VideoInterviewInviteLogClient<$Result.GetResult<Prisma.$VideoInterviewInviteLogPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first VideoInterviewInviteLog that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VideoInterviewInviteLogFindFirstOrThrowArgs} args - Arguments to find a VideoInterviewInviteLog
+     * @example
+     * // Get one VideoInterviewInviteLog
+     * const videoInterviewInviteLog = await prisma.videoInterviewInviteLog.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends VideoInterviewInviteLogFindFirstOrThrowArgs>(args?: SelectSubset<T, VideoInterviewInviteLogFindFirstOrThrowArgs<ExtArgs>>): Prisma__VideoInterviewInviteLogClient<$Result.GetResult<Prisma.$VideoInterviewInviteLogPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more VideoInterviewInviteLogs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VideoInterviewInviteLogFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all VideoInterviewInviteLogs
+     * const videoInterviewInviteLogs = await prisma.videoInterviewInviteLog.findMany()
+     * 
+     * // Get first 10 VideoInterviewInviteLogs
+     * const videoInterviewInviteLogs = await prisma.videoInterviewInviteLog.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const videoInterviewInviteLogWithIdOnly = await prisma.videoInterviewInviteLog.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends VideoInterviewInviteLogFindManyArgs>(args?: SelectSubset<T, VideoInterviewInviteLogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VideoInterviewInviteLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a VideoInterviewInviteLog.
+     * @param {VideoInterviewInviteLogCreateArgs} args - Arguments to create a VideoInterviewInviteLog.
+     * @example
+     * // Create one VideoInterviewInviteLog
+     * const VideoInterviewInviteLog = await prisma.videoInterviewInviteLog.create({
+     *   data: {
+     *     // ... data to create a VideoInterviewInviteLog
+     *   }
+     * })
+     * 
+     */
+    create<T extends VideoInterviewInviteLogCreateArgs>(args: SelectSubset<T, VideoInterviewInviteLogCreateArgs<ExtArgs>>): Prisma__VideoInterviewInviteLogClient<$Result.GetResult<Prisma.$VideoInterviewInviteLogPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many VideoInterviewInviteLogs.
+     * @param {VideoInterviewInviteLogCreateManyArgs} args - Arguments to create many VideoInterviewInviteLogs.
+     * @example
+     * // Create many VideoInterviewInviteLogs
+     * const videoInterviewInviteLog = await prisma.videoInterviewInviteLog.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends VideoInterviewInviteLogCreateManyArgs>(args?: SelectSubset<T, VideoInterviewInviteLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many VideoInterviewInviteLogs and returns the data saved in the database.
+     * @param {VideoInterviewInviteLogCreateManyAndReturnArgs} args - Arguments to create many VideoInterviewInviteLogs.
+     * @example
+     * // Create many VideoInterviewInviteLogs
+     * const videoInterviewInviteLog = await prisma.videoInterviewInviteLog.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many VideoInterviewInviteLogs and only return the `id`
+     * const videoInterviewInviteLogWithIdOnly = await prisma.videoInterviewInviteLog.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends VideoInterviewInviteLogCreateManyAndReturnArgs>(args?: SelectSubset<T, VideoInterviewInviteLogCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VideoInterviewInviteLogPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a VideoInterviewInviteLog.
+     * @param {VideoInterviewInviteLogDeleteArgs} args - Arguments to delete one VideoInterviewInviteLog.
+     * @example
+     * // Delete one VideoInterviewInviteLog
+     * const VideoInterviewInviteLog = await prisma.videoInterviewInviteLog.delete({
+     *   where: {
+     *     // ... filter to delete one VideoInterviewInviteLog
+     *   }
+     * })
+     * 
+     */
+    delete<T extends VideoInterviewInviteLogDeleteArgs>(args: SelectSubset<T, VideoInterviewInviteLogDeleteArgs<ExtArgs>>): Prisma__VideoInterviewInviteLogClient<$Result.GetResult<Prisma.$VideoInterviewInviteLogPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one VideoInterviewInviteLog.
+     * @param {VideoInterviewInviteLogUpdateArgs} args - Arguments to update one VideoInterviewInviteLog.
+     * @example
+     * // Update one VideoInterviewInviteLog
+     * const videoInterviewInviteLog = await prisma.videoInterviewInviteLog.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends VideoInterviewInviteLogUpdateArgs>(args: SelectSubset<T, VideoInterviewInviteLogUpdateArgs<ExtArgs>>): Prisma__VideoInterviewInviteLogClient<$Result.GetResult<Prisma.$VideoInterviewInviteLogPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more VideoInterviewInviteLogs.
+     * @param {VideoInterviewInviteLogDeleteManyArgs} args - Arguments to filter VideoInterviewInviteLogs to delete.
+     * @example
+     * // Delete a few VideoInterviewInviteLogs
+     * const { count } = await prisma.videoInterviewInviteLog.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends VideoInterviewInviteLogDeleteManyArgs>(args?: SelectSubset<T, VideoInterviewInviteLogDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more VideoInterviewInviteLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VideoInterviewInviteLogUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many VideoInterviewInviteLogs
+     * const videoInterviewInviteLog = await prisma.videoInterviewInviteLog.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends VideoInterviewInviteLogUpdateManyArgs>(args: SelectSubset<T, VideoInterviewInviteLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more VideoInterviewInviteLogs and returns the data updated in the database.
+     * @param {VideoInterviewInviteLogUpdateManyAndReturnArgs} args - Arguments to update many VideoInterviewInviteLogs.
+     * @example
+     * // Update many VideoInterviewInviteLogs
+     * const videoInterviewInviteLog = await prisma.videoInterviewInviteLog.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more VideoInterviewInviteLogs and only return the `id`
+     * const videoInterviewInviteLogWithIdOnly = await prisma.videoInterviewInviteLog.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends VideoInterviewInviteLogUpdateManyAndReturnArgs>(args: SelectSubset<T, VideoInterviewInviteLogUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VideoInterviewInviteLogPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one VideoInterviewInviteLog.
+     * @param {VideoInterviewInviteLogUpsertArgs} args - Arguments to update or create a VideoInterviewInviteLog.
+     * @example
+     * // Update or create a VideoInterviewInviteLog
+     * const videoInterviewInviteLog = await prisma.videoInterviewInviteLog.upsert({
+     *   create: {
+     *     // ... data to create a VideoInterviewInviteLog
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the VideoInterviewInviteLog we want to update
+     *   }
+     * })
+     */
+    upsert<T extends VideoInterviewInviteLogUpsertArgs>(args: SelectSubset<T, VideoInterviewInviteLogUpsertArgs<ExtArgs>>): Prisma__VideoInterviewInviteLogClient<$Result.GetResult<Prisma.$VideoInterviewInviteLogPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of VideoInterviewInviteLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VideoInterviewInviteLogCountArgs} args - Arguments to filter VideoInterviewInviteLogs to count.
+     * @example
+     * // Count the number of VideoInterviewInviteLogs
+     * const count = await prisma.videoInterviewInviteLog.count({
+     *   where: {
+     *     // ... the filter for the VideoInterviewInviteLogs we want to count
+     *   }
+     * })
+    **/
+    count<T extends VideoInterviewInviteLogCountArgs>(
+      args?: Subset<T, VideoInterviewInviteLogCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], VideoInterviewInviteLogCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a VideoInterviewInviteLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VideoInterviewInviteLogAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends VideoInterviewInviteLogAggregateArgs>(args: Subset<T, VideoInterviewInviteLogAggregateArgs>): Prisma.PrismaPromise<GetVideoInterviewInviteLogAggregateType<T>>
+
+    /**
+     * Group by VideoInterviewInviteLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VideoInterviewInviteLogGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends VideoInterviewInviteLogGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: VideoInterviewInviteLogGroupByArgs['orderBy'] }
+        : { orderBy?: VideoInterviewInviteLogGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, VideoInterviewInviteLogGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetVideoInterviewInviteLogGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the VideoInterviewInviteLog model
+   */
+  readonly fields: VideoInterviewInviteLogFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for VideoInterviewInviteLog.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__VideoInterviewInviteLogClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    room<T extends VideoInterviewRoomDefaultArgs<ExtArgs> = {}>(args?: Subset<T, VideoInterviewRoomDefaultArgs<ExtArgs>>): Prisma__VideoInterviewRoomClient<$Result.GetResult<Prisma.$VideoInterviewRoomPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the VideoInterviewInviteLog model
+   */
+  interface VideoInterviewInviteLogFieldRefs {
+    readonly id: FieldRef<"VideoInterviewInviteLog", 'String'>
+    readonly roomId: FieldRef<"VideoInterviewInviteLog", 'String'>
+    readonly recipientEmail: FieldRef<"VideoInterviewInviteLog", 'String'>
+    readonly recipientRole: FieldRef<"VideoInterviewInviteLog", 'String'>
+    readonly status: FieldRef<"VideoInterviewInviteLog", 'String'>
+    readonly errorMessage: FieldRef<"VideoInterviewInviteLog", 'String'>
+    readonly sentAt: FieldRef<"VideoInterviewInviteLog", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * VideoInterviewInviteLog findUnique
+   */
+  export type VideoInterviewInviteLogFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewInviteLog
+     */
+    select?: VideoInterviewInviteLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewInviteLog
+     */
+    omit?: VideoInterviewInviteLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewInviteLogInclude<ExtArgs> | null
+    /**
+     * Filter, which VideoInterviewInviteLog to fetch.
+     */
+    where: VideoInterviewInviteLogWhereUniqueInput
+  }
+
+  /**
+   * VideoInterviewInviteLog findUniqueOrThrow
+   */
+  export type VideoInterviewInviteLogFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewInviteLog
+     */
+    select?: VideoInterviewInviteLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewInviteLog
+     */
+    omit?: VideoInterviewInviteLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewInviteLogInclude<ExtArgs> | null
+    /**
+     * Filter, which VideoInterviewInviteLog to fetch.
+     */
+    where: VideoInterviewInviteLogWhereUniqueInput
+  }
+
+  /**
+   * VideoInterviewInviteLog findFirst
+   */
+  export type VideoInterviewInviteLogFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewInviteLog
+     */
+    select?: VideoInterviewInviteLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewInviteLog
+     */
+    omit?: VideoInterviewInviteLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewInviteLogInclude<ExtArgs> | null
+    /**
+     * Filter, which VideoInterviewInviteLog to fetch.
+     */
+    where?: VideoInterviewInviteLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VideoInterviewInviteLogs to fetch.
+     */
+    orderBy?: VideoInterviewInviteLogOrderByWithRelationInput | VideoInterviewInviteLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for VideoInterviewInviteLogs.
+     */
+    cursor?: VideoInterviewInviteLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VideoInterviewInviteLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VideoInterviewInviteLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of VideoInterviewInviteLogs.
+     */
+    distinct?: VideoInterviewInviteLogScalarFieldEnum | VideoInterviewInviteLogScalarFieldEnum[]
+  }
+
+  /**
+   * VideoInterviewInviteLog findFirstOrThrow
+   */
+  export type VideoInterviewInviteLogFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewInviteLog
+     */
+    select?: VideoInterviewInviteLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewInviteLog
+     */
+    omit?: VideoInterviewInviteLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewInviteLogInclude<ExtArgs> | null
+    /**
+     * Filter, which VideoInterviewInviteLog to fetch.
+     */
+    where?: VideoInterviewInviteLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VideoInterviewInviteLogs to fetch.
+     */
+    orderBy?: VideoInterviewInviteLogOrderByWithRelationInput | VideoInterviewInviteLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for VideoInterviewInviteLogs.
+     */
+    cursor?: VideoInterviewInviteLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VideoInterviewInviteLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VideoInterviewInviteLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of VideoInterviewInviteLogs.
+     */
+    distinct?: VideoInterviewInviteLogScalarFieldEnum | VideoInterviewInviteLogScalarFieldEnum[]
+  }
+
+  /**
+   * VideoInterviewInviteLog findMany
+   */
+  export type VideoInterviewInviteLogFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewInviteLog
+     */
+    select?: VideoInterviewInviteLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewInviteLog
+     */
+    omit?: VideoInterviewInviteLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewInviteLogInclude<ExtArgs> | null
+    /**
+     * Filter, which VideoInterviewInviteLogs to fetch.
+     */
+    where?: VideoInterviewInviteLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VideoInterviewInviteLogs to fetch.
+     */
+    orderBy?: VideoInterviewInviteLogOrderByWithRelationInput | VideoInterviewInviteLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing VideoInterviewInviteLogs.
+     */
+    cursor?: VideoInterviewInviteLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VideoInterviewInviteLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VideoInterviewInviteLogs.
+     */
+    skip?: number
+    distinct?: VideoInterviewInviteLogScalarFieldEnum | VideoInterviewInviteLogScalarFieldEnum[]
+  }
+
+  /**
+   * VideoInterviewInviteLog create
+   */
+  export type VideoInterviewInviteLogCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewInviteLog
+     */
+    select?: VideoInterviewInviteLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewInviteLog
+     */
+    omit?: VideoInterviewInviteLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewInviteLogInclude<ExtArgs> | null
+    /**
+     * The data needed to create a VideoInterviewInviteLog.
+     */
+    data: XOR<VideoInterviewInviteLogCreateInput, VideoInterviewInviteLogUncheckedCreateInput>
+  }
+
+  /**
+   * VideoInterviewInviteLog createMany
+   */
+  export type VideoInterviewInviteLogCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many VideoInterviewInviteLogs.
+     */
+    data: VideoInterviewInviteLogCreateManyInput | VideoInterviewInviteLogCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * VideoInterviewInviteLog createManyAndReturn
+   */
+  export type VideoInterviewInviteLogCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewInviteLog
+     */
+    select?: VideoInterviewInviteLogSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewInviteLog
+     */
+    omit?: VideoInterviewInviteLogOmit<ExtArgs> | null
+    /**
+     * The data used to create many VideoInterviewInviteLogs.
+     */
+    data: VideoInterviewInviteLogCreateManyInput | VideoInterviewInviteLogCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewInviteLogIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * VideoInterviewInviteLog update
+   */
+  export type VideoInterviewInviteLogUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewInviteLog
+     */
+    select?: VideoInterviewInviteLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewInviteLog
+     */
+    omit?: VideoInterviewInviteLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewInviteLogInclude<ExtArgs> | null
+    /**
+     * The data needed to update a VideoInterviewInviteLog.
+     */
+    data: XOR<VideoInterviewInviteLogUpdateInput, VideoInterviewInviteLogUncheckedUpdateInput>
+    /**
+     * Choose, which VideoInterviewInviteLog to update.
+     */
+    where: VideoInterviewInviteLogWhereUniqueInput
+  }
+
+  /**
+   * VideoInterviewInviteLog updateMany
+   */
+  export type VideoInterviewInviteLogUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update VideoInterviewInviteLogs.
+     */
+    data: XOR<VideoInterviewInviteLogUpdateManyMutationInput, VideoInterviewInviteLogUncheckedUpdateManyInput>
+    /**
+     * Filter which VideoInterviewInviteLogs to update
+     */
+    where?: VideoInterviewInviteLogWhereInput
+    /**
+     * Limit how many VideoInterviewInviteLogs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * VideoInterviewInviteLog updateManyAndReturn
+   */
+  export type VideoInterviewInviteLogUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewInviteLog
+     */
+    select?: VideoInterviewInviteLogSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewInviteLog
+     */
+    omit?: VideoInterviewInviteLogOmit<ExtArgs> | null
+    /**
+     * The data used to update VideoInterviewInviteLogs.
+     */
+    data: XOR<VideoInterviewInviteLogUpdateManyMutationInput, VideoInterviewInviteLogUncheckedUpdateManyInput>
+    /**
+     * Filter which VideoInterviewInviteLogs to update
+     */
+    where?: VideoInterviewInviteLogWhereInput
+    /**
+     * Limit how many VideoInterviewInviteLogs to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewInviteLogIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * VideoInterviewInviteLog upsert
+   */
+  export type VideoInterviewInviteLogUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewInviteLog
+     */
+    select?: VideoInterviewInviteLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewInviteLog
+     */
+    omit?: VideoInterviewInviteLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewInviteLogInclude<ExtArgs> | null
+    /**
+     * The filter to search for the VideoInterviewInviteLog to update in case it exists.
+     */
+    where: VideoInterviewInviteLogWhereUniqueInput
+    /**
+     * In case the VideoInterviewInviteLog found by the `where` argument doesn't exist, create a new VideoInterviewInviteLog with this data.
+     */
+    create: XOR<VideoInterviewInviteLogCreateInput, VideoInterviewInviteLogUncheckedCreateInput>
+    /**
+     * In case the VideoInterviewInviteLog was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<VideoInterviewInviteLogUpdateInput, VideoInterviewInviteLogUncheckedUpdateInput>
+  }
+
+  /**
+   * VideoInterviewInviteLog delete
+   */
+  export type VideoInterviewInviteLogDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewInviteLog
+     */
+    select?: VideoInterviewInviteLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewInviteLog
+     */
+    omit?: VideoInterviewInviteLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewInviteLogInclude<ExtArgs> | null
+    /**
+     * Filter which VideoInterviewInviteLog to delete.
+     */
+    where: VideoInterviewInviteLogWhereUniqueInput
+  }
+
+  /**
+   * VideoInterviewInviteLog deleteMany
+   */
+  export type VideoInterviewInviteLogDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which VideoInterviewInviteLogs to delete
+     */
+    where?: VideoInterviewInviteLogWhereInput
+    /**
+     * Limit how many VideoInterviewInviteLogs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * VideoInterviewInviteLog without action
+   */
+  export type VideoInterviewInviteLogDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VideoInterviewInviteLog
+     */
+    select?: VideoInterviewInviteLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VideoInterviewInviteLog
+     */
+    omit?: VideoInterviewInviteLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VideoInterviewInviteLogInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -11638,6 +15454,55 @@ export namespace Prisma {
   };
 
   export type AssessmentSubmissionScalarFieldEnum = (typeof AssessmentSubmissionScalarFieldEnum)[keyof typeof AssessmentSubmissionScalarFieldEnum]
+
+
+  export const VideoInterviewRoomScalarFieldEnum: {
+    id: 'id',
+    companyId: 'companyId',
+    roomCode: 'roomCode',
+    title: 'title',
+    jobId: 'jobId',
+    candidateId: 'candidateId',
+    createdByUserId: 'createdByUserId',
+    createdByEmail: 'createdByEmail',
+    maxParticipants: 'maxParticipants',
+    allowedEmails: 'allowedEmails',
+    scheduledAt: 'scheduledAt',
+    status: 'status',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type VideoInterviewRoomScalarFieldEnum = (typeof VideoInterviewRoomScalarFieldEnum)[keyof typeof VideoInterviewRoomScalarFieldEnum]
+
+
+  export const VideoInterviewRecordingScalarFieldEnum: {
+    id: 'id',
+    roomId: 'roomId',
+    companyId: 'companyId',
+    recordedByEmail: 'recordedByEmail',
+    fileName: 'fileName',
+    mimeType: 'mimeType',
+    fileSizeBytes: 'fileSizeBytes',
+    storagePath: 'storagePath',
+    durationSeconds: 'durationSeconds',
+    createdAt: 'createdAt'
+  };
+
+  export type VideoInterviewRecordingScalarFieldEnum = (typeof VideoInterviewRecordingScalarFieldEnum)[keyof typeof VideoInterviewRecordingScalarFieldEnum]
+
+
+  export const VideoInterviewInviteLogScalarFieldEnum: {
+    id: 'id',
+    roomId: 'roomId',
+    recipientEmail: 'recipientEmail',
+    recipientRole: 'recipientRole',
+    status: 'status',
+    errorMessage: 'errorMessage',
+    sentAt: 'sentAt'
+  };
+
+  export type VideoInterviewInviteLogScalarFieldEnum = (typeof VideoInterviewInviteLogScalarFieldEnum)[keyof typeof VideoInterviewInviteLogScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -11851,6 +15716,20 @@ export namespace Prisma {
    * Reference to a field of type 'Boolean'
    */
   export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+  /**
+   * Reference to a field of type 'VideoRoomStatus'
+   */
+  export type EnumVideoRoomStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'VideoRoomStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'VideoRoomStatus[]'
+   */
+  export type ListEnumVideoRoomStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'VideoRoomStatus[]'>
     
   /**
    * Deep Input Types
@@ -12682,6 +16561,258 @@ export namespace Prisma {
     aiCodeReview?: StringNullableWithAggregatesFilter<"AssessmentSubmission"> | string | null
     submittedAt?: DateTimeWithAggregatesFilter<"AssessmentSubmission"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"AssessmentSubmission"> | Date | string
+  }
+
+  export type VideoInterviewRoomWhereInput = {
+    AND?: VideoInterviewRoomWhereInput | VideoInterviewRoomWhereInput[]
+    OR?: VideoInterviewRoomWhereInput[]
+    NOT?: VideoInterviewRoomWhereInput | VideoInterviewRoomWhereInput[]
+    id?: UuidFilter<"VideoInterviewRoom"> | string
+    companyId?: UuidFilter<"VideoInterviewRoom"> | string
+    roomCode?: StringFilter<"VideoInterviewRoom"> | string
+    title?: StringFilter<"VideoInterviewRoom"> | string
+    jobId?: UuidNullableFilter<"VideoInterviewRoom"> | string | null
+    candidateId?: UuidNullableFilter<"VideoInterviewRoom"> | string | null
+    createdByUserId?: UuidFilter<"VideoInterviewRoom"> | string
+    createdByEmail?: StringNullableFilter<"VideoInterviewRoom"> | string | null
+    maxParticipants?: IntFilter<"VideoInterviewRoom"> | number
+    allowedEmails?: JsonFilter<"VideoInterviewRoom">
+    scheduledAt?: DateTimeNullableFilter<"VideoInterviewRoom"> | Date | string | null
+    status?: EnumVideoRoomStatusFilter<"VideoInterviewRoom"> | $Enums.VideoRoomStatus
+    createdAt?: DateTimeFilter<"VideoInterviewRoom"> | Date | string
+    updatedAt?: DateTimeFilter<"VideoInterviewRoom"> | Date | string
+    recordings?: VideoInterviewRecordingListRelationFilter
+    invites?: VideoInterviewInviteLogListRelationFilter
+  }
+
+  export type VideoInterviewRoomOrderByWithRelationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    roomCode?: SortOrder
+    title?: SortOrder
+    jobId?: SortOrderInput | SortOrder
+    candidateId?: SortOrderInput | SortOrder
+    createdByUserId?: SortOrder
+    createdByEmail?: SortOrderInput | SortOrder
+    maxParticipants?: SortOrder
+    allowedEmails?: SortOrder
+    scheduledAt?: SortOrderInput | SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    recordings?: VideoInterviewRecordingOrderByRelationAggregateInput
+    invites?: VideoInterviewInviteLogOrderByRelationAggregateInput
+  }
+
+  export type VideoInterviewRoomWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    roomCode?: string
+    AND?: VideoInterviewRoomWhereInput | VideoInterviewRoomWhereInput[]
+    OR?: VideoInterviewRoomWhereInput[]
+    NOT?: VideoInterviewRoomWhereInput | VideoInterviewRoomWhereInput[]
+    companyId?: UuidFilter<"VideoInterviewRoom"> | string
+    title?: StringFilter<"VideoInterviewRoom"> | string
+    jobId?: UuidNullableFilter<"VideoInterviewRoom"> | string | null
+    candidateId?: UuidNullableFilter<"VideoInterviewRoom"> | string | null
+    createdByUserId?: UuidFilter<"VideoInterviewRoom"> | string
+    createdByEmail?: StringNullableFilter<"VideoInterviewRoom"> | string | null
+    maxParticipants?: IntFilter<"VideoInterviewRoom"> | number
+    allowedEmails?: JsonFilter<"VideoInterviewRoom">
+    scheduledAt?: DateTimeNullableFilter<"VideoInterviewRoom"> | Date | string | null
+    status?: EnumVideoRoomStatusFilter<"VideoInterviewRoom"> | $Enums.VideoRoomStatus
+    createdAt?: DateTimeFilter<"VideoInterviewRoom"> | Date | string
+    updatedAt?: DateTimeFilter<"VideoInterviewRoom"> | Date | string
+    recordings?: VideoInterviewRecordingListRelationFilter
+    invites?: VideoInterviewInviteLogListRelationFilter
+  }, "id" | "roomCode">
+
+  export type VideoInterviewRoomOrderByWithAggregationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    roomCode?: SortOrder
+    title?: SortOrder
+    jobId?: SortOrderInput | SortOrder
+    candidateId?: SortOrderInput | SortOrder
+    createdByUserId?: SortOrder
+    createdByEmail?: SortOrderInput | SortOrder
+    maxParticipants?: SortOrder
+    allowedEmails?: SortOrder
+    scheduledAt?: SortOrderInput | SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: VideoInterviewRoomCountOrderByAggregateInput
+    _avg?: VideoInterviewRoomAvgOrderByAggregateInput
+    _max?: VideoInterviewRoomMaxOrderByAggregateInput
+    _min?: VideoInterviewRoomMinOrderByAggregateInput
+    _sum?: VideoInterviewRoomSumOrderByAggregateInput
+  }
+
+  export type VideoInterviewRoomScalarWhereWithAggregatesInput = {
+    AND?: VideoInterviewRoomScalarWhereWithAggregatesInput | VideoInterviewRoomScalarWhereWithAggregatesInput[]
+    OR?: VideoInterviewRoomScalarWhereWithAggregatesInput[]
+    NOT?: VideoInterviewRoomScalarWhereWithAggregatesInput | VideoInterviewRoomScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"VideoInterviewRoom"> | string
+    companyId?: UuidWithAggregatesFilter<"VideoInterviewRoom"> | string
+    roomCode?: StringWithAggregatesFilter<"VideoInterviewRoom"> | string
+    title?: StringWithAggregatesFilter<"VideoInterviewRoom"> | string
+    jobId?: UuidNullableWithAggregatesFilter<"VideoInterviewRoom"> | string | null
+    candidateId?: UuidNullableWithAggregatesFilter<"VideoInterviewRoom"> | string | null
+    createdByUserId?: UuidWithAggregatesFilter<"VideoInterviewRoom"> | string
+    createdByEmail?: StringNullableWithAggregatesFilter<"VideoInterviewRoom"> | string | null
+    maxParticipants?: IntWithAggregatesFilter<"VideoInterviewRoom"> | number
+    allowedEmails?: JsonWithAggregatesFilter<"VideoInterviewRoom">
+    scheduledAt?: DateTimeNullableWithAggregatesFilter<"VideoInterviewRoom"> | Date | string | null
+    status?: EnumVideoRoomStatusWithAggregatesFilter<"VideoInterviewRoom"> | $Enums.VideoRoomStatus
+    createdAt?: DateTimeWithAggregatesFilter<"VideoInterviewRoom"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"VideoInterviewRoom"> | Date | string
+  }
+
+  export type VideoInterviewRecordingWhereInput = {
+    AND?: VideoInterviewRecordingWhereInput | VideoInterviewRecordingWhereInput[]
+    OR?: VideoInterviewRecordingWhereInput[]
+    NOT?: VideoInterviewRecordingWhereInput | VideoInterviewRecordingWhereInput[]
+    id?: UuidFilter<"VideoInterviewRecording"> | string
+    roomId?: UuidFilter<"VideoInterviewRecording"> | string
+    companyId?: UuidFilter<"VideoInterviewRecording"> | string
+    recordedByEmail?: StringNullableFilter<"VideoInterviewRecording"> | string | null
+    fileName?: StringFilter<"VideoInterviewRecording"> | string
+    mimeType?: StringFilter<"VideoInterviewRecording"> | string
+    fileSizeBytes?: IntFilter<"VideoInterviewRecording"> | number
+    storagePath?: StringFilter<"VideoInterviewRecording"> | string
+    durationSeconds?: IntNullableFilter<"VideoInterviewRecording"> | number | null
+    createdAt?: DateTimeFilter<"VideoInterviewRecording"> | Date | string
+    room?: XOR<VideoInterviewRoomScalarRelationFilter, VideoInterviewRoomWhereInput>
+  }
+
+  export type VideoInterviewRecordingOrderByWithRelationInput = {
+    id?: SortOrder
+    roomId?: SortOrder
+    companyId?: SortOrder
+    recordedByEmail?: SortOrderInput | SortOrder
+    fileName?: SortOrder
+    mimeType?: SortOrder
+    fileSizeBytes?: SortOrder
+    storagePath?: SortOrder
+    durationSeconds?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    room?: VideoInterviewRoomOrderByWithRelationInput
+  }
+
+  export type VideoInterviewRecordingWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: VideoInterviewRecordingWhereInput | VideoInterviewRecordingWhereInput[]
+    OR?: VideoInterviewRecordingWhereInput[]
+    NOT?: VideoInterviewRecordingWhereInput | VideoInterviewRecordingWhereInput[]
+    roomId?: UuidFilter<"VideoInterviewRecording"> | string
+    companyId?: UuidFilter<"VideoInterviewRecording"> | string
+    recordedByEmail?: StringNullableFilter<"VideoInterviewRecording"> | string | null
+    fileName?: StringFilter<"VideoInterviewRecording"> | string
+    mimeType?: StringFilter<"VideoInterviewRecording"> | string
+    fileSizeBytes?: IntFilter<"VideoInterviewRecording"> | number
+    storagePath?: StringFilter<"VideoInterviewRecording"> | string
+    durationSeconds?: IntNullableFilter<"VideoInterviewRecording"> | number | null
+    createdAt?: DateTimeFilter<"VideoInterviewRecording"> | Date | string
+    room?: XOR<VideoInterviewRoomScalarRelationFilter, VideoInterviewRoomWhereInput>
+  }, "id">
+
+  export type VideoInterviewRecordingOrderByWithAggregationInput = {
+    id?: SortOrder
+    roomId?: SortOrder
+    companyId?: SortOrder
+    recordedByEmail?: SortOrderInput | SortOrder
+    fileName?: SortOrder
+    mimeType?: SortOrder
+    fileSizeBytes?: SortOrder
+    storagePath?: SortOrder
+    durationSeconds?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: VideoInterviewRecordingCountOrderByAggregateInput
+    _avg?: VideoInterviewRecordingAvgOrderByAggregateInput
+    _max?: VideoInterviewRecordingMaxOrderByAggregateInput
+    _min?: VideoInterviewRecordingMinOrderByAggregateInput
+    _sum?: VideoInterviewRecordingSumOrderByAggregateInput
+  }
+
+  export type VideoInterviewRecordingScalarWhereWithAggregatesInput = {
+    AND?: VideoInterviewRecordingScalarWhereWithAggregatesInput | VideoInterviewRecordingScalarWhereWithAggregatesInput[]
+    OR?: VideoInterviewRecordingScalarWhereWithAggregatesInput[]
+    NOT?: VideoInterviewRecordingScalarWhereWithAggregatesInput | VideoInterviewRecordingScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"VideoInterviewRecording"> | string
+    roomId?: UuidWithAggregatesFilter<"VideoInterviewRecording"> | string
+    companyId?: UuidWithAggregatesFilter<"VideoInterviewRecording"> | string
+    recordedByEmail?: StringNullableWithAggregatesFilter<"VideoInterviewRecording"> | string | null
+    fileName?: StringWithAggregatesFilter<"VideoInterviewRecording"> | string
+    mimeType?: StringWithAggregatesFilter<"VideoInterviewRecording"> | string
+    fileSizeBytes?: IntWithAggregatesFilter<"VideoInterviewRecording"> | number
+    storagePath?: StringWithAggregatesFilter<"VideoInterviewRecording"> | string
+    durationSeconds?: IntNullableWithAggregatesFilter<"VideoInterviewRecording"> | number | null
+    createdAt?: DateTimeWithAggregatesFilter<"VideoInterviewRecording"> | Date | string
+  }
+
+  export type VideoInterviewInviteLogWhereInput = {
+    AND?: VideoInterviewInviteLogWhereInput | VideoInterviewInviteLogWhereInput[]
+    OR?: VideoInterviewInviteLogWhereInput[]
+    NOT?: VideoInterviewInviteLogWhereInput | VideoInterviewInviteLogWhereInput[]
+    id?: UuidFilter<"VideoInterviewInviteLog"> | string
+    roomId?: UuidFilter<"VideoInterviewInviteLog"> | string
+    recipientEmail?: StringFilter<"VideoInterviewInviteLog"> | string
+    recipientRole?: StringFilter<"VideoInterviewInviteLog"> | string
+    status?: StringFilter<"VideoInterviewInviteLog"> | string
+    errorMessage?: StringNullableFilter<"VideoInterviewInviteLog"> | string | null
+    sentAt?: DateTimeFilter<"VideoInterviewInviteLog"> | Date | string
+    room?: XOR<VideoInterviewRoomScalarRelationFilter, VideoInterviewRoomWhereInput>
+  }
+
+  export type VideoInterviewInviteLogOrderByWithRelationInput = {
+    id?: SortOrder
+    roomId?: SortOrder
+    recipientEmail?: SortOrder
+    recipientRole?: SortOrder
+    status?: SortOrder
+    errorMessage?: SortOrderInput | SortOrder
+    sentAt?: SortOrder
+    room?: VideoInterviewRoomOrderByWithRelationInput
+  }
+
+  export type VideoInterviewInviteLogWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: VideoInterviewInviteLogWhereInput | VideoInterviewInviteLogWhereInput[]
+    OR?: VideoInterviewInviteLogWhereInput[]
+    NOT?: VideoInterviewInviteLogWhereInput | VideoInterviewInviteLogWhereInput[]
+    roomId?: UuidFilter<"VideoInterviewInviteLog"> | string
+    recipientEmail?: StringFilter<"VideoInterviewInviteLog"> | string
+    recipientRole?: StringFilter<"VideoInterviewInviteLog"> | string
+    status?: StringFilter<"VideoInterviewInviteLog"> | string
+    errorMessage?: StringNullableFilter<"VideoInterviewInviteLog"> | string | null
+    sentAt?: DateTimeFilter<"VideoInterviewInviteLog"> | Date | string
+    room?: XOR<VideoInterviewRoomScalarRelationFilter, VideoInterviewRoomWhereInput>
+  }, "id">
+
+  export type VideoInterviewInviteLogOrderByWithAggregationInput = {
+    id?: SortOrder
+    roomId?: SortOrder
+    recipientEmail?: SortOrder
+    recipientRole?: SortOrder
+    status?: SortOrder
+    errorMessage?: SortOrderInput | SortOrder
+    sentAt?: SortOrder
+    _count?: VideoInterviewInviteLogCountOrderByAggregateInput
+    _max?: VideoInterviewInviteLogMaxOrderByAggregateInput
+    _min?: VideoInterviewInviteLogMinOrderByAggregateInput
+  }
+
+  export type VideoInterviewInviteLogScalarWhereWithAggregatesInput = {
+    AND?: VideoInterviewInviteLogScalarWhereWithAggregatesInput | VideoInterviewInviteLogScalarWhereWithAggregatesInput[]
+    OR?: VideoInterviewInviteLogScalarWhereWithAggregatesInput[]
+    NOT?: VideoInterviewInviteLogScalarWhereWithAggregatesInput | VideoInterviewInviteLogScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"VideoInterviewInviteLog"> | string
+    roomId?: UuidWithAggregatesFilter<"VideoInterviewInviteLog"> | string
+    recipientEmail?: StringWithAggregatesFilter<"VideoInterviewInviteLog"> | string
+    recipientRole?: StringWithAggregatesFilter<"VideoInterviewInviteLog"> | string
+    status?: StringWithAggregatesFilter<"VideoInterviewInviteLog"> | string
+    errorMessage?: StringNullableWithAggregatesFilter<"VideoInterviewInviteLog"> | string | null
+    sentAt?: DateTimeWithAggregatesFilter<"VideoInterviewInviteLog"> | Date | string
   }
 
   export type InterviewCreateInput = {
@@ -13640,6 +17771,292 @@ export namespace Prisma {
     aiCodeReview?: NullableStringFieldUpdateOperationsInput | string | null
     submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VideoInterviewRoomCreateInput = {
+    id?: string
+    companyId: string
+    roomCode: string
+    title: string
+    jobId?: string | null
+    candidateId?: string | null
+    createdByUserId: string
+    createdByEmail?: string | null
+    maxParticipants?: number
+    allowedEmails: JsonNullValueInput | InputJsonValue
+    scheduledAt?: Date | string | null
+    status?: $Enums.VideoRoomStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    recordings?: VideoInterviewRecordingCreateNestedManyWithoutRoomInput
+    invites?: VideoInterviewInviteLogCreateNestedManyWithoutRoomInput
+  }
+
+  export type VideoInterviewRoomUncheckedCreateInput = {
+    id?: string
+    companyId: string
+    roomCode: string
+    title: string
+    jobId?: string | null
+    candidateId?: string | null
+    createdByUserId: string
+    createdByEmail?: string | null
+    maxParticipants?: number
+    allowedEmails: JsonNullValueInput | InputJsonValue
+    scheduledAt?: Date | string | null
+    status?: $Enums.VideoRoomStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    recordings?: VideoInterviewRecordingUncheckedCreateNestedManyWithoutRoomInput
+    invites?: VideoInterviewInviteLogUncheckedCreateNestedManyWithoutRoomInput
+  }
+
+  export type VideoInterviewRoomUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    roomCode?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    jobId?: NullableStringFieldUpdateOperationsInput | string | null
+    candidateId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    createdByEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    maxParticipants?: IntFieldUpdateOperationsInput | number
+    allowedEmails?: JsonNullValueInput | InputJsonValue
+    scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumVideoRoomStatusFieldUpdateOperationsInput | $Enums.VideoRoomStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    recordings?: VideoInterviewRecordingUpdateManyWithoutRoomNestedInput
+    invites?: VideoInterviewInviteLogUpdateManyWithoutRoomNestedInput
+  }
+
+  export type VideoInterviewRoomUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    roomCode?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    jobId?: NullableStringFieldUpdateOperationsInput | string | null
+    candidateId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    createdByEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    maxParticipants?: IntFieldUpdateOperationsInput | number
+    allowedEmails?: JsonNullValueInput | InputJsonValue
+    scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumVideoRoomStatusFieldUpdateOperationsInput | $Enums.VideoRoomStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    recordings?: VideoInterviewRecordingUncheckedUpdateManyWithoutRoomNestedInput
+    invites?: VideoInterviewInviteLogUncheckedUpdateManyWithoutRoomNestedInput
+  }
+
+  export type VideoInterviewRoomCreateManyInput = {
+    id?: string
+    companyId: string
+    roomCode: string
+    title: string
+    jobId?: string | null
+    candidateId?: string | null
+    createdByUserId: string
+    createdByEmail?: string | null
+    maxParticipants?: number
+    allowedEmails: JsonNullValueInput | InputJsonValue
+    scheduledAt?: Date | string | null
+    status?: $Enums.VideoRoomStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type VideoInterviewRoomUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    roomCode?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    jobId?: NullableStringFieldUpdateOperationsInput | string | null
+    candidateId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    createdByEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    maxParticipants?: IntFieldUpdateOperationsInput | number
+    allowedEmails?: JsonNullValueInput | InputJsonValue
+    scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumVideoRoomStatusFieldUpdateOperationsInput | $Enums.VideoRoomStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VideoInterviewRoomUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    roomCode?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    jobId?: NullableStringFieldUpdateOperationsInput | string | null
+    candidateId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    createdByEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    maxParticipants?: IntFieldUpdateOperationsInput | number
+    allowedEmails?: JsonNullValueInput | InputJsonValue
+    scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumVideoRoomStatusFieldUpdateOperationsInput | $Enums.VideoRoomStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VideoInterviewRecordingCreateInput = {
+    id?: string
+    companyId: string
+    recordedByEmail?: string | null
+    fileName: string
+    mimeType: string
+    fileSizeBytes: number
+    storagePath: string
+    durationSeconds?: number | null
+    createdAt?: Date | string
+    room: VideoInterviewRoomCreateNestedOneWithoutRecordingsInput
+  }
+
+  export type VideoInterviewRecordingUncheckedCreateInput = {
+    id?: string
+    roomId: string
+    companyId: string
+    recordedByEmail?: string | null
+    fileName: string
+    mimeType: string
+    fileSizeBytes: number
+    storagePath: string
+    durationSeconds?: number | null
+    createdAt?: Date | string
+  }
+
+  export type VideoInterviewRecordingUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    recordedByEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    fileName?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    fileSizeBytes?: IntFieldUpdateOperationsInput | number
+    storagePath?: StringFieldUpdateOperationsInput | string
+    durationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    room?: VideoInterviewRoomUpdateOneRequiredWithoutRecordingsNestedInput
+  }
+
+  export type VideoInterviewRecordingUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    roomId?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    recordedByEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    fileName?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    fileSizeBytes?: IntFieldUpdateOperationsInput | number
+    storagePath?: StringFieldUpdateOperationsInput | string
+    durationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VideoInterviewRecordingCreateManyInput = {
+    id?: string
+    roomId: string
+    companyId: string
+    recordedByEmail?: string | null
+    fileName: string
+    mimeType: string
+    fileSizeBytes: number
+    storagePath: string
+    durationSeconds?: number | null
+    createdAt?: Date | string
+  }
+
+  export type VideoInterviewRecordingUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    recordedByEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    fileName?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    fileSizeBytes?: IntFieldUpdateOperationsInput | number
+    storagePath?: StringFieldUpdateOperationsInput | string
+    durationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VideoInterviewRecordingUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    roomId?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    recordedByEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    fileName?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    fileSizeBytes?: IntFieldUpdateOperationsInput | number
+    storagePath?: StringFieldUpdateOperationsInput | string
+    durationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VideoInterviewInviteLogCreateInput = {
+    id?: string
+    recipientEmail: string
+    recipientRole?: string
+    status?: string
+    errorMessage?: string | null
+    sentAt?: Date | string
+    room: VideoInterviewRoomCreateNestedOneWithoutInvitesInput
+  }
+
+  export type VideoInterviewInviteLogUncheckedCreateInput = {
+    id?: string
+    roomId: string
+    recipientEmail: string
+    recipientRole?: string
+    status?: string
+    errorMessage?: string | null
+    sentAt?: Date | string
+  }
+
+  export type VideoInterviewInviteLogUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    recipientEmail?: StringFieldUpdateOperationsInput | string
+    recipientRole?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    room?: VideoInterviewRoomUpdateOneRequiredWithoutInvitesNestedInput
+  }
+
+  export type VideoInterviewInviteLogUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    roomId?: StringFieldUpdateOperationsInput | string
+    recipientEmail?: StringFieldUpdateOperationsInput | string
+    recipientRole?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VideoInterviewInviteLogCreateManyInput = {
+    id?: string
+    roomId: string
+    recipientEmail: string
+    recipientRole?: string
+    status?: string
+    errorMessage?: string | null
+    sentAt?: Date | string
+  }
+
+  export type VideoInterviewInviteLogUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    recipientEmail?: StringFieldUpdateOperationsInput | string
+    recipientRole?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VideoInterviewInviteLogUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    roomId?: StringFieldUpdateOperationsInput | string
+    recipientEmail?: StringFieldUpdateOperationsInput | string
+    recipientRole?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type UuidFilter<$PrismaModel = never> = {
@@ -14684,6 +19101,184 @@ export namespace Prisma {
     _max?: NestedBoolNullableFilter<$PrismaModel>
   }
 
+  export type EnumVideoRoomStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.VideoRoomStatus | EnumVideoRoomStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.VideoRoomStatus[] | ListEnumVideoRoomStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.VideoRoomStatus[] | ListEnumVideoRoomStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumVideoRoomStatusFilter<$PrismaModel> | $Enums.VideoRoomStatus
+  }
+
+  export type VideoInterviewRecordingListRelationFilter = {
+    every?: VideoInterviewRecordingWhereInput
+    some?: VideoInterviewRecordingWhereInput
+    none?: VideoInterviewRecordingWhereInput
+  }
+
+  export type VideoInterviewInviteLogListRelationFilter = {
+    every?: VideoInterviewInviteLogWhereInput
+    some?: VideoInterviewInviteLogWhereInput
+    none?: VideoInterviewInviteLogWhereInput
+  }
+
+  export type VideoInterviewRecordingOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type VideoInterviewInviteLogOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type VideoInterviewRoomCountOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    roomCode?: SortOrder
+    title?: SortOrder
+    jobId?: SortOrder
+    candidateId?: SortOrder
+    createdByUserId?: SortOrder
+    createdByEmail?: SortOrder
+    maxParticipants?: SortOrder
+    allowedEmails?: SortOrder
+    scheduledAt?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type VideoInterviewRoomAvgOrderByAggregateInput = {
+    maxParticipants?: SortOrder
+  }
+
+  export type VideoInterviewRoomMaxOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    roomCode?: SortOrder
+    title?: SortOrder
+    jobId?: SortOrder
+    candidateId?: SortOrder
+    createdByUserId?: SortOrder
+    createdByEmail?: SortOrder
+    maxParticipants?: SortOrder
+    scheduledAt?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type VideoInterviewRoomMinOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    roomCode?: SortOrder
+    title?: SortOrder
+    jobId?: SortOrder
+    candidateId?: SortOrder
+    createdByUserId?: SortOrder
+    createdByEmail?: SortOrder
+    maxParticipants?: SortOrder
+    scheduledAt?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type VideoInterviewRoomSumOrderByAggregateInput = {
+    maxParticipants?: SortOrder
+  }
+
+  export type EnumVideoRoomStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.VideoRoomStatus | EnumVideoRoomStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.VideoRoomStatus[] | ListEnumVideoRoomStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.VideoRoomStatus[] | ListEnumVideoRoomStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumVideoRoomStatusWithAggregatesFilter<$PrismaModel> | $Enums.VideoRoomStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumVideoRoomStatusFilter<$PrismaModel>
+    _max?: NestedEnumVideoRoomStatusFilter<$PrismaModel>
+  }
+
+  export type VideoInterviewRoomScalarRelationFilter = {
+    is?: VideoInterviewRoomWhereInput
+    isNot?: VideoInterviewRoomWhereInput
+  }
+
+  export type VideoInterviewRecordingCountOrderByAggregateInput = {
+    id?: SortOrder
+    roomId?: SortOrder
+    companyId?: SortOrder
+    recordedByEmail?: SortOrder
+    fileName?: SortOrder
+    mimeType?: SortOrder
+    fileSizeBytes?: SortOrder
+    storagePath?: SortOrder
+    durationSeconds?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type VideoInterviewRecordingAvgOrderByAggregateInput = {
+    fileSizeBytes?: SortOrder
+    durationSeconds?: SortOrder
+  }
+
+  export type VideoInterviewRecordingMaxOrderByAggregateInput = {
+    id?: SortOrder
+    roomId?: SortOrder
+    companyId?: SortOrder
+    recordedByEmail?: SortOrder
+    fileName?: SortOrder
+    mimeType?: SortOrder
+    fileSizeBytes?: SortOrder
+    storagePath?: SortOrder
+    durationSeconds?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type VideoInterviewRecordingMinOrderByAggregateInput = {
+    id?: SortOrder
+    roomId?: SortOrder
+    companyId?: SortOrder
+    recordedByEmail?: SortOrder
+    fileName?: SortOrder
+    mimeType?: SortOrder
+    fileSizeBytes?: SortOrder
+    storagePath?: SortOrder
+    durationSeconds?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type VideoInterviewRecordingSumOrderByAggregateInput = {
+    fileSizeBytes?: SortOrder
+    durationSeconds?: SortOrder
+  }
+
+  export type VideoInterviewInviteLogCountOrderByAggregateInput = {
+    id?: SortOrder
+    roomId?: SortOrder
+    recipientEmail?: SortOrder
+    recipientRole?: SortOrder
+    status?: SortOrder
+    errorMessage?: SortOrder
+    sentAt?: SortOrder
+  }
+
+  export type VideoInterviewInviteLogMaxOrderByAggregateInput = {
+    id?: SortOrder
+    roomId?: SortOrder
+    recipientEmail?: SortOrder
+    recipientRole?: SortOrder
+    status?: SortOrder
+    errorMessage?: SortOrder
+    sentAt?: SortOrder
+  }
+
+  export type VideoInterviewInviteLogMinOrderByAggregateInput = {
+    id?: SortOrder
+    roomId?: SortOrder
+    recipientEmail?: SortOrder
+    recipientRole?: SortOrder
+    status?: SortOrder
+    errorMessage?: SortOrder
+    sentAt?: SortOrder
+  }
+
   export type InterviewQuestionCreateNestedManyWithoutInterviewInput = {
     create?: XOR<InterviewQuestionCreateWithoutInterviewInput, InterviewQuestionUncheckedCreateWithoutInterviewInput> | InterviewQuestionCreateWithoutInterviewInput[] | InterviewQuestionUncheckedCreateWithoutInterviewInput[]
     connectOrCreate?: InterviewQuestionCreateOrConnectWithoutInterviewInput | InterviewQuestionCreateOrConnectWithoutInterviewInput[]
@@ -15224,6 +19819,122 @@ export namespace Prisma {
     update?: XOR<XOR<AssessmentQuestionUpdateToOneWithWhereWithoutSubmissionInput, AssessmentQuestionUpdateWithoutSubmissionInput>, AssessmentQuestionUncheckedUpdateWithoutSubmissionInput>
   }
 
+  export type VideoInterviewRecordingCreateNestedManyWithoutRoomInput = {
+    create?: XOR<VideoInterviewRecordingCreateWithoutRoomInput, VideoInterviewRecordingUncheckedCreateWithoutRoomInput> | VideoInterviewRecordingCreateWithoutRoomInput[] | VideoInterviewRecordingUncheckedCreateWithoutRoomInput[]
+    connectOrCreate?: VideoInterviewRecordingCreateOrConnectWithoutRoomInput | VideoInterviewRecordingCreateOrConnectWithoutRoomInput[]
+    createMany?: VideoInterviewRecordingCreateManyRoomInputEnvelope
+    connect?: VideoInterviewRecordingWhereUniqueInput | VideoInterviewRecordingWhereUniqueInput[]
+  }
+
+  export type VideoInterviewInviteLogCreateNestedManyWithoutRoomInput = {
+    create?: XOR<VideoInterviewInviteLogCreateWithoutRoomInput, VideoInterviewInviteLogUncheckedCreateWithoutRoomInput> | VideoInterviewInviteLogCreateWithoutRoomInput[] | VideoInterviewInviteLogUncheckedCreateWithoutRoomInput[]
+    connectOrCreate?: VideoInterviewInviteLogCreateOrConnectWithoutRoomInput | VideoInterviewInviteLogCreateOrConnectWithoutRoomInput[]
+    createMany?: VideoInterviewInviteLogCreateManyRoomInputEnvelope
+    connect?: VideoInterviewInviteLogWhereUniqueInput | VideoInterviewInviteLogWhereUniqueInput[]
+  }
+
+  export type VideoInterviewRecordingUncheckedCreateNestedManyWithoutRoomInput = {
+    create?: XOR<VideoInterviewRecordingCreateWithoutRoomInput, VideoInterviewRecordingUncheckedCreateWithoutRoomInput> | VideoInterviewRecordingCreateWithoutRoomInput[] | VideoInterviewRecordingUncheckedCreateWithoutRoomInput[]
+    connectOrCreate?: VideoInterviewRecordingCreateOrConnectWithoutRoomInput | VideoInterviewRecordingCreateOrConnectWithoutRoomInput[]
+    createMany?: VideoInterviewRecordingCreateManyRoomInputEnvelope
+    connect?: VideoInterviewRecordingWhereUniqueInput | VideoInterviewRecordingWhereUniqueInput[]
+  }
+
+  export type VideoInterviewInviteLogUncheckedCreateNestedManyWithoutRoomInput = {
+    create?: XOR<VideoInterviewInviteLogCreateWithoutRoomInput, VideoInterviewInviteLogUncheckedCreateWithoutRoomInput> | VideoInterviewInviteLogCreateWithoutRoomInput[] | VideoInterviewInviteLogUncheckedCreateWithoutRoomInput[]
+    connectOrCreate?: VideoInterviewInviteLogCreateOrConnectWithoutRoomInput | VideoInterviewInviteLogCreateOrConnectWithoutRoomInput[]
+    createMany?: VideoInterviewInviteLogCreateManyRoomInputEnvelope
+    connect?: VideoInterviewInviteLogWhereUniqueInput | VideoInterviewInviteLogWhereUniqueInput[]
+  }
+
+  export type EnumVideoRoomStatusFieldUpdateOperationsInput = {
+    set?: $Enums.VideoRoomStatus
+  }
+
+  export type VideoInterviewRecordingUpdateManyWithoutRoomNestedInput = {
+    create?: XOR<VideoInterviewRecordingCreateWithoutRoomInput, VideoInterviewRecordingUncheckedCreateWithoutRoomInput> | VideoInterviewRecordingCreateWithoutRoomInput[] | VideoInterviewRecordingUncheckedCreateWithoutRoomInput[]
+    connectOrCreate?: VideoInterviewRecordingCreateOrConnectWithoutRoomInput | VideoInterviewRecordingCreateOrConnectWithoutRoomInput[]
+    upsert?: VideoInterviewRecordingUpsertWithWhereUniqueWithoutRoomInput | VideoInterviewRecordingUpsertWithWhereUniqueWithoutRoomInput[]
+    createMany?: VideoInterviewRecordingCreateManyRoomInputEnvelope
+    set?: VideoInterviewRecordingWhereUniqueInput | VideoInterviewRecordingWhereUniqueInput[]
+    disconnect?: VideoInterviewRecordingWhereUniqueInput | VideoInterviewRecordingWhereUniqueInput[]
+    delete?: VideoInterviewRecordingWhereUniqueInput | VideoInterviewRecordingWhereUniqueInput[]
+    connect?: VideoInterviewRecordingWhereUniqueInput | VideoInterviewRecordingWhereUniqueInput[]
+    update?: VideoInterviewRecordingUpdateWithWhereUniqueWithoutRoomInput | VideoInterviewRecordingUpdateWithWhereUniqueWithoutRoomInput[]
+    updateMany?: VideoInterviewRecordingUpdateManyWithWhereWithoutRoomInput | VideoInterviewRecordingUpdateManyWithWhereWithoutRoomInput[]
+    deleteMany?: VideoInterviewRecordingScalarWhereInput | VideoInterviewRecordingScalarWhereInput[]
+  }
+
+  export type VideoInterviewInviteLogUpdateManyWithoutRoomNestedInput = {
+    create?: XOR<VideoInterviewInviteLogCreateWithoutRoomInput, VideoInterviewInviteLogUncheckedCreateWithoutRoomInput> | VideoInterviewInviteLogCreateWithoutRoomInput[] | VideoInterviewInviteLogUncheckedCreateWithoutRoomInput[]
+    connectOrCreate?: VideoInterviewInviteLogCreateOrConnectWithoutRoomInput | VideoInterviewInviteLogCreateOrConnectWithoutRoomInput[]
+    upsert?: VideoInterviewInviteLogUpsertWithWhereUniqueWithoutRoomInput | VideoInterviewInviteLogUpsertWithWhereUniqueWithoutRoomInput[]
+    createMany?: VideoInterviewInviteLogCreateManyRoomInputEnvelope
+    set?: VideoInterviewInviteLogWhereUniqueInput | VideoInterviewInviteLogWhereUniqueInput[]
+    disconnect?: VideoInterviewInviteLogWhereUniqueInput | VideoInterviewInviteLogWhereUniqueInput[]
+    delete?: VideoInterviewInviteLogWhereUniqueInput | VideoInterviewInviteLogWhereUniqueInput[]
+    connect?: VideoInterviewInviteLogWhereUniqueInput | VideoInterviewInviteLogWhereUniqueInput[]
+    update?: VideoInterviewInviteLogUpdateWithWhereUniqueWithoutRoomInput | VideoInterviewInviteLogUpdateWithWhereUniqueWithoutRoomInput[]
+    updateMany?: VideoInterviewInviteLogUpdateManyWithWhereWithoutRoomInput | VideoInterviewInviteLogUpdateManyWithWhereWithoutRoomInput[]
+    deleteMany?: VideoInterviewInviteLogScalarWhereInput | VideoInterviewInviteLogScalarWhereInput[]
+  }
+
+  export type VideoInterviewRecordingUncheckedUpdateManyWithoutRoomNestedInput = {
+    create?: XOR<VideoInterviewRecordingCreateWithoutRoomInput, VideoInterviewRecordingUncheckedCreateWithoutRoomInput> | VideoInterviewRecordingCreateWithoutRoomInput[] | VideoInterviewRecordingUncheckedCreateWithoutRoomInput[]
+    connectOrCreate?: VideoInterviewRecordingCreateOrConnectWithoutRoomInput | VideoInterviewRecordingCreateOrConnectWithoutRoomInput[]
+    upsert?: VideoInterviewRecordingUpsertWithWhereUniqueWithoutRoomInput | VideoInterviewRecordingUpsertWithWhereUniqueWithoutRoomInput[]
+    createMany?: VideoInterviewRecordingCreateManyRoomInputEnvelope
+    set?: VideoInterviewRecordingWhereUniqueInput | VideoInterviewRecordingWhereUniqueInput[]
+    disconnect?: VideoInterviewRecordingWhereUniqueInput | VideoInterviewRecordingWhereUniqueInput[]
+    delete?: VideoInterviewRecordingWhereUniqueInput | VideoInterviewRecordingWhereUniqueInput[]
+    connect?: VideoInterviewRecordingWhereUniqueInput | VideoInterviewRecordingWhereUniqueInput[]
+    update?: VideoInterviewRecordingUpdateWithWhereUniqueWithoutRoomInput | VideoInterviewRecordingUpdateWithWhereUniqueWithoutRoomInput[]
+    updateMany?: VideoInterviewRecordingUpdateManyWithWhereWithoutRoomInput | VideoInterviewRecordingUpdateManyWithWhereWithoutRoomInput[]
+    deleteMany?: VideoInterviewRecordingScalarWhereInput | VideoInterviewRecordingScalarWhereInput[]
+  }
+
+  export type VideoInterviewInviteLogUncheckedUpdateManyWithoutRoomNestedInput = {
+    create?: XOR<VideoInterviewInviteLogCreateWithoutRoomInput, VideoInterviewInviteLogUncheckedCreateWithoutRoomInput> | VideoInterviewInviteLogCreateWithoutRoomInput[] | VideoInterviewInviteLogUncheckedCreateWithoutRoomInput[]
+    connectOrCreate?: VideoInterviewInviteLogCreateOrConnectWithoutRoomInput | VideoInterviewInviteLogCreateOrConnectWithoutRoomInput[]
+    upsert?: VideoInterviewInviteLogUpsertWithWhereUniqueWithoutRoomInput | VideoInterviewInviteLogUpsertWithWhereUniqueWithoutRoomInput[]
+    createMany?: VideoInterviewInviteLogCreateManyRoomInputEnvelope
+    set?: VideoInterviewInviteLogWhereUniqueInput | VideoInterviewInviteLogWhereUniqueInput[]
+    disconnect?: VideoInterviewInviteLogWhereUniqueInput | VideoInterviewInviteLogWhereUniqueInput[]
+    delete?: VideoInterviewInviteLogWhereUniqueInput | VideoInterviewInviteLogWhereUniqueInput[]
+    connect?: VideoInterviewInviteLogWhereUniqueInput | VideoInterviewInviteLogWhereUniqueInput[]
+    update?: VideoInterviewInviteLogUpdateWithWhereUniqueWithoutRoomInput | VideoInterviewInviteLogUpdateWithWhereUniqueWithoutRoomInput[]
+    updateMany?: VideoInterviewInviteLogUpdateManyWithWhereWithoutRoomInput | VideoInterviewInviteLogUpdateManyWithWhereWithoutRoomInput[]
+    deleteMany?: VideoInterviewInviteLogScalarWhereInput | VideoInterviewInviteLogScalarWhereInput[]
+  }
+
+  export type VideoInterviewRoomCreateNestedOneWithoutRecordingsInput = {
+    create?: XOR<VideoInterviewRoomCreateWithoutRecordingsInput, VideoInterviewRoomUncheckedCreateWithoutRecordingsInput>
+    connectOrCreate?: VideoInterviewRoomCreateOrConnectWithoutRecordingsInput
+    connect?: VideoInterviewRoomWhereUniqueInput
+  }
+
+  export type VideoInterviewRoomUpdateOneRequiredWithoutRecordingsNestedInput = {
+    create?: XOR<VideoInterviewRoomCreateWithoutRecordingsInput, VideoInterviewRoomUncheckedCreateWithoutRecordingsInput>
+    connectOrCreate?: VideoInterviewRoomCreateOrConnectWithoutRecordingsInput
+    upsert?: VideoInterviewRoomUpsertWithoutRecordingsInput
+    connect?: VideoInterviewRoomWhereUniqueInput
+    update?: XOR<XOR<VideoInterviewRoomUpdateToOneWithWhereWithoutRecordingsInput, VideoInterviewRoomUpdateWithoutRecordingsInput>, VideoInterviewRoomUncheckedUpdateWithoutRecordingsInput>
+  }
+
+  export type VideoInterviewRoomCreateNestedOneWithoutInvitesInput = {
+    create?: XOR<VideoInterviewRoomCreateWithoutInvitesInput, VideoInterviewRoomUncheckedCreateWithoutInvitesInput>
+    connectOrCreate?: VideoInterviewRoomCreateOrConnectWithoutInvitesInput
+    connect?: VideoInterviewRoomWhereUniqueInput
+  }
+
+  export type VideoInterviewRoomUpdateOneRequiredWithoutInvitesNestedInput = {
+    create?: XOR<VideoInterviewRoomCreateWithoutInvitesInput, VideoInterviewRoomUncheckedCreateWithoutInvitesInput>
+    connectOrCreate?: VideoInterviewRoomCreateOrConnectWithoutInvitesInput
+    upsert?: VideoInterviewRoomUpsertWithoutInvitesInput
+    connect?: VideoInterviewRoomWhereUniqueInput
+    update?: XOR<XOR<VideoInterviewRoomUpdateToOneWithWhereWithoutInvitesInput, VideoInterviewRoomUpdateWithoutInvitesInput>, VideoInterviewRoomUncheckedUpdateWithoutInvitesInput>
+  }
+
   export type NestedUuidFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -15653,6 +20364,23 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedBoolNullableFilter<$PrismaModel>
     _max?: NestedBoolNullableFilter<$PrismaModel>
+  }
+
+  export type NestedEnumVideoRoomStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.VideoRoomStatus | EnumVideoRoomStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.VideoRoomStatus[] | ListEnumVideoRoomStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.VideoRoomStatus[] | ListEnumVideoRoomStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumVideoRoomStatusFilter<$PrismaModel> | $Enums.VideoRoomStatus
+  }
+
+  export type NestedEnumVideoRoomStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.VideoRoomStatus | EnumVideoRoomStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.VideoRoomStatus[] | ListEnumVideoRoomStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.VideoRoomStatus[] | ListEnumVideoRoomStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumVideoRoomStatusWithAggregatesFilter<$PrismaModel> | $Enums.VideoRoomStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumVideoRoomStatusFilter<$PrismaModel>
+    _max?: NestedEnumVideoRoomStatusFilter<$PrismaModel>
   }
 
   export type InterviewQuestionCreateWithoutInterviewInput = {
@@ -17155,6 +21883,305 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type VideoInterviewRecordingCreateWithoutRoomInput = {
+    id?: string
+    companyId: string
+    recordedByEmail?: string | null
+    fileName: string
+    mimeType: string
+    fileSizeBytes: number
+    storagePath: string
+    durationSeconds?: number | null
+    createdAt?: Date | string
+  }
+
+  export type VideoInterviewRecordingUncheckedCreateWithoutRoomInput = {
+    id?: string
+    companyId: string
+    recordedByEmail?: string | null
+    fileName: string
+    mimeType: string
+    fileSizeBytes: number
+    storagePath: string
+    durationSeconds?: number | null
+    createdAt?: Date | string
+  }
+
+  export type VideoInterviewRecordingCreateOrConnectWithoutRoomInput = {
+    where: VideoInterviewRecordingWhereUniqueInput
+    create: XOR<VideoInterviewRecordingCreateWithoutRoomInput, VideoInterviewRecordingUncheckedCreateWithoutRoomInput>
+  }
+
+  export type VideoInterviewRecordingCreateManyRoomInputEnvelope = {
+    data: VideoInterviewRecordingCreateManyRoomInput | VideoInterviewRecordingCreateManyRoomInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type VideoInterviewInviteLogCreateWithoutRoomInput = {
+    id?: string
+    recipientEmail: string
+    recipientRole?: string
+    status?: string
+    errorMessage?: string | null
+    sentAt?: Date | string
+  }
+
+  export type VideoInterviewInviteLogUncheckedCreateWithoutRoomInput = {
+    id?: string
+    recipientEmail: string
+    recipientRole?: string
+    status?: string
+    errorMessage?: string | null
+    sentAt?: Date | string
+  }
+
+  export type VideoInterviewInviteLogCreateOrConnectWithoutRoomInput = {
+    where: VideoInterviewInviteLogWhereUniqueInput
+    create: XOR<VideoInterviewInviteLogCreateWithoutRoomInput, VideoInterviewInviteLogUncheckedCreateWithoutRoomInput>
+  }
+
+  export type VideoInterviewInviteLogCreateManyRoomInputEnvelope = {
+    data: VideoInterviewInviteLogCreateManyRoomInput | VideoInterviewInviteLogCreateManyRoomInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type VideoInterviewRecordingUpsertWithWhereUniqueWithoutRoomInput = {
+    where: VideoInterviewRecordingWhereUniqueInput
+    update: XOR<VideoInterviewRecordingUpdateWithoutRoomInput, VideoInterviewRecordingUncheckedUpdateWithoutRoomInput>
+    create: XOR<VideoInterviewRecordingCreateWithoutRoomInput, VideoInterviewRecordingUncheckedCreateWithoutRoomInput>
+  }
+
+  export type VideoInterviewRecordingUpdateWithWhereUniqueWithoutRoomInput = {
+    where: VideoInterviewRecordingWhereUniqueInput
+    data: XOR<VideoInterviewRecordingUpdateWithoutRoomInput, VideoInterviewRecordingUncheckedUpdateWithoutRoomInput>
+  }
+
+  export type VideoInterviewRecordingUpdateManyWithWhereWithoutRoomInput = {
+    where: VideoInterviewRecordingScalarWhereInput
+    data: XOR<VideoInterviewRecordingUpdateManyMutationInput, VideoInterviewRecordingUncheckedUpdateManyWithoutRoomInput>
+  }
+
+  export type VideoInterviewRecordingScalarWhereInput = {
+    AND?: VideoInterviewRecordingScalarWhereInput | VideoInterviewRecordingScalarWhereInput[]
+    OR?: VideoInterviewRecordingScalarWhereInput[]
+    NOT?: VideoInterviewRecordingScalarWhereInput | VideoInterviewRecordingScalarWhereInput[]
+    id?: UuidFilter<"VideoInterviewRecording"> | string
+    roomId?: UuidFilter<"VideoInterviewRecording"> | string
+    companyId?: UuidFilter<"VideoInterviewRecording"> | string
+    recordedByEmail?: StringNullableFilter<"VideoInterviewRecording"> | string | null
+    fileName?: StringFilter<"VideoInterviewRecording"> | string
+    mimeType?: StringFilter<"VideoInterviewRecording"> | string
+    fileSizeBytes?: IntFilter<"VideoInterviewRecording"> | number
+    storagePath?: StringFilter<"VideoInterviewRecording"> | string
+    durationSeconds?: IntNullableFilter<"VideoInterviewRecording"> | number | null
+    createdAt?: DateTimeFilter<"VideoInterviewRecording"> | Date | string
+  }
+
+  export type VideoInterviewInviteLogUpsertWithWhereUniqueWithoutRoomInput = {
+    where: VideoInterviewInviteLogWhereUniqueInput
+    update: XOR<VideoInterviewInviteLogUpdateWithoutRoomInput, VideoInterviewInviteLogUncheckedUpdateWithoutRoomInput>
+    create: XOR<VideoInterviewInviteLogCreateWithoutRoomInput, VideoInterviewInviteLogUncheckedCreateWithoutRoomInput>
+  }
+
+  export type VideoInterviewInviteLogUpdateWithWhereUniqueWithoutRoomInput = {
+    where: VideoInterviewInviteLogWhereUniqueInput
+    data: XOR<VideoInterviewInviteLogUpdateWithoutRoomInput, VideoInterviewInviteLogUncheckedUpdateWithoutRoomInput>
+  }
+
+  export type VideoInterviewInviteLogUpdateManyWithWhereWithoutRoomInput = {
+    where: VideoInterviewInviteLogScalarWhereInput
+    data: XOR<VideoInterviewInviteLogUpdateManyMutationInput, VideoInterviewInviteLogUncheckedUpdateManyWithoutRoomInput>
+  }
+
+  export type VideoInterviewInviteLogScalarWhereInput = {
+    AND?: VideoInterviewInviteLogScalarWhereInput | VideoInterviewInviteLogScalarWhereInput[]
+    OR?: VideoInterviewInviteLogScalarWhereInput[]
+    NOT?: VideoInterviewInviteLogScalarWhereInput | VideoInterviewInviteLogScalarWhereInput[]
+    id?: UuidFilter<"VideoInterviewInviteLog"> | string
+    roomId?: UuidFilter<"VideoInterviewInviteLog"> | string
+    recipientEmail?: StringFilter<"VideoInterviewInviteLog"> | string
+    recipientRole?: StringFilter<"VideoInterviewInviteLog"> | string
+    status?: StringFilter<"VideoInterviewInviteLog"> | string
+    errorMessage?: StringNullableFilter<"VideoInterviewInviteLog"> | string | null
+    sentAt?: DateTimeFilter<"VideoInterviewInviteLog"> | Date | string
+  }
+
+  export type VideoInterviewRoomCreateWithoutRecordingsInput = {
+    id?: string
+    companyId: string
+    roomCode: string
+    title: string
+    jobId?: string | null
+    candidateId?: string | null
+    createdByUserId: string
+    createdByEmail?: string | null
+    maxParticipants?: number
+    allowedEmails: JsonNullValueInput | InputJsonValue
+    scheduledAt?: Date | string | null
+    status?: $Enums.VideoRoomStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    invites?: VideoInterviewInviteLogCreateNestedManyWithoutRoomInput
+  }
+
+  export type VideoInterviewRoomUncheckedCreateWithoutRecordingsInput = {
+    id?: string
+    companyId: string
+    roomCode: string
+    title: string
+    jobId?: string | null
+    candidateId?: string | null
+    createdByUserId: string
+    createdByEmail?: string | null
+    maxParticipants?: number
+    allowedEmails: JsonNullValueInput | InputJsonValue
+    scheduledAt?: Date | string | null
+    status?: $Enums.VideoRoomStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    invites?: VideoInterviewInviteLogUncheckedCreateNestedManyWithoutRoomInput
+  }
+
+  export type VideoInterviewRoomCreateOrConnectWithoutRecordingsInput = {
+    where: VideoInterviewRoomWhereUniqueInput
+    create: XOR<VideoInterviewRoomCreateWithoutRecordingsInput, VideoInterviewRoomUncheckedCreateWithoutRecordingsInput>
+  }
+
+  export type VideoInterviewRoomUpsertWithoutRecordingsInput = {
+    update: XOR<VideoInterviewRoomUpdateWithoutRecordingsInput, VideoInterviewRoomUncheckedUpdateWithoutRecordingsInput>
+    create: XOR<VideoInterviewRoomCreateWithoutRecordingsInput, VideoInterviewRoomUncheckedCreateWithoutRecordingsInput>
+    where?: VideoInterviewRoomWhereInput
+  }
+
+  export type VideoInterviewRoomUpdateToOneWithWhereWithoutRecordingsInput = {
+    where?: VideoInterviewRoomWhereInput
+    data: XOR<VideoInterviewRoomUpdateWithoutRecordingsInput, VideoInterviewRoomUncheckedUpdateWithoutRecordingsInput>
+  }
+
+  export type VideoInterviewRoomUpdateWithoutRecordingsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    roomCode?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    jobId?: NullableStringFieldUpdateOperationsInput | string | null
+    candidateId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    createdByEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    maxParticipants?: IntFieldUpdateOperationsInput | number
+    allowedEmails?: JsonNullValueInput | InputJsonValue
+    scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumVideoRoomStatusFieldUpdateOperationsInput | $Enums.VideoRoomStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    invites?: VideoInterviewInviteLogUpdateManyWithoutRoomNestedInput
+  }
+
+  export type VideoInterviewRoomUncheckedUpdateWithoutRecordingsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    roomCode?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    jobId?: NullableStringFieldUpdateOperationsInput | string | null
+    candidateId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    createdByEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    maxParticipants?: IntFieldUpdateOperationsInput | number
+    allowedEmails?: JsonNullValueInput | InputJsonValue
+    scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumVideoRoomStatusFieldUpdateOperationsInput | $Enums.VideoRoomStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    invites?: VideoInterviewInviteLogUncheckedUpdateManyWithoutRoomNestedInput
+  }
+
+  export type VideoInterviewRoomCreateWithoutInvitesInput = {
+    id?: string
+    companyId: string
+    roomCode: string
+    title: string
+    jobId?: string | null
+    candidateId?: string | null
+    createdByUserId: string
+    createdByEmail?: string | null
+    maxParticipants?: number
+    allowedEmails: JsonNullValueInput | InputJsonValue
+    scheduledAt?: Date | string | null
+    status?: $Enums.VideoRoomStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    recordings?: VideoInterviewRecordingCreateNestedManyWithoutRoomInput
+  }
+
+  export type VideoInterviewRoomUncheckedCreateWithoutInvitesInput = {
+    id?: string
+    companyId: string
+    roomCode: string
+    title: string
+    jobId?: string | null
+    candidateId?: string | null
+    createdByUserId: string
+    createdByEmail?: string | null
+    maxParticipants?: number
+    allowedEmails: JsonNullValueInput | InputJsonValue
+    scheduledAt?: Date | string | null
+    status?: $Enums.VideoRoomStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    recordings?: VideoInterviewRecordingUncheckedCreateNestedManyWithoutRoomInput
+  }
+
+  export type VideoInterviewRoomCreateOrConnectWithoutInvitesInput = {
+    where: VideoInterviewRoomWhereUniqueInput
+    create: XOR<VideoInterviewRoomCreateWithoutInvitesInput, VideoInterviewRoomUncheckedCreateWithoutInvitesInput>
+  }
+
+  export type VideoInterviewRoomUpsertWithoutInvitesInput = {
+    update: XOR<VideoInterviewRoomUpdateWithoutInvitesInput, VideoInterviewRoomUncheckedUpdateWithoutInvitesInput>
+    create: XOR<VideoInterviewRoomCreateWithoutInvitesInput, VideoInterviewRoomUncheckedCreateWithoutInvitesInput>
+    where?: VideoInterviewRoomWhereInput
+  }
+
+  export type VideoInterviewRoomUpdateToOneWithWhereWithoutInvitesInput = {
+    where?: VideoInterviewRoomWhereInput
+    data: XOR<VideoInterviewRoomUpdateWithoutInvitesInput, VideoInterviewRoomUncheckedUpdateWithoutInvitesInput>
+  }
+
+  export type VideoInterviewRoomUpdateWithoutInvitesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    roomCode?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    jobId?: NullableStringFieldUpdateOperationsInput | string | null
+    candidateId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    createdByEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    maxParticipants?: IntFieldUpdateOperationsInput | number
+    allowedEmails?: JsonNullValueInput | InputJsonValue
+    scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumVideoRoomStatusFieldUpdateOperationsInput | $Enums.VideoRoomStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    recordings?: VideoInterviewRecordingUpdateManyWithoutRoomNestedInput
+  }
+
+  export type VideoInterviewRoomUncheckedUpdateWithoutInvitesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    roomCode?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    jobId?: NullableStringFieldUpdateOperationsInput | string | null
+    candidateId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    createdByEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    maxParticipants?: IntFieldUpdateOperationsInput | number
+    allowedEmails?: JsonNullValueInput | InputJsonValue
+    scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumVideoRoomStatusFieldUpdateOperationsInput | $Enums.VideoRoomStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    recordings?: VideoInterviewRecordingUncheckedUpdateManyWithoutRoomNestedInput
+  }
+
   export type InterviewQuestionCreateManyInterviewInput = {
     id?: string
     orderIndex: number
@@ -17447,6 +22474,90 @@ export namespace Prisma {
     aiCodeReview?: NullableStringFieldUpdateOperationsInput | string | null
     submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VideoInterviewRecordingCreateManyRoomInput = {
+    id?: string
+    companyId: string
+    recordedByEmail?: string | null
+    fileName: string
+    mimeType: string
+    fileSizeBytes: number
+    storagePath: string
+    durationSeconds?: number | null
+    createdAt?: Date | string
+  }
+
+  export type VideoInterviewInviteLogCreateManyRoomInput = {
+    id?: string
+    recipientEmail: string
+    recipientRole?: string
+    status?: string
+    errorMessage?: string | null
+    sentAt?: Date | string
+  }
+
+  export type VideoInterviewRecordingUpdateWithoutRoomInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    recordedByEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    fileName?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    fileSizeBytes?: IntFieldUpdateOperationsInput | number
+    storagePath?: StringFieldUpdateOperationsInput | string
+    durationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VideoInterviewRecordingUncheckedUpdateWithoutRoomInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    recordedByEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    fileName?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    fileSizeBytes?: IntFieldUpdateOperationsInput | number
+    storagePath?: StringFieldUpdateOperationsInput | string
+    durationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VideoInterviewRecordingUncheckedUpdateManyWithoutRoomInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    recordedByEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    fileName?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    fileSizeBytes?: IntFieldUpdateOperationsInput | number
+    storagePath?: StringFieldUpdateOperationsInput | string
+    durationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VideoInterviewInviteLogUpdateWithoutRoomInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    recipientEmail?: StringFieldUpdateOperationsInput | string
+    recipientRole?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VideoInterviewInviteLogUncheckedUpdateWithoutRoomInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    recipientEmail?: StringFieldUpdateOperationsInput | string
+    recipientRole?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VideoInterviewInviteLogUncheckedUpdateManyWithoutRoomInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    recipientEmail?: StringFieldUpdateOperationsInput | string
+    recipientRole?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 
