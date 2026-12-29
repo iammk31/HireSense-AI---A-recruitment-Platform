@@ -25,3 +25,8 @@ export const getAiProcessing = asyncHandler(async (req, res) => {
   const data = await analyticsService.getAiProcessingAnalytics(req.authContext.companyId, req.correlationId);
   return ApiResponse.success(res, data);
 });
+
+export const getAdminSummary = asyncHandler(async (req, res) => {
+  const data = await analyticsService.getAdminSummary(req.authContext.companyId, req.correlationId);
+  return ApiResponse.success(res, data);
+});

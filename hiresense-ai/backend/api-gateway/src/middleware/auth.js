@@ -21,6 +21,14 @@ const CANDIDATE_ALLOWED_PREFIXES = [
   '/api/v1/notifications',
 ];
 
+const ADMIN_ROLES = ['SUPER_ADMIN', 'COMPANY_ADMIN'];
+const ADMIN_READONLY_PREFIXES = [
+  '/api/v1/jobs',
+  '/api/v1/candidates',
+  '/api/v1/ai/resumes',
+  '/api/v1/ai/interviews',
+];
+
 export function isPublicRoute(path) {
   return PUBLIC_PATHS.some((regex) => regex.test(path));
 }
@@ -34,7 +42,7 @@ export function jwtAuthMiddleware(req, _res, next) {
   let token = authHeader && authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : null;
 
   // Allow query ?token= strictly for HTML5 <video> / <a download> media stream endpoints
-  if (!token && req.query?.token && /\/recordings\/[^/]+\/stream$/.test(req.path)) {
+  if (!token && req.query?.token && /\/(recordings\/[^/]+|recording)\/stream$/.test(req.path)) {
     token = String(req.query.token).trim();
   }
 
@@ -56,6 +64,35 @@ export function jwtAuthMiddleware(req, _res, next) {
       !CANDIDATE_ALLOWED_PREFIXES.some((prefix) => req.path.startsWith(prefix))
     ) {
       return next(new ApiError(403, 'Candidates cannot access recruiter workspace resources', 'FORBIDDEN'));
+    }
+
+    if (
+      ADMIN_ROLES.includes(req.user.role) &&
+      req.method !== 'GET' &&
+      ADMIN_READONLY_PREFIXES.some((prefix) => req.path.startsWith(prefix))
+    ) {
+      return next(
+        new ApiError(
+          403,
+          'Admins have oversight-only access here and cannot create or modify JDs, screenings, assessments, or interviews. Use an HR Recruiter account.',
+          'ADMIN_READONLY_FORBIDDEN'
+        )
+      );
+    }
+
+    const isAdminOnlyCompanyMutation =
+      req.method !== 'GET' &&
+      (req.path.startsWith('/api/v1/companies/members') ||
+        (req.path.startsWith('/api/v1/companies/invitations') && !req.path.endsWith('/accept')) ||
+        req.path === '/api/v1/companies/settings');
+    if (isAdminOnlyCompanyMutation && !ADMIN_ROLES.includes(req.user.role)) {
+      return next(
+        new ApiError(403, 'Only Company Admins can manage HR team accounts and settings', 'FORBIDDEN')
+      );
+    }
+
+    if (req.path.startsWith('/api/v1/analytics/admin-summary') && !ADMIN_ROLES.includes(req.user.role)) {
+      return next(new ApiError(403, 'Only Company Admins can access Admin Summary', 'FORBIDDEN'));
     }
 
     return next();

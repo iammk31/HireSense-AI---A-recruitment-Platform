@@ -7,6 +7,9 @@ import {
   generateQuestionsSchema,
   createInterviewSchema,
   submitAnswersSchema,
+  botTurnSchema,
+  proctoringEventSchema,
+  abandonInterviewSchema,
 } from '../validators/interviewAi.validator.js';
 import {
   generateAssessmentSchema,
@@ -59,6 +62,32 @@ router.post(
   assessmentController.submitPortalAssessment
 );
 
+// Candidate Portal AI Bot Interview Routes
+router.get('/portal/interviews', interviewController.listPortalInterviews);
+router.get('/portal/interviews/:interviewId', interviewController.getPortalInterview);
+router.post('/portal/interviews/:interviewId/start', interviewController.startPortalInterview);
+router.post(
+  '/portal/interviews/:interviewId/turn',
+  validateRequest(botTurnSchema),
+  interviewController.submitPortalBotTurn
+);
+router.post('/portal/interviews/:interviewId/complete', interviewController.completePortalInterview);
+router.post(
+  '/portal/interviews/:interviewId/proctoring-event',
+  validateRequest(proctoringEventSchema),
+  interviewController.recordProctoringEvent
+);
+router.post(
+  '/portal/interviews/:interviewId/abandon',
+  validateRequest(abandonInterviewSchema),
+  interviewController.abandonPortalInterview
+);
+router.post(
+  '/portal/interviews/:interviewId/recording',
+  interviewController.uploadRecordingMiddleware,
+  interviewController.uploadPortalRecording
+);
+
 // Legacy / Interview Session Routes
 router.post('/generate-questions', validateRequest(generateQuestionsSchema), interviewController.generateQuestions);
 router.get('/internal/stats', interviewController.getInternalStats);
@@ -70,5 +99,6 @@ router.post('/:interviewId/answers', validateRequest(submitAnswersSchema), inter
 router.post('/:interviewId/evaluate', interviewController.evaluateInterview);
 router.get('/:interviewId/report', interviewController.getReport);
 router.get('/:interviewId/report/download', interviewController.downloadReport);
+router.get('/:interviewId/recording/stream', interviewController.streamRecording);
 
 export default router;

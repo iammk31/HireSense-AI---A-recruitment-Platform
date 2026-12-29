@@ -87,7 +87,8 @@ export const InterviewStatus: {
   SCHEDULED: 'SCHEDULED',
   IN_PROGRESS: 'IN_PROGRESS',
   COMPLETED: 'COMPLETED',
-  EVALUATED: 'EVALUATED'
+  EVALUATED: 'EVALUATED',
+  ABANDONED: 'ABANDONED'
 };
 
 export type InterviewStatus = (typeof InterviewStatus)[keyof typeof InterviewStatus]
@@ -95,6 +96,7 @@ export type InterviewStatus = (typeof InterviewStatus)[keyof typeof InterviewSta
 
 export const QuestionCategory: {
   TECHNICAL: 'TECHNICAL',
+  SCENARIO: 'SCENARIO',
   BEHAVIORAL: 'BEHAVIORAL',
   HR: 'HR'
 };
@@ -2004,8 +2006,24 @@ export namespace Prisma {
 
   export type AggregateInterview = {
     _count: InterviewCountAggregateOutputType | null
+    _avg: InterviewAvgAggregateOutputType | null
+    _sum: InterviewSumAggregateOutputType | null
     _min: InterviewMinAggregateOutputType | null
     _max: InterviewMaxAggregateOutputType | null
+  }
+
+  export type InterviewAvgAggregateOutputType = {
+    tabSwitchCount: number | null
+    maxTabSwitches: number | null
+    recordingSizeBytes: number | null
+    recordingDurationSeconds: number | null
+  }
+
+  export type InterviewSumAggregateOutputType = {
+    tabSwitchCount: number | null
+    maxTabSwitches: number | null
+    recordingSizeBytes: number | null
+    recordingDurationSeconds: number | null
   }
 
   export type InterviewMinAggregateOutputType = {
@@ -2013,11 +2031,24 @@ export namespace Prisma {
     companyId: string | null
     jobId: string | null
     candidateId: string | null
+    candidateUserId: string | null
+    candidateEmail: string | null
     applicationId: string | null
     interviewerUserId: string | null
     title: string | null
+    mode: string | null
     interviewType: $Enums.InterviewType | null
     status: $Enums.InterviewStatus | null
+    tabSwitchCount: number | null
+    maxTabSwitches: number | null
+    abandonedReason: string | null
+    abandonedAt: Date | null
+    recordingUrl: string | null
+    recordingPublicId: string | null
+    recordingProvider: string | null
+    recordingMimeType: string | null
+    recordingSizeBytes: number | null
+    recordingDurationSeconds: number | null
     scheduledAt: Date | null
     completedAt: Date | null
     createdAt: Date | null
@@ -2029,11 +2060,24 @@ export namespace Prisma {
     companyId: string | null
     jobId: string | null
     candidateId: string | null
+    candidateUserId: string | null
+    candidateEmail: string | null
     applicationId: string | null
     interviewerUserId: string | null
     title: string | null
+    mode: string | null
     interviewType: $Enums.InterviewType | null
     status: $Enums.InterviewStatus | null
+    tabSwitchCount: number | null
+    maxTabSwitches: number | null
+    abandonedReason: string | null
+    abandonedAt: Date | null
+    recordingUrl: string | null
+    recordingPublicId: string | null
+    recordingProvider: string | null
+    recordingMimeType: string | null
+    recordingSizeBytes: number | null
+    recordingDurationSeconds: number | null
     scheduledAt: Date | null
     completedAt: Date | null
     createdAt: Date | null
@@ -2045,11 +2089,27 @@ export namespace Prisma {
     companyId: number
     jobId: number
     candidateId: number
+    candidateUserId: number
+    candidateEmail: number
     applicationId: number
     interviewerUserId: number
     title: number
+    mode: number
     interviewType: number
     status: number
+    conversationTranscript: number
+    tabSwitchCount: number
+    maxTabSwitches: number
+    abandonedReason: number
+    abandonedAt: number
+    proctoringEvents: number
+    proctoringSummary: number
+    recordingUrl: number
+    recordingPublicId: number
+    recordingProvider: number
+    recordingMimeType: number
+    recordingSizeBytes: number
+    recordingDurationSeconds: number
     scheduledAt: number
     completedAt: number
     createdAt: number
@@ -2058,16 +2118,43 @@ export namespace Prisma {
   }
 
 
+  export type InterviewAvgAggregateInputType = {
+    tabSwitchCount?: true
+    maxTabSwitches?: true
+    recordingSizeBytes?: true
+    recordingDurationSeconds?: true
+  }
+
+  export type InterviewSumAggregateInputType = {
+    tabSwitchCount?: true
+    maxTabSwitches?: true
+    recordingSizeBytes?: true
+    recordingDurationSeconds?: true
+  }
+
   export type InterviewMinAggregateInputType = {
     id?: true
     companyId?: true
     jobId?: true
     candidateId?: true
+    candidateUserId?: true
+    candidateEmail?: true
     applicationId?: true
     interviewerUserId?: true
     title?: true
+    mode?: true
     interviewType?: true
     status?: true
+    tabSwitchCount?: true
+    maxTabSwitches?: true
+    abandonedReason?: true
+    abandonedAt?: true
+    recordingUrl?: true
+    recordingPublicId?: true
+    recordingProvider?: true
+    recordingMimeType?: true
+    recordingSizeBytes?: true
+    recordingDurationSeconds?: true
     scheduledAt?: true
     completedAt?: true
     createdAt?: true
@@ -2079,11 +2166,24 @@ export namespace Prisma {
     companyId?: true
     jobId?: true
     candidateId?: true
+    candidateUserId?: true
+    candidateEmail?: true
     applicationId?: true
     interviewerUserId?: true
     title?: true
+    mode?: true
     interviewType?: true
     status?: true
+    tabSwitchCount?: true
+    maxTabSwitches?: true
+    abandonedReason?: true
+    abandonedAt?: true
+    recordingUrl?: true
+    recordingPublicId?: true
+    recordingProvider?: true
+    recordingMimeType?: true
+    recordingSizeBytes?: true
+    recordingDurationSeconds?: true
     scheduledAt?: true
     completedAt?: true
     createdAt?: true
@@ -2095,11 +2195,27 @@ export namespace Prisma {
     companyId?: true
     jobId?: true
     candidateId?: true
+    candidateUserId?: true
+    candidateEmail?: true
     applicationId?: true
     interviewerUserId?: true
     title?: true
+    mode?: true
     interviewType?: true
     status?: true
+    conversationTranscript?: true
+    tabSwitchCount?: true
+    maxTabSwitches?: true
+    abandonedReason?: true
+    abandonedAt?: true
+    proctoringEvents?: true
+    proctoringSummary?: true
+    recordingUrl?: true
+    recordingPublicId?: true
+    recordingProvider?: true
+    recordingMimeType?: true
+    recordingSizeBytes?: true
+    recordingDurationSeconds?: true
     scheduledAt?: true
     completedAt?: true
     createdAt?: true
@@ -2145,6 +2261,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: InterviewAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: InterviewSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: InterviewMinAggregateInputType
@@ -2175,6 +2303,8 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: InterviewCountAggregateInputType | true
+    _avg?: InterviewAvgAggregateInputType
+    _sum?: InterviewSumAggregateInputType
     _min?: InterviewMinAggregateInputType
     _max?: InterviewMaxAggregateInputType
   }
@@ -2184,16 +2314,34 @@ export namespace Prisma {
     companyId: string
     jobId: string
     candidateId: string
+    candidateUserId: string | null
+    candidateEmail: string | null
     applicationId: string | null
     interviewerUserId: string
     title: string
+    mode: string
     interviewType: $Enums.InterviewType
     status: $Enums.InterviewStatus
+    conversationTranscript: JsonValue | null
+    tabSwitchCount: number
+    maxTabSwitches: number
+    abandonedReason: string | null
+    abandonedAt: Date | null
+    proctoringEvents: JsonValue | null
+    proctoringSummary: JsonValue | null
+    recordingUrl: string | null
+    recordingPublicId: string | null
+    recordingProvider: string | null
+    recordingMimeType: string | null
+    recordingSizeBytes: number | null
+    recordingDurationSeconds: number | null
     scheduledAt: Date | null
     completedAt: Date | null
     createdAt: Date
     updatedAt: Date
     _count: InterviewCountAggregateOutputType | null
+    _avg: InterviewAvgAggregateOutputType | null
+    _sum: InterviewSumAggregateOutputType | null
     _min: InterviewMinAggregateOutputType | null
     _max: InterviewMaxAggregateOutputType | null
   }
@@ -2217,11 +2365,27 @@ export namespace Prisma {
     companyId?: boolean
     jobId?: boolean
     candidateId?: boolean
+    candidateUserId?: boolean
+    candidateEmail?: boolean
     applicationId?: boolean
     interviewerUserId?: boolean
     title?: boolean
+    mode?: boolean
     interviewType?: boolean
     status?: boolean
+    conversationTranscript?: boolean
+    tabSwitchCount?: boolean
+    maxTabSwitches?: boolean
+    abandonedReason?: boolean
+    abandonedAt?: boolean
+    proctoringEvents?: boolean
+    proctoringSummary?: boolean
+    recordingUrl?: boolean
+    recordingPublicId?: boolean
+    recordingProvider?: boolean
+    recordingMimeType?: boolean
+    recordingSizeBytes?: boolean
+    recordingDurationSeconds?: boolean
     scheduledAt?: boolean
     completedAt?: boolean
     createdAt?: boolean
@@ -2238,11 +2402,27 @@ export namespace Prisma {
     companyId?: boolean
     jobId?: boolean
     candidateId?: boolean
+    candidateUserId?: boolean
+    candidateEmail?: boolean
     applicationId?: boolean
     interviewerUserId?: boolean
     title?: boolean
+    mode?: boolean
     interviewType?: boolean
     status?: boolean
+    conversationTranscript?: boolean
+    tabSwitchCount?: boolean
+    maxTabSwitches?: boolean
+    abandonedReason?: boolean
+    abandonedAt?: boolean
+    proctoringEvents?: boolean
+    proctoringSummary?: boolean
+    recordingUrl?: boolean
+    recordingPublicId?: boolean
+    recordingProvider?: boolean
+    recordingMimeType?: boolean
+    recordingSizeBytes?: boolean
+    recordingDurationSeconds?: boolean
     scheduledAt?: boolean
     completedAt?: boolean
     createdAt?: boolean
@@ -2254,11 +2434,27 @@ export namespace Prisma {
     companyId?: boolean
     jobId?: boolean
     candidateId?: boolean
+    candidateUserId?: boolean
+    candidateEmail?: boolean
     applicationId?: boolean
     interviewerUserId?: boolean
     title?: boolean
+    mode?: boolean
     interviewType?: boolean
     status?: boolean
+    conversationTranscript?: boolean
+    tabSwitchCount?: boolean
+    maxTabSwitches?: boolean
+    abandonedReason?: boolean
+    abandonedAt?: boolean
+    proctoringEvents?: boolean
+    proctoringSummary?: boolean
+    recordingUrl?: boolean
+    recordingPublicId?: boolean
+    recordingProvider?: boolean
+    recordingMimeType?: boolean
+    recordingSizeBytes?: boolean
+    recordingDurationSeconds?: boolean
     scheduledAt?: boolean
     completedAt?: boolean
     createdAt?: boolean
@@ -2270,18 +2466,34 @@ export namespace Prisma {
     companyId?: boolean
     jobId?: boolean
     candidateId?: boolean
+    candidateUserId?: boolean
+    candidateEmail?: boolean
     applicationId?: boolean
     interviewerUserId?: boolean
     title?: boolean
+    mode?: boolean
     interviewType?: boolean
     status?: boolean
+    conversationTranscript?: boolean
+    tabSwitchCount?: boolean
+    maxTabSwitches?: boolean
+    abandonedReason?: boolean
+    abandonedAt?: boolean
+    proctoringEvents?: boolean
+    proctoringSummary?: boolean
+    recordingUrl?: boolean
+    recordingPublicId?: boolean
+    recordingProvider?: boolean
+    recordingMimeType?: boolean
+    recordingSizeBytes?: boolean
+    recordingDurationSeconds?: boolean
     scheduledAt?: boolean
     completedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type InterviewOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyId" | "jobId" | "candidateId" | "applicationId" | "interviewerUserId" | "title" | "interviewType" | "status" | "scheduledAt" | "completedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["interview"]>
+  export type InterviewOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyId" | "jobId" | "candidateId" | "candidateUserId" | "candidateEmail" | "applicationId" | "interviewerUserId" | "title" | "mode" | "interviewType" | "status" | "conversationTranscript" | "tabSwitchCount" | "maxTabSwitches" | "abandonedReason" | "abandonedAt" | "proctoringEvents" | "proctoringSummary" | "recordingUrl" | "recordingPublicId" | "recordingProvider" | "recordingMimeType" | "recordingSizeBytes" | "recordingDurationSeconds" | "scheduledAt" | "completedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["interview"]>
   export type InterviewInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     questions?: boolean | Interview$questionsArgs<ExtArgs>
     answers?: boolean | Interview$answersArgs<ExtArgs>
@@ -2305,11 +2517,27 @@ export namespace Prisma {
       companyId: string
       jobId: string
       candidateId: string
+      candidateUserId: string | null
+      candidateEmail: string | null
       applicationId: string | null
       interviewerUserId: string
       title: string
+      mode: string
       interviewType: $Enums.InterviewType
       status: $Enums.InterviewStatus
+      conversationTranscript: Prisma.JsonValue | null
+      tabSwitchCount: number
+      maxTabSwitches: number
+      abandonedReason: string | null
+      abandonedAt: Date | null
+      proctoringEvents: Prisma.JsonValue | null
+      proctoringSummary: Prisma.JsonValue | null
+      recordingUrl: string | null
+      recordingPublicId: string | null
+      recordingProvider: string | null
+      recordingMimeType: string | null
+      recordingSizeBytes: number | null
+      recordingDurationSeconds: number | null
       scheduledAt: Date | null
       completedAt: Date | null
       createdAt: Date
@@ -2745,11 +2973,27 @@ export namespace Prisma {
     readonly companyId: FieldRef<"Interview", 'String'>
     readonly jobId: FieldRef<"Interview", 'String'>
     readonly candidateId: FieldRef<"Interview", 'String'>
+    readonly candidateUserId: FieldRef<"Interview", 'String'>
+    readonly candidateEmail: FieldRef<"Interview", 'String'>
     readonly applicationId: FieldRef<"Interview", 'String'>
     readonly interviewerUserId: FieldRef<"Interview", 'String'>
     readonly title: FieldRef<"Interview", 'String'>
+    readonly mode: FieldRef<"Interview", 'String'>
     readonly interviewType: FieldRef<"Interview", 'InterviewType'>
     readonly status: FieldRef<"Interview", 'InterviewStatus'>
+    readonly conversationTranscript: FieldRef<"Interview", 'Json'>
+    readonly tabSwitchCount: FieldRef<"Interview", 'Int'>
+    readonly maxTabSwitches: FieldRef<"Interview", 'Int'>
+    readonly abandonedReason: FieldRef<"Interview", 'String'>
+    readonly abandonedAt: FieldRef<"Interview", 'DateTime'>
+    readonly proctoringEvents: FieldRef<"Interview", 'Json'>
+    readonly proctoringSummary: FieldRef<"Interview", 'Json'>
+    readonly recordingUrl: FieldRef<"Interview", 'String'>
+    readonly recordingPublicId: FieldRef<"Interview", 'String'>
+    readonly recordingProvider: FieldRef<"Interview", 'String'>
+    readonly recordingMimeType: FieldRef<"Interview", 'String'>
+    readonly recordingSizeBytes: FieldRef<"Interview", 'Int'>
+    readonly recordingDurationSeconds: FieldRef<"Interview", 'Int'>
     readonly scheduledAt: FieldRef<"Interview", 'DateTime'>
     readonly completedAt: FieldRef<"Interview", 'DateTime'>
     readonly createdAt: FieldRef<"Interview", 'DateTime'>
@@ -3279,6 +3523,8 @@ export namespace Prisma {
     difficulty: $Enums.DifficultyLevel | null
     questionText: string | null
     rationale: string | null
+    followUpQuestion: string | null
+    followUpAnswer: string | null
     createdAt: Date | null
   }
 
@@ -3290,6 +3536,8 @@ export namespace Prisma {
     difficulty: $Enums.DifficultyLevel | null
     questionText: string | null
     rationale: string | null
+    followUpQuestion: string | null
+    followUpAnswer: string | null
     createdAt: Date | null
   }
 
@@ -3302,6 +3550,8 @@ export namespace Prisma {
     questionText: number
     expectedKeyPoints: number
     rationale: number
+    followUpQuestion: number
+    followUpAnswer: number
     createdAt: number
     _all: number
   }
@@ -3323,6 +3573,8 @@ export namespace Prisma {
     difficulty?: true
     questionText?: true
     rationale?: true
+    followUpQuestion?: true
+    followUpAnswer?: true
     createdAt?: true
   }
 
@@ -3334,6 +3586,8 @@ export namespace Prisma {
     difficulty?: true
     questionText?: true
     rationale?: true
+    followUpQuestion?: true
+    followUpAnswer?: true
     createdAt?: true
   }
 
@@ -3346,6 +3600,8 @@ export namespace Prisma {
     questionText?: true
     expectedKeyPoints?: true
     rationale?: true
+    followUpQuestion?: true
+    followUpAnswer?: true
     createdAt?: true
     _all?: true
   }
@@ -3445,6 +3701,8 @@ export namespace Prisma {
     questionText: string
     expectedKeyPoints: JsonValue
     rationale: string | null
+    followUpQuestion: string | null
+    followUpAnswer: string | null
     createdAt: Date
     _count: InterviewQuestionCountAggregateOutputType | null
     _avg: InterviewQuestionAvgAggregateOutputType | null
@@ -3476,6 +3734,8 @@ export namespace Prisma {
     questionText?: boolean
     expectedKeyPoints?: boolean
     rationale?: boolean
+    followUpQuestion?: boolean
+    followUpAnswer?: boolean
     createdAt?: boolean
     interview?: boolean | InterviewDefaultArgs<ExtArgs>
     answer?: boolean | InterviewQuestion$answerArgs<ExtArgs>
@@ -3490,6 +3750,8 @@ export namespace Prisma {
     questionText?: boolean
     expectedKeyPoints?: boolean
     rationale?: boolean
+    followUpQuestion?: boolean
+    followUpAnswer?: boolean
     createdAt?: boolean
     interview?: boolean | InterviewDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["interviewQuestion"]>
@@ -3503,6 +3765,8 @@ export namespace Prisma {
     questionText?: boolean
     expectedKeyPoints?: boolean
     rationale?: boolean
+    followUpQuestion?: boolean
+    followUpAnswer?: boolean
     createdAt?: boolean
     interview?: boolean | InterviewDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["interviewQuestion"]>
@@ -3516,10 +3780,12 @@ export namespace Prisma {
     questionText?: boolean
     expectedKeyPoints?: boolean
     rationale?: boolean
+    followUpQuestion?: boolean
+    followUpAnswer?: boolean
     createdAt?: boolean
   }
 
-  export type InterviewQuestionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "interviewId" | "orderIndex" | "category" | "difficulty" | "questionText" | "expectedKeyPoints" | "rationale" | "createdAt", ExtArgs["result"]["interviewQuestion"]>
+  export type InterviewQuestionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "interviewId" | "orderIndex" | "category" | "difficulty" | "questionText" | "expectedKeyPoints" | "rationale" | "followUpQuestion" | "followUpAnswer" | "createdAt", ExtArgs["result"]["interviewQuestion"]>
   export type InterviewQuestionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     interview?: boolean | InterviewDefaultArgs<ExtArgs>
     answer?: boolean | InterviewQuestion$answerArgs<ExtArgs>
@@ -3546,6 +3812,8 @@ export namespace Prisma {
       questionText: string
       expectedKeyPoints: Prisma.JsonValue
       rationale: string | null
+      followUpQuestion: string | null
+      followUpAnswer: string | null
       createdAt: Date
     }, ExtArgs["result"]["interviewQuestion"]>
     composites: {}
@@ -3980,6 +4248,8 @@ export namespace Prisma {
     readonly questionText: FieldRef<"InterviewQuestion", 'String'>
     readonly expectedKeyPoints: FieldRef<"InterviewQuestion", 'Json'>
     readonly rationale: FieldRef<"InterviewQuestion", 'String'>
+    readonly followUpQuestion: FieldRef<"InterviewQuestion", 'String'>
+    readonly followUpAnswer: FieldRef<"InterviewQuestion", 'String'>
     readonly createdAt: FieldRef<"InterviewQuestion", 'DateTime'>
   }
     
@@ -15304,11 +15574,27 @@ export namespace Prisma {
     companyId: 'companyId',
     jobId: 'jobId',
     candidateId: 'candidateId',
+    candidateUserId: 'candidateUserId',
+    candidateEmail: 'candidateEmail',
     applicationId: 'applicationId',
     interviewerUserId: 'interviewerUserId',
     title: 'title',
+    mode: 'mode',
     interviewType: 'interviewType',
     status: 'status',
+    conversationTranscript: 'conversationTranscript',
+    tabSwitchCount: 'tabSwitchCount',
+    maxTabSwitches: 'maxTabSwitches',
+    abandonedReason: 'abandonedReason',
+    abandonedAt: 'abandonedAt',
+    proctoringEvents: 'proctoringEvents',
+    proctoringSummary: 'proctoringSummary',
+    recordingUrl: 'recordingUrl',
+    recordingPublicId: 'recordingPublicId',
+    recordingProvider: 'recordingProvider',
+    recordingMimeType: 'recordingMimeType',
+    recordingSizeBytes: 'recordingSizeBytes',
+    recordingDurationSeconds: 'recordingDurationSeconds',
     scheduledAt: 'scheduledAt',
     completedAt: 'completedAt',
     createdAt: 'createdAt',
@@ -15327,6 +15613,8 @@ export namespace Prisma {
     questionText: 'questionText',
     expectedKeyPoints: 'expectedKeyPoints',
     rationale: 'rationale',
+    followUpQuestion: 'followUpQuestion',
+    followUpAnswer: 'followUpAnswer',
     createdAt: 'createdAt'
   };
 
@@ -15513,19 +15801,19 @@ export namespace Prisma {
   export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
-  export const JsonNullValueInput: {
-    JsonNull: typeof JsonNull
-  };
-
-  export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
-
-
   export const NullableJsonNullValueInput: {
     DbNull: typeof DbNull,
     JsonNull: typeof JsonNull
   };
 
   export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+  export const JsonNullValueInput: {
+    JsonNull: typeof JsonNull
+  };
+
+  export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
   export const QueryMode: {
@@ -15536,14 +15824,6 @@ export namespace Prisma {
   export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
-  export const NullsOrder: {
-    first: 'first',
-    last: 'last'
-  };
-
-  export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
-
-
   export const JsonNullValueFilter: {
     DbNull: typeof DbNull,
     JsonNull: typeof JsonNull,
@@ -15551,6 +15831,14 @@ export namespace Prisma {
   };
 
   export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+  export const NullsOrder: {
+    first: 'first',
+    last: 'last'
+  };
+
+  export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
   /**
@@ -15601,16 +15889,16 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'DateTime'
+   * Reference to a field of type 'Json'
    */
-  export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
+  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
     
 
 
   /**
-   * Reference to a field of type 'DateTime[]'
+   * Reference to a field of type 'QueryMode'
    */
-  export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+  export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -15625,6 +15913,20 @@ export namespace Prisma {
    * Reference to a field of type 'Int[]'
    */
   export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'DateTime'
+   */
+  export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
+    
+
+
+  /**
+   * Reference to a field of type 'DateTime[]'
+   */
+  export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
     
 
 
@@ -15653,20 +15955,6 @@ export namespace Prisma {
    * Reference to a field of type 'DifficultyLevel[]'
    */
   export type ListEnumDifficultyLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DifficultyLevel[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'Json'
-   */
-  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-  /**
-   * Reference to a field of type 'QueryMode'
-   */
-  export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -15744,11 +16032,27 @@ export namespace Prisma {
     companyId?: UuidFilter<"Interview"> | string
     jobId?: UuidFilter<"Interview"> | string
     candidateId?: UuidFilter<"Interview"> | string
+    candidateUserId?: UuidNullableFilter<"Interview"> | string | null
+    candidateEmail?: StringNullableFilter<"Interview"> | string | null
     applicationId?: UuidNullableFilter<"Interview"> | string | null
     interviewerUserId?: UuidFilter<"Interview"> | string
     title?: StringFilter<"Interview"> | string
+    mode?: StringFilter<"Interview"> | string
     interviewType?: EnumInterviewTypeFilter<"Interview"> | $Enums.InterviewType
     status?: EnumInterviewStatusFilter<"Interview"> | $Enums.InterviewStatus
+    conversationTranscript?: JsonNullableFilter<"Interview">
+    tabSwitchCount?: IntFilter<"Interview"> | number
+    maxTabSwitches?: IntFilter<"Interview"> | number
+    abandonedReason?: StringNullableFilter<"Interview"> | string | null
+    abandonedAt?: DateTimeNullableFilter<"Interview"> | Date | string | null
+    proctoringEvents?: JsonNullableFilter<"Interview">
+    proctoringSummary?: JsonNullableFilter<"Interview">
+    recordingUrl?: StringNullableFilter<"Interview"> | string | null
+    recordingPublicId?: StringNullableFilter<"Interview"> | string | null
+    recordingProvider?: StringNullableFilter<"Interview"> | string | null
+    recordingMimeType?: StringNullableFilter<"Interview"> | string | null
+    recordingSizeBytes?: IntNullableFilter<"Interview"> | number | null
+    recordingDurationSeconds?: IntNullableFilter<"Interview"> | number | null
     scheduledAt?: DateTimeNullableFilter<"Interview"> | Date | string | null
     completedAt?: DateTimeNullableFilter<"Interview"> | Date | string | null
     createdAt?: DateTimeFilter<"Interview"> | Date | string
@@ -15764,11 +16068,27 @@ export namespace Prisma {
     companyId?: SortOrder
     jobId?: SortOrder
     candidateId?: SortOrder
+    candidateUserId?: SortOrderInput | SortOrder
+    candidateEmail?: SortOrderInput | SortOrder
     applicationId?: SortOrderInput | SortOrder
     interviewerUserId?: SortOrder
     title?: SortOrder
+    mode?: SortOrder
     interviewType?: SortOrder
     status?: SortOrder
+    conversationTranscript?: SortOrderInput | SortOrder
+    tabSwitchCount?: SortOrder
+    maxTabSwitches?: SortOrder
+    abandonedReason?: SortOrderInput | SortOrder
+    abandonedAt?: SortOrderInput | SortOrder
+    proctoringEvents?: SortOrderInput | SortOrder
+    proctoringSummary?: SortOrderInput | SortOrder
+    recordingUrl?: SortOrderInput | SortOrder
+    recordingPublicId?: SortOrderInput | SortOrder
+    recordingProvider?: SortOrderInput | SortOrder
+    recordingMimeType?: SortOrderInput | SortOrder
+    recordingSizeBytes?: SortOrderInput | SortOrder
+    recordingDurationSeconds?: SortOrderInput | SortOrder
     scheduledAt?: SortOrderInput | SortOrder
     completedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
@@ -15787,11 +16107,27 @@ export namespace Prisma {
     companyId?: UuidFilter<"Interview"> | string
     jobId?: UuidFilter<"Interview"> | string
     candidateId?: UuidFilter<"Interview"> | string
+    candidateUserId?: UuidNullableFilter<"Interview"> | string | null
+    candidateEmail?: StringNullableFilter<"Interview"> | string | null
     applicationId?: UuidNullableFilter<"Interview"> | string | null
     interviewerUserId?: UuidFilter<"Interview"> | string
     title?: StringFilter<"Interview"> | string
+    mode?: StringFilter<"Interview"> | string
     interviewType?: EnumInterviewTypeFilter<"Interview"> | $Enums.InterviewType
     status?: EnumInterviewStatusFilter<"Interview"> | $Enums.InterviewStatus
+    conversationTranscript?: JsonNullableFilter<"Interview">
+    tabSwitchCount?: IntFilter<"Interview"> | number
+    maxTabSwitches?: IntFilter<"Interview"> | number
+    abandonedReason?: StringNullableFilter<"Interview"> | string | null
+    abandonedAt?: DateTimeNullableFilter<"Interview"> | Date | string | null
+    proctoringEvents?: JsonNullableFilter<"Interview">
+    proctoringSummary?: JsonNullableFilter<"Interview">
+    recordingUrl?: StringNullableFilter<"Interview"> | string | null
+    recordingPublicId?: StringNullableFilter<"Interview"> | string | null
+    recordingProvider?: StringNullableFilter<"Interview"> | string | null
+    recordingMimeType?: StringNullableFilter<"Interview"> | string | null
+    recordingSizeBytes?: IntNullableFilter<"Interview"> | number | null
+    recordingDurationSeconds?: IntNullableFilter<"Interview"> | number | null
     scheduledAt?: DateTimeNullableFilter<"Interview"> | Date | string | null
     completedAt?: DateTimeNullableFilter<"Interview"> | Date | string | null
     createdAt?: DateTimeFilter<"Interview"> | Date | string
@@ -15807,18 +16143,36 @@ export namespace Prisma {
     companyId?: SortOrder
     jobId?: SortOrder
     candidateId?: SortOrder
+    candidateUserId?: SortOrderInput | SortOrder
+    candidateEmail?: SortOrderInput | SortOrder
     applicationId?: SortOrderInput | SortOrder
     interviewerUserId?: SortOrder
     title?: SortOrder
+    mode?: SortOrder
     interviewType?: SortOrder
     status?: SortOrder
+    conversationTranscript?: SortOrderInput | SortOrder
+    tabSwitchCount?: SortOrder
+    maxTabSwitches?: SortOrder
+    abandonedReason?: SortOrderInput | SortOrder
+    abandonedAt?: SortOrderInput | SortOrder
+    proctoringEvents?: SortOrderInput | SortOrder
+    proctoringSummary?: SortOrderInput | SortOrder
+    recordingUrl?: SortOrderInput | SortOrder
+    recordingPublicId?: SortOrderInput | SortOrder
+    recordingProvider?: SortOrderInput | SortOrder
+    recordingMimeType?: SortOrderInput | SortOrder
+    recordingSizeBytes?: SortOrderInput | SortOrder
+    recordingDurationSeconds?: SortOrderInput | SortOrder
     scheduledAt?: SortOrderInput | SortOrder
     completedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: InterviewCountOrderByAggregateInput
+    _avg?: InterviewAvgOrderByAggregateInput
     _max?: InterviewMaxOrderByAggregateInput
     _min?: InterviewMinOrderByAggregateInput
+    _sum?: InterviewSumOrderByAggregateInput
   }
 
   export type InterviewScalarWhereWithAggregatesInput = {
@@ -15829,11 +16183,27 @@ export namespace Prisma {
     companyId?: UuidWithAggregatesFilter<"Interview"> | string
     jobId?: UuidWithAggregatesFilter<"Interview"> | string
     candidateId?: UuidWithAggregatesFilter<"Interview"> | string
+    candidateUserId?: UuidNullableWithAggregatesFilter<"Interview"> | string | null
+    candidateEmail?: StringNullableWithAggregatesFilter<"Interview"> | string | null
     applicationId?: UuidNullableWithAggregatesFilter<"Interview"> | string | null
     interviewerUserId?: UuidWithAggregatesFilter<"Interview"> | string
     title?: StringWithAggregatesFilter<"Interview"> | string
+    mode?: StringWithAggregatesFilter<"Interview"> | string
     interviewType?: EnumInterviewTypeWithAggregatesFilter<"Interview"> | $Enums.InterviewType
     status?: EnumInterviewStatusWithAggregatesFilter<"Interview"> | $Enums.InterviewStatus
+    conversationTranscript?: JsonNullableWithAggregatesFilter<"Interview">
+    tabSwitchCount?: IntWithAggregatesFilter<"Interview"> | number
+    maxTabSwitches?: IntWithAggregatesFilter<"Interview"> | number
+    abandonedReason?: StringNullableWithAggregatesFilter<"Interview"> | string | null
+    abandonedAt?: DateTimeNullableWithAggregatesFilter<"Interview"> | Date | string | null
+    proctoringEvents?: JsonNullableWithAggregatesFilter<"Interview">
+    proctoringSummary?: JsonNullableWithAggregatesFilter<"Interview">
+    recordingUrl?: StringNullableWithAggregatesFilter<"Interview"> | string | null
+    recordingPublicId?: StringNullableWithAggregatesFilter<"Interview"> | string | null
+    recordingProvider?: StringNullableWithAggregatesFilter<"Interview"> | string | null
+    recordingMimeType?: StringNullableWithAggregatesFilter<"Interview"> | string | null
+    recordingSizeBytes?: IntNullableWithAggregatesFilter<"Interview"> | number | null
+    recordingDurationSeconds?: IntNullableWithAggregatesFilter<"Interview"> | number | null
     scheduledAt?: DateTimeNullableWithAggregatesFilter<"Interview"> | Date | string | null
     completedAt?: DateTimeNullableWithAggregatesFilter<"Interview"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Interview"> | Date | string
@@ -15852,6 +16222,8 @@ export namespace Prisma {
     questionText?: StringFilter<"InterviewQuestion"> | string
     expectedKeyPoints?: JsonFilter<"InterviewQuestion">
     rationale?: StringNullableFilter<"InterviewQuestion"> | string | null
+    followUpQuestion?: StringNullableFilter<"InterviewQuestion"> | string | null
+    followUpAnswer?: StringNullableFilter<"InterviewQuestion"> | string | null
     createdAt?: DateTimeFilter<"InterviewQuestion"> | Date | string
     interview?: XOR<InterviewScalarRelationFilter, InterviewWhereInput>
     answer?: XOR<InterviewAnswerNullableScalarRelationFilter, InterviewAnswerWhereInput> | null
@@ -15866,6 +16238,8 @@ export namespace Prisma {
     questionText?: SortOrder
     expectedKeyPoints?: SortOrder
     rationale?: SortOrderInput | SortOrder
+    followUpQuestion?: SortOrderInput | SortOrder
+    followUpAnswer?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     interview?: InterviewOrderByWithRelationInput
     answer?: InterviewAnswerOrderByWithRelationInput
@@ -15883,6 +16257,8 @@ export namespace Prisma {
     questionText?: StringFilter<"InterviewQuestion"> | string
     expectedKeyPoints?: JsonFilter<"InterviewQuestion">
     rationale?: StringNullableFilter<"InterviewQuestion"> | string | null
+    followUpQuestion?: StringNullableFilter<"InterviewQuestion"> | string | null
+    followUpAnswer?: StringNullableFilter<"InterviewQuestion"> | string | null
     createdAt?: DateTimeFilter<"InterviewQuestion"> | Date | string
     interview?: XOR<InterviewScalarRelationFilter, InterviewWhereInput>
     answer?: XOR<InterviewAnswerNullableScalarRelationFilter, InterviewAnswerWhereInput> | null
@@ -15897,6 +16273,8 @@ export namespace Prisma {
     questionText?: SortOrder
     expectedKeyPoints?: SortOrder
     rationale?: SortOrderInput | SortOrder
+    followUpQuestion?: SortOrderInput | SortOrder
+    followUpAnswer?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     _count?: InterviewQuestionCountOrderByAggregateInput
     _avg?: InterviewQuestionAvgOrderByAggregateInput
@@ -15917,6 +16295,8 @@ export namespace Prisma {
     questionText?: StringWithAggregatesFilter<"InterviewQuestion"> | string
     expectedKeyPoints?: JsonWithAggregatesFilter<"InterviewQuestion">
     rationale?: StringNullableWithAggregatesFilter<"InterviewQuestion"> | string | null
+    followUpQuestion?: StringNullableWithAggregatesFilter<"InterviewQuestion"> | string | null
+    followUpAnswer?: StringNullableWithAggregatesFilter<"InterviewQuestion"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"InterviewQuestion"> | Date | string
   }
 
@@ -16820,11 +17200,27 @@ export namespace Prisma {
     companyId: string
     jobId: string
     candidateId: string
+    candidateUserId?: string | null
+    candidateEmail?: string | null
     applicationId?: string | null
     interviewerUserId: string
     title: string
+    mode?: string
     interviewType?: $Enums.InterviewType
     status?: $Enums.InterviewStatus
+    conversationTranscript?: NullableJsonNullValueInput | InputJsonValue
+    tabSwitchCount?: number
+    maxTabSwitches?: number
+    abandonedReason?: string | null
+    abandonedAt?: Date | string | null
+    proctoringEvents?: NullableJsonNullValueInput | InputJsonValue
+    proctoringSummary?: NullableJsonNullValueInput | InputJsonValue
+    recordingUrl?: string | null
+    recordingPublicId?: string | null
+    recordingProvider?: string | null
+    recordingMimeType?: string | null
+    recordingSizeBytes?: number | null
+    recordingDurationSeconds?: number | null
     scheduledAt?: Date | string | null
     completedAt?: Date | string | null
     createdAt?: Date | string
@@ -16840,11 +17236,27 @@ export namespace Prisma {
     companyId: string
     jobId: string
     candidateId: string
+    candidateUserId?: string | null
+    candidateEmail?: string | null
     applicationId?: string | null
     interviewerUserId: string
     title: string
+    mode?: string
     interviewType?: $Enums.InterviewType
     status?: $Enums.InterviewStatus
+    conversationTranscript?: NullableJsonNullValueInput | InputJsonValue
+    tabSwitchCount?: number
+    maxTabSwitches?: number
+    abandonedReason?: string | null
+    abandonedAt?: Date | string | null
+    proctoringEvents?: NullableJsonNullValueInput | InputJsonValue
+    proctoringSummary?: NullableJsonNullValueInput | InputJsonValue
+    recordingUrl?: string | null
+    recordingPublicId?: string | null
+    recordingProvider?: string | null
+    recordingMimeType?: string | null
+    recordingSizeBytes?: number | null
+    recordingDurationSeconds?: number | null
     scheduledAt?: Date | string | null
     completedAt?: Date | string | null
     createdAt?: Date | string
@@ -16860,11 +17272,27 @@ export namespace Prisma {
     companyId?: StringFieldUpdateOperationsInput | string
     jobId?: StringFieldUpdateOperationsInput | string
     candidateId?: StringFieldUpdateOperationsInput | string
+    candidateUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    candidateEmail?: NullableStringFieldUpdateOperationsInput | string | null
     applicationId?: NullableStringFieldUpdateOperationsInput | string | null
     interviewerUserId?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
     interviewType?: EnumInterviewTypeFieldUpdateOperationsInput | $Enums.InterviewType
     status?: EnumInterviewStatusFieldUpdateOperationsInput | $Enums.InterviewStatus
+    conversationTranscript?: NullableJsonNullValueInput | InputJsonValue
+    tabSwitchCount?: IntFieldUpdateOperationsInput | number
+    maxTabSwitches?: IntFieldUpdateOperationsInput | number
+    abandonedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    proctoringEvents?: NullableJsonNullValueInput | InputJsonValue
+    proctoringSummary?: NullableJsonNullValueInput | InputJsonValue
+    recordingUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingPublicId?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingSizeBytes?: NullableIntFieldUpdateOperationsInput | number | null
+    recordingDurationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
     scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -16880,11 +17308,27 @@ export namespace Prisma {
     companyId?: StringFieldUpdateOperationsInput | string
     jobId?: StringFieldUpdateOperationsInput | string
     candidateId?: StringFieldUpdateOperationsInput | string
+    candidateUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    candidateEmail?: NullableStringFieldUpdateOperationsInput | string | null
     applicationId?: NullableStringFieldUpdateOperationsInput | string | null
     interviewerUserId?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
     interviewType?: EnumInterviewTypeFieldUpdateOperationsInput | $Enums.InterviewType
     status?: EnumInterviewStatusFieldUpdateOperationsInput | $Enums.InterviewStatus
+    conversationTranscript?: NullableJsonNullValueInput | InputJsonValue
+    tabSwitchCount?: IntFieldUpdateOperationsInput | number
+    maxTabSwitches?: IntFieldUpdateOperationsInput | number
+    abandonedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    proctoringEvents?: NullableJsonNullValueInput | InputJsonValue
+    proctoringSummary?: NullableJsonNullValueInput | InputJsonValue
+    recordingUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingPublicId?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingSizeBytes?: NullableIntFieldUpdateOperationsInput | number | null
+    recordingDurationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
     scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -16900,11 +17344,27 @@ export namespace Prisma {
     companyId: string
     jobId: string
     candidateId: string
+    candidateUserId?: string | null
+    candidateEmail?: string | null
     applicationId?: string | null
     interviewerUserId: string
     title: string
+    mode?: string
     interviewType?: $Enums.InterviewType
     status?: $Enums.InterviewStatus
+    conversationTranscript?: NullableJsonNullValueInput | InputJsonValue
+    tabSwitchCount?: number
+    maxTabSwitches?: number
+    abandonedReason?: string | null
+    abandonedAt?: Date | string | null
+    proctoringEvents?: NullableJsonNullValueInput | InputJsonValue
+    proctoringSummary?: NullableJsonNullValueInput | InputJsonValue
+    recordingUrl?: string | null
+    recordingPublicId?: string | null
+    recordingProvider?: string | null
+    recordingMimeType?: string | null
+    recordingSizeBytes?: number | null
+    recordingDurationSeconds?: number | null
     scheduledAt?: Date | string | null
     completedAt?: Date | string | null
     createdAt?: Date | string
@@ -16916,11 +17376,27 @@ export namespace Prisma {
     companyId?: StringFieldUpdateOperationsInput | string
     jobId?: StringFieldUpdateOperationsInput | string
     candidateId?: StringFieldUpdateOperationsInput | string
+    candidateUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    candidateEmail?: NullableStringFieldUpdateOperationsInput | string | null
     applicationId?: NullableStringFieldUpdateOperationsInput | string | null
     interviewerUserId?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
     interviewType?: EnumInterviewTypeFieldUpdateOperationsInput | $Enums.InterviewType
     status?: EnumInterviewStatusFieldUpdateOperationsInput | $Enums.InterviewStatus
+    conversationTranscript?: NullableJsonNullValueInput | InputJsonValue
+    tabSwitchCount?: IntFieldUpdateOperationsInput | number
+    maxTabSwitches?: IntFieldUpdateOperationsInput | number
+    abandonedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    proctoringEvents?: NullableJsonNullValueInput | InputJsonValue
+    proctoringSummary?: NullableJsonNullValueInput | InputJsonValue
+    recordingUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingPublicId?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingSizeBytes?: NullableIntFieldUpdateOperationsInput | number | null
+    recordingDurationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
     scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -16932,11 +17408,27 @@ export namespace Prisma {
     companyId?: StringFieldUpdateOperationsInput | string
     jobId?: StringFieldUpdateOperationsInput | string
     candidateId?: StringFieldUpdateOperationsInput | string
+    candidateUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    candidateEmail?: NullableStringFieldUpdateOperationsInput | string | null
     applicationId?: NullableStringFieldUpdateOperationsInput | string | null
     interviewerUserId?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
     interviewType?: EnumInterviewTypeFieldUpdateOperationsInput | $Enums.InterviewType
     status?: EnumInterviewStatusFieldUpdateOperationsInput | $Enums.InterviewStatus
+    conversationTranscript?: NullableJsonNullValueInput | InputJsonValue
+    tabSwitchCount?: IntFieldUpdateOperationsInput | number
+    maxTabSwitches?: IntFieldUpdateOperationsInput | number
+    abandonedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    proctoringEvents?: NullableJsonNullValueInput | InputJsonValue
+    proctoringSummary?: NullableJsonNullValueInput | InputJsonValue
+    recordingUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingPublicId?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingSizeBytes?: NullableIntFieldUpdateOperationsInput | number | null
+    recordingDurationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
     scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -16951,6 +17443,8 @@ export namespace Prisma {
     questionText: string
     expectedKeyPoints: JsonNullValueInput | InputJsonValue
     rationale?: string | null
+    followUpQuestion?: string | null
+    followUpAnswer?: string | null
     createdAt?: Date | string
     interview: InterviewCreateNestedOneWithoutQuestionsInput
     answer?: InterviewAnswerCreateNestedOneWithoutQuestionInput
@@ -16965,6 +17459,8 @@ export namespace Prisma {
     questionText: string
     expectedKeyPoints: JsonNullValueInput | InputJsonValue
     rationale?: string | null
+    followUpQuestion?: string | null
+    followUpAnswer?: string | null
     createdAt?: Date | string
     answer?: InterviewAnswerUncheckedCreateNestedOneWithoutQuestionInput
   }
@@ -16977,6 +17473,8 @@ export namespace Prisma {
     questionText?: StringFieldUpdateOperationsInput | string
     expectedKeyPoints?: JsonNullValueInput | InputJsonValue
     rationale?: NullableStringFieldUpdateOperationsInput | string | null
+    followUpQuestion?: NullableStringFieldUpdateOperationsInput | string | null
+    followUpAnswer?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     interview?: InterviewUpdateOneRequiredWithoutQuestionsNestedInput
     answer?: InterviewAnswerUpdateOneWithoutQuestionNestedInput
@@ -16991,6 +17489,8 @@ export namespace Prisma {
     questionText?: StringFieldUpdateOperationsInput | string
     expectedKeyPoints?: JsonNullValueInput | InputJsonValue
     rationale?: NullableStringFieldUpdateOperationsInput | string | null
+    followUpQuestion?: NullableStringFieldUpdateOperationsInput | string | null
+    followUpAnswer?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     answer?: InterviewAnswerUncheckedUpdateOneWithoutQuestionNestedInput
   }
@@ -17004,6 +17504,8 @@ export namespace Prisma {
     questionText: string
     expectedKeyPoints: JsonNullValueInput | InputJsonValue
     rationale?: string | null
+    followUpQuestion?: string | null
+    followUpAnswer?: string | null
     createdAt?: Date | string
   }
 
@@ -17015,6 +17517,8 @@ export namespace Prisma {
     questionText?: StringFieldUpdateOperationsInput | string
     expectedKeyPoints?: JsonNullValueInput | InputJsonValue
     rationale?: NullableStringFieldUpdateOperationsInput | string | null
+    followUpQuestion?: NullableStringFieldUpdateOperationsInput | string | null
+    followUpAnswer?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -17027,6 +17531,8 @@ export namespace Prisma {
     questionText?: StringFieldUpdateOperationsInput | string
     expectedKeyPoints?: JsonNullValueInput | InputJsonValue
     rationale?: NullableStringFieldUpdateOperationsInput | string | null
+    followUpQuestion?: NullableStringFieldUpdateOperationsInput | string | null
+    followUpAnswer?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -18083,6 +18589,21 @@ export namespace Prisma {
     not?: NestedUuidNullableFilter<$PrismaModel> | string | null
   }
 
+  export type StringNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -18111,6 +18632,40 @@ export namespace Prisma {
     notIn?: $Enums.InterviewStatus[] | ListEnumInterviewStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumInterviewStatusFilter<$PrismaModel> | $Enums.InterviewStatus
   }
+  export type JsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type IntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
+  }
 
   export type DateTimeNullableFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
@@ -18121,6 +18676,17 @@ export namespace Prisma {
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
+  export type IntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
   export type DateTimeFilter<$PrismaModel = never> = {
@@ -18179,15 +18745,38 @@ export namespace Prisma {
     companyId?: SortOrder
     jobId?: SortOrder
     candidateId?: SortOrder
+    candidateUserId?: SortOrder
+    candidateEmail?: SortOrder
     applicationId?: SortOrder
     interviewerUserId?: SortOrder
     title?: SortOrder
+    mode?: SortOrder
     interviewType?: SortOrder
     status?: SortOrder
+    conversationTranscript?: SortOrder
+    tabSwitchCount?: SortOrder
+    maxTabSwitches?: SortOrder
+    abandonedReason?: SortOrder
+    abandonedAt?: SortOrder
+    proctoringEvents?: SortOrder
+    proctoringSummary?: SortOrder
+    recordingUrl?: SortOrder
+    recordingPublicId?: SortOrder
+    recordingProvider?: SortOrder
+    recordingMimeType?: SortOrder
+    recordingSizeBytes?: SortOrder
+    recordingDurationSeconds?: SortOrder
     scheduledAt?: SortOrder
     completedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type InterviewAvgOrderByAggregateInput = {
+    tabSwitchCount?: SortOrder
+    maxTabSwitches?: SortOrder
+    recordingSizeBytes?: SortOrder
+    recordingDurationSeconds?: SortOrder
   }
 
   export type InterviewMaxOrderByAggregateInput = {
@@ -18195,11 +18784,24 @@ export namespace Prisma {
     companyId?: SortOrder
     jobId?: SortOrder
     candidateId?: SortOrder
+    candidateUserId?: SortOrder
+    candidateEmail?: SortOrder
     applicationId?: SortOrder
     interviewerUserId?: SortOrder
     title?: SortOrder
+    mode?: SortOrder
     interviewType?: SortOrder
     status?: SortOrder
+    tabSwitchCount?: SortOrder
+    maxTabSwitches?: SortOrder
+    abandonedReason?: SortOrder
+    abandonedAt?: SortOrder
+    recordingUrl?: SortOrder
+    recordingPublicId?: SortOrder
+    recordingProvider?: SortOrder
+    recordingMimeType?: SortOrder
+    recordingSizeBytes?: SortOrder
+    recordingDurationSeconds?: SortOrder
     scheduledAt?: SortOrder
     completedAt?: SortOrder
     createdAt?: SortOrder
@@ -18211,15 +18813,35 @@ export namespace Prisma {
     companyId?: SortOrder
     jobId?: SortOrder
     candidateId?: SortOrder
+    candidateUserId?: SortOrder
+    candidateEmail?: SortOrder
     applicationId?: SortOrder
     interviewerUserId?: SortOrder
     title?: SortOrder
+    mode?: SortOrder
     interviewType?: SortOrder
     status?: SortOrder
+    tabSwitchCount?: SortOrder
+    maxTabSwitches?: SortOrder
+    abandonedReason?: SortOrder
+    abandonedAt?: SortOrder
+    recordingUrl?: SortOrder
+    recordingPublicId?: SortOrder
+    recordingProvider?: SortOrder
+    recordingMimeType?: SortOrder
+    recordingSizeBytes?: SortOrder
+    recordingDurationSeconds?: SortOrder
     scheduledAt?: SortOrder
     completedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type InterviewSumOrderByAggregateInput = {
+    tabSwitchCount?: SortOrder
+    maxTabSwitches?: SortOrder
+    recordingSizeBytes?: SortOrder
+    recordingDurationSeconds?: SortOrder
   }
 
   export type UuidWithAggregatesFilter<$PrismaModel = never> = {
@@ -18247,6 +18869,24 @@ export namespace Prisma {
     gte?: string | StringFieldRefInput<$PrismaModel>
     mode?: QueryMode
     not?: NestedUuidNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
+  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedStringNullableFilter<$PrismaModel>
     _max?: NestedStringNullableFilter<$PrismaModel>
@@ -18289,6 +18929,48 @@ export namespace Prisma {
     _min?: NestedEnumInterviewStatusFilter<$PrismaModel>
     _max?: NestedEnumInterviewStatusFilter<$PrismaModel>
   }
+  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedJsonNullableFilter<$PrismaModel>
+    _max?: NestedJsonNullableFilter<$PrismaModel>
+  }
+
+  export type IntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
 
   export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
@@ -18304,6 +18986,22 @@ export namespace Prisma {
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
+  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
   export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -18316,17 +19014,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
-  }
-
-  export type IntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
   }
 
   export type EnumQuestionCategoryFilter<$PrismaModel = never> = {
@@ -18366,21 +19053,6 @@ export namespace Prisma {
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
-  export type StringNullableFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedStringNullableFilter<$PrismaModel> | string | null
-  }
-
   export type InterviewScalarRelationFilter = {
     is?: InterviewWhereInput
     isNot?: InterviewWhereInput
@@ -18400,6 +19072,8 @@ export namespace Prisma {
     questionText?: SortOrder
     expectedKeyPoints?: SortOrder
     rationale?: SortOrder
+    followUpQuestion?: SortOrder
+    followUpAnswer?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -18415,6 +19089,8 @@ export namespace Prisma {
     difficulty?: SortOrder
     questionText?: SortOrder
     rationale?: SortOrder
+    followUpQuestion?: SortOrder
+    followUpAnswer?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -18426,27 +19102,13 @@ export namespace Prisma {
     difficulty?: SortOrder
     questionText?: SortOrder
     rationale?: SortOrder
+    followUpQuestion?: SortOrder
+    followUpAnswer?: SortOrder
     createdAt?: SortOrder
   }
 
   export type InterviewQuestionSumOrderByAggregateInput = {
     orderIndex?: SortOrder
-  }
-
-  export type IntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
   }
 
   export type EnumQuestionCategoryWithAggregatesFilter<$PrismaModel = never> = {
@@ -18493,24 +19155,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedJsonFilter<$PrismaModel>
     _max?: NestedJsonFilter<$PrismaModel>
-  }
-
-  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedStringNullableFilter<$PrismaModel>
-    _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
   export type InterviewQuestionScalarRelationFilter = {
@@ -18863,40 +19507,6 @@ export namespace Prisma {
     notIn?: $Enums.AssessmentQuestionType[] | ListEnumAssessmentQuestionTypeFieldRefInput<$PrismaModel>
     not?: NestedEnumAssessmentQuestionTypeFilter<$PrismaModel> | $Enums.AssessmentQuestionType
   }
-  export type JsonNullableFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonNullableFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonNullableFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-  }
-
-  export type IntNullableFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableFilter<$PrismaModel> | number | null
-  }
 
   export type AssessmentScalarRelationFilter = {
     is?: AssessmentWhereInput
@@ -18976,48 +19586,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumAssessmentQuestionTypeFilter<$PrismaModel>
     _max?: NestedEnumAssessmentQuestionTypeFilter<$PrismaModel>
-  }
-  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedJsonNullableFilter<$PrismaModel>
-    _max?: NestedJsonNullableFilter<$PrismaModel>
-  }
-
-  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedIntNullableFilter<$PrismaModel>
-    _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
   export type BoolNullableFilter<$PrismaModel = never> = {
@@ -19349,8 +19917,24 @@ export namespace Prisma {
     set?: $Enums.InterviewStatus
   }
 
+  export type IntFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
   export type NullableDateTimeFieldUpdateOperationsInput = {
     set?: Date | string | null
+  }
+
+  export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
   }
 
   export type DateTimeFieldUpdateOperationsInput = {
@@ -19477,14 +20061,6 @@ export namespace Prisma {
     create?: XOR<InterviewAnswerCreateWithoutQuestionInput, InterviewAnswerUncheckedCreateWithoutQuestionInput>
     connectOrCreate?: InterviewAnswerCreateOrConnectWithoutQuestionInput
     connect?: InterviewAnswerWhereUniqueInput
-  }
-
-  export type IntFieldUpdateOperationsInput = {
-    set?: number
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
   }
 
   export type EnumQuestionCategoryFieldUpdateOperationsInput = {
@@ -19751,14 +20327,6 @@ export namespace Prisma {
     set?: $Enums.AssessmentQuestionType
   }
 
-  export type NullableIntFieldUpdateOperationsInput = {
-    set?: number | null
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
-  }
-
   export type AssessmentUpdateOneRequiredWithoutQuestionsNestedInput = {
     create?: XOR<AssessmentCreateWithoutQuestionsInput, AssessmentUncheckedCreateWithoutQuestionsInput>
     connectOrCreate?: AssessmentCreateOrConnectWithoutQuestionsInput
@@ -19957,6 +20525,20 @@ export namespace Prisma {
     not?: NestedUuidNullableFilter<$PrismaModel> | string | null
   }
 
+  export type NestedStringNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -19985,6 +20567,17 @@ export namespace Prisma {
     not?: NestedEnumInterviewStatusFilter<$PrismaModel> | $Enums.InterviewStatus
   }
 
+  export type NestedIntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
+  }
+
   export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -19994,6 +20587,17 @@ export namespace Prisma {
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
+  export type NestedIntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
   export type NestedDateTimeFilter<$PrismaModel = never> = {
@@ -20021,17 +20625,6 @@ export namespace Prisma {
     _max?: NestedStringFilter<$PrismaModel>
   }
 
-  export type NestedIntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
-  }
-
   export type NestedUuidNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
     in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
@@ -20046,18 +20639,7 @@ export namespace Prisma {
     _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
-  export type NestedIntNullableFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableFilter<$PrismaModel> | number | null
-  }
-
-  export type NestedStringNullableFilter<$PrismaModel = never> = {
+  export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
     in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
     notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
@@ -20068,7 +20650,10 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedStringNullableFilter<$PrismaModel> | string | null
+    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
   export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
@@ -20107,6 +20692,56 @@ export namespace Prisma {
     _min?: NestedEnumInterviewStatusFilter<$PrismaModel>
     _max?: NestedEnumInterviewStatusFilter<$PrismaModel>
   }
+  export type NestedJsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
+  export type NestedFloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
+  }
 
   export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
@@ -20120,6 +20755,33 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type NestedFloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
   }
 
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
@@ -20148,33 +20810,6 @@ export namespace Prisma {
     in?: $Enums.DifficultyLevel[] | ListEnumDifficultyLevelFieldRefInput<$PrismaModel>
     notIn?: $Enums.DifficultyLevel[] | ListEnumDifficultyLevelFieldRefInput<$PrismaModel>
     not?: NestedEnumDifficultyLevelFilter<$PrismaModel> | $Enums.DifficultyLevel
-  }
-
-  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
-  }
-
-  export type NestedFloatFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatFilter<$PrismaModel> | number
   }
 
   export type NestedEnumQuestionCategoryWithAggregatesFilter<$PrismaModel = never> = {
@@ -20220,23 +20855,6 @@ export namespace Prisma {
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
-  export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedStringNullableFilter<$PrismaModel>
-    _max?: NestedStringNullableFilter<$PrismaModel>
-  }
-
   export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel>
     in?: number[] | ListFloatFieldRefInput<$PrismaModel>
@@ -20258,17 +20876,6 @@ export namespace Prisma {
     in?: $Enums.AssessmentStatus[] | ListEnumAssessmentStatusFieldRefInput<$PrismaModel>
     notIn?: $Enums.AssessmentStatus[] | ListEnumAssessmentStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumAssessmentStatusFilter<$PrismaModel> | $Enums.AssessmentStatus
-  }
-
-  export type NestedFloatNullableFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
   }
 
   export type NestedEnumAssessmentStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -20313,45 +20920,6 @@ export namespace Prisma {
     _min?: NestedEnumAssessmentQuestionTypeFilter<$PrismaModel>
     _max?: NestedEnumAssessmentQuestionTypeFilter<$PrismaModel>
   }
-  export type NestedJsonNullableFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
-        Required<NestedJsonNullableFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
-
-  export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-  }
-
-  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedIntNullableFilter<$PrismaModel>
-    _max?: NestedIntNullableFilter<$PrismaModel>
-  }
 
   export type NestedBoolNullableFilter<$PrismaModel = never> = {
     equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
@@ -20391,6 +20959,8 @@ export namespace Prisma {
     questionText: string
     expectedKeyPoints: JsonNullValueInput | InputJsonValue
     rationale?: string | null
+    followUpQuestion?: string | null
+    followUpAnswer?: string | null
     createdAt?: Date | string
     answer?: InterviewAnswerCreateNestedOneWithoutQuestionInput
   }
@@ -20403,6 +20973,8 @@ export namespace Prisma {
     questionText: string
     expectedKeyPoints: JsonNullValueInput | InputJsonValue
     rationale?: string | null
+    followUpQuestion?: string | null
+    followUpAnswer?: string | null
     createdAt?: Date | string
     answer?: InterviewAnswerUncheckedCreateNestedOneWithoutQuestionInput
   }
@@ -20554,6 +21126,8 @@ export namespace Prisma {
     questionText?: StringFilter<"InterviewQuestion"> | string
     expectedKeyPoints?: JsonFilter<"InterviewQuestion">
     rationale?: StringNullableFilter<"InterviewQuestion"> | string | null
+    followUpQuestion?: StringNullableFilter<"InterviewQuestion"> | string | null
+    followUpAnswer?: StringNullableFilter<"InterviewQuestion"> | string | null
     createdAt?: DateTimeFilter<"InterviewQuestion"> | Date | string
   }
 
@@ -20667,11 +21241,27 @@ export namespace Prisma {
     companyId: string
     jobId: string
     candidateId: string
+    candidateUserId?: string | null
+    candidateEmail?: string | null
     applicationId?: string | null
     interviewerUserId: string
     title: string
+    mode?: string
     interviewType?: $Enums.InterviewType
     status?: $Enums.InterviewStatus
+    conversationTranscript?: NullableJsonNullValueInput | InputJsonValue
+    tabSwitchCount?: number
+    maxTabSwitches?: number
+    abandonedReason?: string | null
+    abandonedAt?: Date | string | null
+    proctoringEvents?: NullableJsonNullValueInput | InputJsonValue
+    proctoringSummary?: NullableJsonNullValueInput | InputJsonValue
+    recordingUrl?: string | null
+    recordingPublicId?: string | null
+    recordingProvider?: string | null
+    recordingMimeType?: string | null
+    recordingSizeBytes?: number | null
+    recordingDurationSeconds?: number | null
     scheduledAt?: Date | string | null
     completedAt?: Date | string | null
     createdAt?: Date | string
@@ -20686,11 +21276,27 @@ export namespace Prisma {
     companyId: string
     jobId: string
     candidateId: string
+    candidateUserId?: string | null
+    candidateEmail?: string | null
     applicationId?: string | null
     interviewerUserId: string
     title: string
+    mode?: string
     interviewType?: $Enums.InterviewType
     status?: $Enums.InterviewStatus
+    conversationTranscript?: NullableJsonNullValueInput | InputJsonValue
+    tabSwitchCount?: number
+    maxTabSwitches?: number
+    abandonedReason?: string | null
+    abandonedAt?: Date | string | null
+    proctoringEvents?: NullableJsonNullValueInput | InputJsonValue
+    proctoringSummary?: NullableJsonNullValueInput | InputJsonValue
+    recordingUrl?: string | null
+    recordingPublicId?: string | null
+    recordingProvider?: string | null
+    recordingMimeType?: string | null
+    recordingSizeBytes?: number | null
+    recordingDurationSeconds?: number | null
     scheduledAt?: Date | string | null
     completedAt?: Date | string | null
     createdAt?: Date | string
@@ -20750,11 +21356,27 @@ export namespace Prisma {
     companyId?: StringFieldUpdateOperationsInput | string
     jobId?: StringFieldUpdateOperationsInput | string
     candidateId?: StringFieldUpdateOperationsInput | string
+    candidateUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    candidateEmail?: NullableStringFieldUpdateOperationsInput | string | null
     applicationId?: NullableStringFieldUpdateOperationsInput | string | null
     interviewerUserId?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
     interviewType?: EnumInterviewTypeFieldUpdateOperationsInput | $Enums.InterviewType
     status?: EnumInterviewStatusFieldUpdateOperationsInput | $Enums.InterviewStatus
+    conversationTranscript?: NullableJsonNullValueInput | InputJsonValue
+    tabSwitchCount?: IntFieldUpdateOperationsInput | number
+    maxTabSwitches?: IntFieldUpdateOperationsInput | number
+    abandonedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    proctoringEvents?: NullableJsonNullValueInput | InputJsonValue
+    proctoringSummary?: NullableJsonNullValueInput | InputJsonValue
+    recordingUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingPublicId?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingSizeBytes?: NullableIntFieldUpdateOperationsInput | number | null
+    recordingDurationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
     scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -20769,11 +21391,27 @@ export namespace Prisma {
     companyId?: StringFieldUpdateOperationsInput | string
     jobId?: StringFieldUpdateOperationsInput | string
     candidateId?: StringFieldUpdateOperationsInput | string
+    candidateUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    candidateEmail?: NullableStringFieldUpdateOperationsInput | string | null
     applicationId?: NullableStringFieldUpdateOperationsInput | string | null
     interviewerUserId?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
     interviewType?: EnumInterviewTypeFieldUpdateOperationsInput | $Enums.InterviewType
     status?: EnumInterviewStatusFieldUpdateOperationsInput | $Enums.InterviewStatus
+    conversationTranscript?: NullableJsonNullValueInput | InputJsonValue
+    tabSwitchCount?: IntFieldUpdateOperationsInput | number
+    maxTabSwitches?: IntFieldUpdateOperationsInput | number
+    abandonedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    proctoringEvents?: NullableJsonNullValueInput | InputJsonValue
+    proctoringSummary?: NullableJsonNullValueInput | InputJsonValue
+    recordingUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingPublicId?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingSizeBytes?: NullableIntFieldUpdateOperationsInput | number | null
+    recordingDurationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
     scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -20823,11 +21461,27 @@ export namespace Prisma {
     companyId: string
     jobId: string
     candidateId: string
+    candidateUserId?: string | null
+    candidateEmail?: string | null
     applicationId?: string | null
     interviewerUserId: string
     title: string
+    mode?: string
     interviewType?: $Enums.InterviewType
     status?: $Enums.InterviewStatus
+    conversationTranscript?: NullableJsonNullValueInput | InputJsonValue
+    tabSwitchCount?: number
+    maxTabSwitches?: number
+    abandonedReason?: string | null
+    abandonedAt?: Date | string | null
+    proctoringEvents?: NullableJsonNullValueInput | InputJsonValue
+    proctoringSummary?: NullableJsonNullValueInput | InputJsonValue
+    recordingUrl?: string | null
+    recordingPublicId?: string | null
+    recordingProvider?: string | null
+    recordingMimeType?: string | null
+    recordingSizeBytes?: number | null
+    recordingDurationSeconds?: number | null
     scheduledAt?: Date | string | null
     completedAt?: Date | string | null
     createdAt?: Date | string
@@ -20842,11 +21496,27 @@ export namespace Prisma {
     companyId: string
     jobId: string
     candidateId: string
+    candidateUserId?: string | null
+    candidateEmail?: string | null
     applicationId?: string | null
     interviewerUserId: string
     title: string
+    mode?: string
     interviewType?: $Enums.InterviewType
     status?: $Enums.InterviewStatus
+    conversationTranscript?: NullableJsonNullValueInput | InputJsonValue
+    tabSwitchCount?: number
+    maxTabSwitches?: number
+    abandonedReason?: string | null
+    abandonedAt?: Date | string | null
+    proctoringEvents?: NullableJsonNullValueInput | InputJsonValue
+    proctoringSummary?: NullableJsonNullValueInput | InputJsonValue
+    recordingUrl?: string | null
+    recordingPublicId?: string | null
+    recordingProvider?: string | null
+    recordingMimeType?: string | null
+    recordingSizeBytes?: number | null
+    recordingDurationSeconds?: number | null
     scheduledAt?: Date | string | null
     completedAt?: Date | string | null
     createdAt?: Date | string
@@ -20869,6 +21539,8 @@ export namespace Prisma {
     questionText: string
     expectedKeyPoints: JsonNullValueInput | InputJsonValue
     rationale?: string | null
+    followUpQuestion?: string | null
+    followUpAnswer?: string | null
     createdAt?: Date | string
     interview: InterviewCreateNestedOneWithoutQuestionsInput
   }
@@ -20882,6 +21554,8 @@ export namespace Prisma {
     questionText: string
     expectedKeyPoints: JsonNullValueInput | InputJsonValue
     rationale?: string | null
+    followUpQuestion?: string | null
+    followUpAnswer?: string | null
     createdAt?: Date | string
   }
 
@@ -20945,11 +21619,27 @@ export namespace Prisma {
     companyId?: StringFieldUpdateOperationsInput | string
     jobId?: StringFieldUpdateOperationsInput | string
     candidateId?: StringFieldUpdateOperationsInput | string
+    candidateUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    candidateEmail?: NullableStringFieldUpdateOperationsInput | string | null
     applicationId?: NullableStringFieldUpdateOperationsInput | string | null
     interviewerUserId?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
     interviewType?: EnumInterviewTypeFieldUpdateOperationsInput | $Enums.InterviewType
     status?: EnumInterviewStatusFieldUpdateOperationsInput | $Enums.InterviewStatus
+    conversationTranscript?: NullableJsonNullValueInput | InputJsonValue
+    tabSwitchCount?: IntFieldUpdateOperationsInput | number
+    maxTabSwitches?: IntFieldUpdateOperationsInput | number
+    abandonedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    proctoringEvents?: NullableJsonNullValueInput | InputJsonValue
+    proctoringSummary?: NullableJsonNullValueInput | InputJsonValue
+    recordingUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingPublicId?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingSizeBytes?: NullableIntFieldUpdateOperationsInput | number | null
+    recordingDurationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
     scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -20964,11 +21654,27 @@ export namespace Prisma {
     companyId?: StringFieldUpdateOperationsInput | string
     jobId?: StringFieldUpdateOperationsInput | string
     candidateId?: StringFieldUpdateOperationsInput | string
+    candidateUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    candidateEmail?: NullableStringFieldUpdateOperationsInput | string | null
     applicationId?: NullableStringFieldUpdateOperationsInput | string | null
     interviewerUserId?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
     interviewType?: EnumInterviewTypeFieldUpdateOperationsInput | $Enums.InterviewType
     status?: EnumInterviewStatusFieldUpdateOperationsInput | $Enums.InterviewStatus
+    conversationTranscript?: NullableJsonNullValueInput | InputJsonValue
+    tabSwitchCount?: IntFieldUpdateOperationsInput | number
+    maxTabSwitches?: IntFieldUpdateOperationsInput | number
+    abandonedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    proctoringEvents?: NullableJsonNullValueInput | InputJsonValue
+    proctoringSummary?: NullableJsonNullValueInput | InputJsonValue
+    recordingUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingPublicId?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingSizeBytes?: NullableIntFieldUpdateOperationsInput | number | null
+    recordingDurationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
     scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -20997,6 +21703,8 @@ export namespace Prisma {
     questionText?: StringFieldUpdateOperationsInput | string
     expectedKeyPoints?: JsonNullValueInput | InputJsonValue
     rationale?: NullableStringFieldUpdateOperationsInput | string | null
+    followUpQuestion?: NullableStringFieldUpdateOperationsInput | string | null
+    followUpAnswer?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     interview?: InterviewUpdateOneRequiredWithoutQuestionsNestedInput
   }
@@ -21010,6 +21718,8 @@ export namespace Prisma {
     questionText?: StringFieldUpdateOperationsInput | string
     expectedKeyPoints?: JsonNullValueInput | InputJsonValue
     rationale?: NullableStringFieldUpdateOperationsInput | string | null
+    followUpQuestion?: NullableStringFieldUpdateOperationsInput | string | null
+    followUpAnswer?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -21063,11 +21773,27 @@ export namespace Prisma {
     companyId: string
     jobId: string
     candidateId: string
+    candidateUserId?: string | null
+    candidateEmail?: string | null
     applicationId?: string | null
     interviewerUserId: string
     title: string
+    mode?: string
     interviewType?: $Enums.InterviewType
     status?: $Enums.InterviewStatus
+    conversationTranscript?: NullableJsonNullValueInput | InputJsonValue
+    tabSwitchCount?: number
+    maxTabSwitches?: number
+    abandonedReason?: string | null
+    abandonedAt?: Date | string | null
+    proctoringEvents?: NullableJsonNullValueInput | InputJsonValue
+    proctoringSummary?: NullableJsonNullValueInput | InputJsonValue
+    recordingUrl?: string | null
+    recordingPublicId?: string | null
+    recordingProvider?: string | null
+    recordingMimeType?: string | null
+    recordingSizeBytes?: number | null
+    recordingDurationSeconds?: number | null
     scheduledAt?: Date | string | null
     completedAt?: Date | string | null
     createdAt?: Date | string
@@ -21082,11 +21808,27 @@ export namespace Prisma {
     companyId: string
     jobId: string
     candidateId: string
+    candidateUserId?: string | null
+    candidateEmail?: string | null
     applicationId?: string | null
     interviewerUserId: string
     title: string
+    mode?: string
     interviewType?: $Enums.InterviewType
     status?: $Enums.InterviewStatus
+    conversationTranscript?: NullableJsonNullValueInput | InputJsonValue
+    tabSwitchCount?: number
+    maxTabSwitches?: number
+    abandonedReason?: string | null
+    abandonedAt?: Date | string | null
+    proctoringEvents?: NullableJsonNullValueInput | InputJsonValue
+    proctoringSummary?: NullableJsonNullValueInput | InputJsonValue
+    recordingUrl?: string | null
+    recordingPublicId?: string | null
+    recordingProvider?: string | null
+    recordingMimeType?: string | null
+    recordingSizeBytes?: number | null
+    recordingDurationSeconds?: number | null
     scheduledAt?: Date | string | null
     completedAt?: Date | string | null
     createdAt?: Date | string
@@ -21146,11 +21888,27 @@ export namespace Prisma {
     companyId?: StringFieldUpdateOperationsInput | string
     jobId?: StringFieldUpdateOperationsInput | string
     candidateId?: StringFieldUpdateOperationsInput | string
+    candidateUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    candidateEmail?: NullableStringFieldUpdateOperationsInput | string | null
     applicationId?: NullableStringFieldUpdateOperationsInput | string | null
     interviewerUserId?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
     interviewType?: EnumInterviewTypeFieldUpdateOperationsInput | $Enums.InterviewType
     status?: EnumInterviewStatusFieldUpdateOperationsInput | $Enums.InterviewStatus
+    conversationTranscript?: NullableJsonNullValueInput | InputJsonValue
+    tabSwitchCount?: IntFieldUpdateOperationsInput | number
+    maxTabSwitches?: IntFieldUpdateOperationsInput | number
+    abandonedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    proctoringEvents?: NullableJsonNullValueInput | InputJsonValue
+    proctoringSummary?: NullableJsonNullValueInput | InputJsonValue
+    recordingUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingPublicId?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingSizeBytes?: NullableIntFieldUpdateOperationsInput | number | null
+    recordingDurationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
     scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -21165,11 +21923,27 @@ export namespace Prisma {
     companyId?: StringFieldUpdateOperationsInput | string
     jobId?: StringFieldUpdateOperationsInput | string
     candidateId?: StringFieldUpdateOperationsInput | string
+    candidateUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    candidateEmail?: NullableStringFieldUpdateOperationsInput | string | null
     applicationId?: NullableStringFieldUpdateOperationsInput | string | null
     interviewerUserId?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
     interviewType?: EnumInterviewTypeFieldUpdateOperationsInput | $Enums.InterviewType
     status?: EnumInterviewStatusFieldUpdateOperationsInput | $Enums.InterviewStatus
+    conversationTranscript?: NullableJsonNullValueInput | InputJsonValue
+    tabSwitchCount?: IntFieldUpdateOperationsInput | number
+    maxTabSwitches?: IntFieldUpdateOperationsInput | number
+    abandonedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    proctoringEvents?: NullableJsonNullValueInput | InputJsonValue
+    proctoringSummary?: NullableJsonNullValueInput | InputJsonValue
+    recordingUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingPublicId?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingSizeBytes?: NullableIntFieldUpdateOperationsInput | number | null
+    recordingDurationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
     scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -21219,11 +21993,27 @@ export namespace Prisma {
     companyId: string
     jobId: string
     candidateId: string
+    candidateUserId?: string | null
+    candidateEmail?: string | null
     applicationId?: string | null
     interviewerUserId: string
     title: string
+    mode?: string
     interviewType?: $Enums.InterviewType
     status?: $Enums.InterviewStatus
+    conversationTranscript?: NullableJsonNullValueInput | InputJsonValue
+    tabSwitchCount?: number
+    maxTabSwitches?: number
+    abandonedReason?: string | null
+    abandonedAt?: Date | string | null
+    proctoringEvents?: NullableJsonNullValueInput | InputJsonValue
+    proctoringSummary?: NullableJsonNullValueInput | InputJsonValue
+    recordingUrl?: string | null
+    recordingPublicId?: string | null
+    recordingProvider?: string | null
+    recordingMimeType?: string | null
+    recordingSizeBytes?: number | null
+    recordingDurationSeconds?: number | null
     scheduledAt?: Date | string | null
     completedAt?: Date | string | null
     createdAt?: Date | string
@@ -21238,11 +22028,27 @@ export namespace Prisma {
     companyId: string
     jobId: string
     candidateId: string
+    candidateUserId?: string | null
+    candidateEmail?: string | null
     applicationId?: string | null
     interviewerUserId: string
     title: string
+    mode?: string
     interviewType?: $Enums.InterviewType
     status?: $Enums.InterviewStatus
+    conversationTranscript?: NullableJsonNullValueInput | InputJsonValue
+    tabSwitchCount?: number
+    maxTabSwitches?: number
+    abandonedReason?: string | null
+    abandonedAt?: Date | string | null
+    proctoringEvents?: NullableJsonNullValueInput | InputJsonValue
+    proctoringSummary?: NullableJsonNullValueInput | InputJsonValue
+    recordingUrl?: string | null
+    recordingPublicId?: string | null
+    recordingProvider?: string | null
+    recordingMimeType?: string | null
+    recordingSizeBytes?: number | null
+    recordingDurationSeconds?: number | null
     scheduledAt?: Date | string | null
     completedAt?: Date | string | null
     createdAt?: Date | string
@@ -21273,11 +22079,27 @@ export namespace Prisma {
     companyId?: StringFieldUpdateOperationsInput | string
     jobId?: StringFieldUpdateOperationsInput | string
     candidateId?: StringFieldUpdateOperationsInput | string
+    candidateUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    candidateEmail?: NullableStringFieldUpdateOperationsInput | string | null
     applicationId?: NullableStringFieldUpdateOperationsInput | string | null
     interviewerUserId?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
     interviewType?: EnumInterviewTypeFieldUpdateOperationsInput | $Enums.InterviewType
     status?: EnumInterviewStatusFieldUpdateOperationsInput | $Enums.InterviewStatus
+    conversationTranscript?: NullableJsonNullValueInput | InputJsonValue
+    tabSwitchCount?: IntFieldUpdateOperationsInput | number
+    maxTabSwitches?: IntFieldUpdateOperationsInput | number
+    abandonedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    proctoringEvents?: NullableJsonNullValueInput | InputJsonValue
+    proctoringSummary?: NullableJsonNullValueInput | InputJsonValue
+    recordingUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingPublicId?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingSizeBytes?: NullableIntFieldUpdateOperationsInput | number | null
+    recordingDurationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
     scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -21292,11 +22114,27 @@ export namespace Prisma {
     companyId?: StringFieldUpdateOperationsInput | string
     jobId?: StringFieldUpdateOperationsInput | string
     candidateId?: StringFieldUpdateOperationsInput | string
+    candidateUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    candidateEmail?: NullableStringFieldUpdateOperationsInput | string | null
     applicationId?: NullableStringFieldUpdateOperationsInput | string | null
     interviewerUserId?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
     interviewType?: EnumInterviewTypeFieldUpdateOperationsInput | $Enums.InterviewType
     status?: EnumInterviewStatusFieldUpdateOperationsInput | $Enums.InterviewStatus
+    conversationTranscript?: NullableJsonNullValueInput | InputJsonValue
+    tabSwitchCount?: IntFieldUpdateOperationsInput | number
+    maxTabSwitches?: IntFieldUpdateOperationsInput | number
+    abandonedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    abandonedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    proctoringEvents?: NullableJsonNullValueInput | InputJsonValue
+    proctoringSummary?: NullableJsonNullValueInput | InputJsonValue
+    recordingUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingPublicId?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    recordingSizeBytes?: NullableIntFieldUpdateOperationsInput | number | null
+    recordingDurationSeconds?: NullableIntFieldUpdateOperationsInput | number | null
     scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -22190,6 +23028,8 @@ export namespace Prisma {
     questionText: string
     expectedKeyPoints: JsonNullValueInput | InputJsonValue
     rationale?: string | null
+    followUpQuestion?: string | null
+    followUpAnswer?: string | null
     createdAt?: Date | string
   }
 
@@ -22229,6 +23069,8 @@ export namespace Prisma {
     questionText?: StringFieldUpdateOperationsInput | string
     expectedKeyPoints?: JsonNullValueInput | InputJsonValue
     rationale?: NullableStringFieldUpdateOperationsInput | string | null
+    followUpQuestion?: NullableStringFieldUpdateOperationsInput | string | null
+    followUpAnswer?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     answer?: InterviewAnswerUpdateOneWithoutQuestionNestedInput
   }
@@ -22241,6 +23083,8 @@ export namespace Prisma {
     questionText?: StringFieldUpdateOperationsInput | string
     expectedKeyPoints?: JsonNullValueInput | InputJsonValue
     rationale?: NullableStringFieldUpdateOperationsInput | string | null
+    followUpQuestion?: NullableStringFieldUpdateOperationsInput | string | null
+    followUpAnswer?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     answer?: InterviewAnswerUncheckedUpdateOneWithoutQuestionNestedInput
   }
@@ -22253,6 +23097,8 @@ export namespace Prisma {
     questionText?: StringFieldUpdateOperationsInput | string
     expectedKeyPoints?: JsonNullValueInput | InputJsonValue
     rationale?: NullableStringFieldUpdateOperationsInput | string | null
+    followUpQuestion?: NullableStringFieldUpdateOperationsInput | string | null
+    followUpAnswer?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 

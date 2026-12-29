@@ -8,5 +8,6 @@ router.get('/pipeline', analyticsController.getPipeline);
 router.get('/jobs-performance', analyticsController.getJobsPerformance);
 router.get('/interviews', analyticsController.getInterviews);
 router.get('/ai-processing', analyticsController.getAiProcessing);
+router.get('/admin-summary', analyticsController.getAdminSummary);
 
 export default router;

@@ -18,8 +18,9 @@ import {
   SlidersHorizontal,
 } from 'lucide-react';
 import { candidateApi } from '../api/candidateApi.js';
-import { APPLICATION_STATUSES } from '../constants/roles.js';
+import { APPLICATION_STATUSES, isAdminRole } from '../constants/roles.js';
 import { APP_ROUTES } from '../constants/routes.js';
+import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { LoadingSkeleton } from '../components/common/LoadingSkeleton.jsx';
 import { EmptyState } from '../components/common/EmptyState.jsx';
@@ -31,6 +32,7 @@ function CandidateActionMenu({
   latestResume,
   onChangeStage,
   isUpdating,
+  readOnlyAdmin = false,
 }) {
   const [open, setOpen] = useState(false);
   const menuRef = useRef(null);
@@ -55,16 +57,18 @@ function CandidateActionMenu({
         <Eye className="h-3.5 w-3.5" /> Details
       </Link>
 
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        disabled={isUpdating}
-        className="inline-flex items-center gap-1 rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-60 transition"
-      >
-        <SlidersHorizontal className="h-3.5 w-3.5" />
-        Actions
-        <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? 'rotate-180' : ''}`} />
-      </button>
+      {!readOnlyAdmin && (
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          disabled={isUpdating}
+          className="inline-flex items-center gap-1 rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-60 transition"
+        >
+          <SlidersHorizontal className="h-3.5 w-3.5" />
+          Actions
+          <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? 'rotate-180' : ''}`} />
+        </button>
+      )}
 
       {open && (
         <div className="absolute right-0 top-full mt-2 w-56 rounded-2xl border border-slate-200 bg-white shadow-xl z-40 overflow-hidden text-left">
@@ -137,6 +141,8 @@ function CandidateActionMenu({
 }
 
 export function CandidatesPage() {
+  const { user } = useAuth();
+  const readOnlyAdmin = isAdminRole(user?.role);
   const { showToast } = useToast();
   const queryClient = useQueryClient();
   const [search, setSearch] = useState('');
@@ -209,13 +215,19 @@ export function CandidatesPage() {
               </p>
               <p className="text-[11px] text-emerald-100 mt-1">Avg Match</p>
             </div>
-            <Link
-              to={APP_ROUTES.RESUME_SCREENING}
-              className="inline-flex items-center gap-2 rounded-2xl bg-indigo-500 hover:bg-indigo-400 px-4 py-3 text-xs sm:text-sm font-bold text-white shadow-md transition"
-            >
-              <UploadCloud className="h-4 w-4" />
-              Screen Resumes
-            </Link>
+            {!readOnlyAdmin ? (
+              <Link
+                to={APP_ROUTES.RESUME_SCREENING}
+                className="inline-flex items-center gap-2 rounded-2xl bg-indigo-500 hover:bg-indigo-400 px-4 py-3 text-xs sm:text-sm font-bold text-white shadow-md transition"
+              >
+                <UploadCloud className="h-4 w-4" />
+                Screen Resumes
+              </Link>
+            ) : (
+              <span className="rounded-2xl bg-white/10 border border-white/20 px-4 py-2.5 text-xs font-semibold text-indigo-100">
+                Admin Read-Only Oversight
+              </span>
+            )}
           </div>
         </div>
 
@@ -275,14 +287,20 @@ export function CandidatesPage() {
         <EmptyState
           icon={Users}
           title="No candidates yet"
-          description="Upload resumes in Resume Screening or wait for candidates to apply via the Candidate Portal."
+          description={
+            readOnlyAdmin
+              ? 'No candidates have been uploaded or applied yet.'
+              : 'Upload resumes in Resume Screening or wait for candidates to apply via the Candidate Portal.'
+          }
           action={
-            <Link
-              to={APP_ROUTES.RESUME_SCREENING}
-              className="inline-block rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
-            >
-              Go to Resume Screening
-            </Link>
+            !readOnlyAdmin && (
+              <Link
+                to={APP_ROUTES.RESUME_SCREENING}
+                className="inline-block rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+              >
+                Go to Resume Screening
+              </Link>
+            )
           }
         />
       ) : (
@@ -343,6 +361,7 @@ export function CandidatesPage() {
                       latestResume={latestResume}
                       onChangeStage={statusMutation.mutate}
                       isUpdating={statusMutation.isPending}
+                      readOnlyAdmin={readOnlyAdmin}
                     />
                   </div>
                 </div>

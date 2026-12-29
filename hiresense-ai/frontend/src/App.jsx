@@ -1,7 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { APP_ROUTES } from './constants/routes.js';
-import { ROLES, STAFF_ROLES } from './constants/roles.js';
+import { ROLES, STAFF_ROLES, ADMIN_ROLES, HR_OPERATIONAL_ROLES } from './constants/roles.js';
 import { ToastProvider } from './context/ToastContext.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { SocketProvider } from './context/SocketContext.jsx';
@@ -35,6 +35,8 @@ import { CandidateProfilePage } from './pages/candidate/CandidateProfilePage.jsx
 import { CandidateApplicationsPage } from './pages/candidate/CandidateApplicationsPage.jsx';
 import { CandidateTestsPage } from './pages/candidate/CandidateTestsPage.jsx';
 import { CandidateTestRunnerPage } from './pages/candidate/CandidateTestRunnerPage.jsx';
+import { CandidateInterviewsPage } from './pages/candidate/CandidateInterviewsPage.jsx';
+import { CandidateAiBotInterviewPage } from './pages/candidate/CandidateAiBotInterviewPage.jsx';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -70,7 +72,7 @@ export function App() {
                   }
                 />
 
-                {/* Authenticated HR & Admin Workspace Routes */}
+                {/* Shared Staff Overview & Read-Only Routes */}
                 <Route
                   element={
                     <ProtectedRoute allowedRoles={STAFF_ROLES}>
@@ -80,15 +82,35 @@ export function App() {
                 >
                   <Route path={APP_ROUTES.DASHBOARD} element={<DashboardPage />} />
                   <Route path={APP_ROUTES.JOBS} element={<JobsPage />} />
-                  <Route path={APP_ROUTES.CREATE_JOB} element={<CreateEditJobPage />} />
-                  <Route path={APP_ROUTES.EDIT_JOB} element={<CreateEditJobPage />} />
                   <Route path={APP_ROUTES.CANDIDATES} element={<CandidatesPage />} />
                   <Route path={APP_ROUTES.CANDIDATE_DETAIL} element={<CandidateDetailPage />} />
+                  <Route path={APP_ROUTES.ANALYTICS} element={<AnalyticsPage />} />
+                </Route>
+
+                {/* HR-Only Operational Hiring Routes (Admin does NOT create JDs/interviews/screenings) */}
+                <Route
+                  element={
+                    <ProtectedRoute allowedRoles={HR_OPERATIONAL_ROLES}>
+                      <AppLayout />
+                    </ProtectedRoute>
+                  }
+                >
+                  <Route path={APP_ROUTES.CREATE_JOB} element={<CreateEditJobPage />} />
+                  <Route path={APP_ROUTES.EDIT_JOB} element={<CreateEditJobPage />} />
                   <Route path={APP_ROUTES.RESUME_SCREENING} element={<ResumeScreeningPage />} />
                   <Route path={APP_ROUTES.ASSESSMENTS} element={<AiAssessmentsPage />} />
                   <Route path={APP_ROUTES.VIDEO_INTERVIEWS} element={<VideoInterviewsPage />} />
                   <Route path={APP_ROUTES.AI_INTERVIEWS} element={<AiInterviewsPage />} />
-                  <Route path={APP_ROUTES.ANALYTICS} element={<AnalyticsPage />} />
+                </Route>
+
+                {/* Admin-Only Routes (Create Multiple HRs & Company Settings) */}
+                <Route
+                  element={
+                    <ProtectedRoute allowedRoles={ADMIN_ROLES}>
+                      <AppLayout />
+                    </ProtectedRoute>
+                  }
+                >
                   <Route path={APP_ROUTES.TEAM} element={<TeamPage />} />
                   <Route path={APP_ROUTES.SETTINGS} element={<SettingsPage />} />
                 </Route>
@@ -107,6 +129,8 @@ export function App() {
                   <Route path={APP_ROUTES.CANDIDATE_APPLICATIONS} element={<CandidateApplicationsPage />} />
                   <Route path={APP_ROUTES.CANDIDATE_TESTS} element={<CandidateTestsPage />} />
                   <Route path={APP_ROUTES.CANDIDATE_TEST_RUNNER} element={<CandidateTestRunnerPage />} />
+                  <Route path={APP_ROUTES.CANDIDATE_INTERVIEWS} element={<CandidateInterviewsPage />} />
+                  <Route path={APP_ROUTES.CANDIDATE_INTERVIEW_BOT} element={<CandidateAiBotInterviewPage />} />
                 </Route>
 
                 {/* Live Video Interview Room (accessible to any authenticated participant registered on the link) */}

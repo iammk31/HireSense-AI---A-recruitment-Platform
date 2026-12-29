@@ -20,10 +20,12 @@ enum InterviewStatus {
   IN_PROGRESS
   COMPLETED
   EVALUATED
+  ABANDONED
 }
 
 enum QuestionCategory {
   TECHNICAL
+  SCENARIO
   BEHAVIORAL
   HR
 }
@@ -35,19 +37,35 @@ enum DifficultyLevel {
 }
 
 model Interview {
-  id                String          @id @default(uuid()) @db.Uuid
-  companyId         String          @map("company_id") @db.Uuid
-  jobId             String          @map("job_id") @db.Uuid
-  candidateId       String          @map("candidate_id") @db.Uuid
-  applicationId     String?         @map("application_id") @db.Uuid
-  interviewerUserId String          @map("interviewer_user_id") @db.Uuid
-  title             String
-  interviewType     InterviewType   @default(MIXED) @map("interview_type")
-  status            InterviewStatus @default(SCHEDULED)
-  scheduledAt       DateTime?       @map("scheduled_at")
-  completedAt       DateTime?       @map("completed_at")
-  createdAt         DateTime        @default(now()) @map("created_at")
-  updatedAt         DateTime        @updatedAt @map("updated_at")
+  id                       String          @id @default(uuid()) @db.Uuid
+  companyId                String          @map("company_id") @db.Uuid
+  jobId                    String          @map("job_id") @db.Uuid
+  candidateId              String          @map("candidate_id") @db.Uuid
+  candidateUserId          String?         @map("candidate_user_id") @db.Uuid
+  candidateEmail           String?         @map("candidate_email")
+  applicationId            String?         @map("application_id") @db.Uuid
+  interviewerUserId        String          @map("interviewer_user_id") @db.Uuid
+  title                    String
+  mode                     String          @default("AI_BOT")
+  interviewType            InterviewType   @default(MIXED) @map("interview_type")
+  status                   InterviewStatus @default(SCHEDULED)
+  conversationTranscript   Json?           @map("conversation_transcript")
+  tabSwitchCount           Int             @default(0) @map("tab_switch_count")
+  maxTabSwitches           Int             @default(3) @map("max_tab_switches")
+  abandonedReason          String?         @map("abandoned_reason")
+  abandonedAt              DateTime?       @map("abandoned_at")
+  proctoringEvents         Json?           @map("proctoring_events")
+  proctoringSummary        Json?           @map("proctoring_summary")
+  recordingUrl             String?         @map("recording_url")
+  recordingPublicId        String?         @map("recording_public_id")
+  recordingProvider        String?         @map("recording_provider")
+  recordingMimeType        String?         @map("recording_mime_type")
+  recordingSizeBytes       Int?            @map("recording_size_bytes")
+  recordingDurationSeconds Int?            @map("recording_duration_seconds")
+  scheduledAt              DateTime?       @map("scheduled_at")
+  completedAt              DateTime?       @map("completed_at")
+  createdAt                DateTime        @default(now()) @map("created_at")
+  updatedAt                DateTime        @updatedAt @map("updated_at")
 
   questions   InterviewQuestion[]
   answers     InterviewAnswer[]
@@ -56,6 +74,8 @@ model Interview {
 
   @@index([companyId, jobId])
   @@index([companyId, candidateId])
+  @@index([candidateUserId])
+  @@index([candidateEmail])
   @@map("interviews")
 }
 
@@ -68,6 +88,8 @@ model InterviewQuestion {
   questionText      String           @map("question_text")
   expectedKeyPoints Json             @map("expected_key_points")
   rationale         String?
+  followUpQuestion  String?          @map("follow_up_question")
+  followUpAnswer    String?          @map("follow_up_answer")
   createdAt         DateTime         @default(now()) @map("created_at")
 
   interview Interview        @relation(fields: [interviewId], references: [id], onDelete: Cascade)

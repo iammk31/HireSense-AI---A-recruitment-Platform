@@ -19,6 +19,8 @@ import { analyticsApi } from '../api/analyticsApi.js';
 import { aiInterviewApi } from '../api/aiInterviewApi.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { APP_ROUTES } from '../constants/routes.js';
+import { isAdminRole } from '../constants/roles.js';
+import { AdminDashboardPage } from './AdminDashboardPage.jsx';
 import { CardSkeletonGrid, LoadingSkeleton } from '../components/common/LoadingSkeleton.jsx';
 import { StatusBadge } from '../components/common/StatusBadge.jsx';
 
@@ -34,6 +36,9 @@ const PIPELINE_COLORS = {
 
 export function DashboardPage() {
   const { user } = useAuth();
+  if (isAdminRole(user?.role)) {
+    return <AdminDashboardPage />;
+  }
 
   const { data, isLoading, error } = useQuery({
     queryKey: ['analytics-overview'],

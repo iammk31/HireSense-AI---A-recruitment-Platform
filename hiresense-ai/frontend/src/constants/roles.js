@@ -13,8 +13,13 @@ export const STAFF_ROLES = [
   ROLES.INTERVIEWER,
 ];
 
+export const ADMIN_ROLES = [ROLES.SUPER_ADMIN, ROLES.COMPANY_ADMIN];
+export const HR_OPERATIONAL_ROLES = [ROLES.RECRUITER, ROLES.INTERVIEWER];
+
 export const isCandidateRole = (role) => role === ROLES.CANDIDATE;
 export const isStaffRole = (role) => STAFF_ROLES.includes(role);
+export const isAdminRole = (role) => ADMIN_ROLES.includes(role);
+export const isHrOperationalRole = (role) => HR_OPERATIONAL_ROLES.includes(role);
 
 export const JOB_STATUSES = Object.freeze({
   DRAFT: 'DRAFT',

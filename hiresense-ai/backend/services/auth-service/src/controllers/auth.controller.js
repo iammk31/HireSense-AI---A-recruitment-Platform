@@ -60,3 +60,8 @@ export const batchGetUsers = asyncHandler(async (req, res) => {
   const users = await authService.findUsersByIds(ids);
   return ApiResponse.success(res, users);
 });
+
+export const createCompanyUser = asyncHandler(async (req, res) => {
+  const user = await authService.createCompanyUser(req.body);
+  return ApiResponse.created(res, user, 'HR team user created');
+});

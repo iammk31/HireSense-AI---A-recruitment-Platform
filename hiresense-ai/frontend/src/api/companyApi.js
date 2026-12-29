@@ -6,6 +6,7 @@ export const companyApi = {
   getCurrent: () => axiosClient.get(API_CONFIG.COMPANY.CURRENT).then((r) => r.data),
   updateCurrent: (payload) => axiosClient.patch(API_CONFIG.COMPANY.CURRENT, payload).then((r) => r.data),
   listMembers: () => axiosClient.get(API_CONFIG.COMPANY.MEMBERS).then((r) => r.data),
+  createMember: (payload) => axiosClient.post(API_CONFIG.COMPANY.MEMBERS, payload).then((r) => r.data),
   updateMemberRole: (memberId, payload) =>
     axiosClient.patch(API_CONFIG.COMPANY.MEMBER_ROLE(memberId), payload).then((r) => r.data),
   removeMember: (memberId) => axiosClient.delete(API_CONFIG.COMPANY.REMOVE_MEMBER(memberId)).then((r) => r.data),

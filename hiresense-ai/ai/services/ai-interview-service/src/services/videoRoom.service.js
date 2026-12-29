@@ -5,6 +5,7 @@ import path from 'node:path';
 import { ApiError } from '@hiresense/backend-shared';
 import { prisma } from '../config/prisma.js';
 import { env } from '../config/env.js';
+import { uploadInterviewVideoRecording } from './cloudinaryStorage.service.js';
 
 function normalizeEmails(emails) {
   return [...new Set((emails || []).map((e) => String(e).toLowerCase().trim()).filter(Boolean))].slice(0, 10);
@@ -289,14 +290,16 @@ export async function saveRecording({ roomCode, userEmail, file, durationSeconds
   const auth = await authorizeJoinByRoomCode(roomCode, { email: userEmail });
   const room = auth.room;
 
-  const recordingsDir = path.resolve(env.LOCAL_UPLOAD_DIR, 'recordings', room.companyId);
-  await fs.mkdir(recordingsDir, { recursive: true });
-
   const safeExt = path.extname(file.originalname || '.webm') || '.webm';
   const fileName = `${room.roomCode}-${Date.now()}-${crypto.randomBytes(3).toString('hex')}${safeExt}`;
-  const fullPath = path.join(recordingsDir, fileName);
 
-  await fs.writeFile(fullPath, file.buffer);
+  const stored = await uploadInterviewVideoRecording({
+    companyId: room.companyId,
+    interviewId: `room-${room.roomCode}`,
+    buffer: file.buffer,
+    mimeType: file.mimetype || 'video/webm',
+    originalName: fileName,
+  });
 
   return prisma.videoInterviewRecording.create({
     data: {
@@ -304,10 +307,10 @@ export async function saveRecording({ roomCode, userEmail, file, durationSeconds
       companyId: room.companyId,
       recordedByEmail: userEmail ? userEmail.toLowerCase() : null,
       fileName,
-      mimeType: file.mimetype || 'video/webm',
-      fileSizeBytes: file.size || file.buffer.length,
-      storagePath: fullPath,
-      durationSeconds: durationSeconds ? Number(durationSeconds) : null,
+      mimeType: stored.mimeType || 'video/webm',
+      fileSizeBytes: stored.bytes || file.buffer.length,
+      storagePath: stored.url,
+      durationSeconds: durationSeconds ? Number(durationSeconds) : stored.durationSeconds,
     },
   });
 }
@@ -317,6 +320,10 @@ export async function streamRecording(companyId, roomId, recordingId, rangeHeade
     where: { id: recordingId, roomId, companyId },
   });
   if (!rec) throw new ApiError(404, 'Recording not found', 'RECORDING_NOT_FOUND');
+
+  if (rec.storagePath.startsWith('http')) {
+    return res.redirect(rec.storagePath);
+  }
 
   let stat;
   try {

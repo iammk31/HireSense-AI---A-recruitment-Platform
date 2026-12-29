@@ -126,11 +126,27 @@ exports.Prisma.InterviewScalarFieldEnum = {
   companyId: 'companyId',
   jobId: 'jobId',
   candidateId: 'candidateId',
+  candidateUserId: 'candidateUserId',
+  candidateEmail: 'candidateEmail',
   applicationId: 'applicationId',
   interviewerUserId: 'interviewerUserId',
   title: 'title',
+  mode: 'mode',
   interviewType: 'interviewType',
   status: 'status',
+  conversationTranscript: 'conversationTranscript',
+  tabSwitchCount: 'tabSwitchCount',
+  maxTabSwitches: 'maxTabSwitches',
+  abandonedReason: 'abandonedReason',
+  abandonedAt: 'abandonedAt',
+  proctoringEvents: 'proctoringEvents',
+  proctoringSummary: 'proctoringSummary',
+  recordingUrl: 'recordingUrl',
+  recordingPublicId: 'recordingPublicId',
+  recordingProvider: 'recordingProvider',
+  recordingMimeType: 'recordingMimeType',
+  recordingSizeBytes: 'recordingSizeBytes',
+  recordingDurationSeconds: 'recordingDurationSeconds',
   scheduledAt: 'scheduledAt',
   completedAt: 'completedAt',
   createdAt: 'createdAt',
@@ -146,6 +162,8 @@ exports.Prisma.InterviewQuestionScalarFieldEnum = {
   questionText: 'questionText',
   expectedKeyPoints: 'expectedKeyPoints',
   rationale: 'rationale',
+  followUpQuestion: 'followUpQuestion',
+  followUpAnswer: 'followUpAnswer',
   createdAt: 'createdAt'
 };
 
@@ -299,12 +317,12 @@ exports.Prisma.SortOrder = {
   desc: 'desc'
 };
 
-exports.Prisma.JsonNullValueInput = {
+exports.Prisma.NullableJsonNullValueInput = {
+  DbNull: Prisma.DbNull,
   JsonNull: Prisma.JsonNull
 };
 
-exports.Prisma.NullableJsonNullValueInput = {
-  DbNull: Prisma.DbNull,
+exports.Prisma.JsonNullValueInput = {
   JsonNull: Prisma.JsonNull
 };
 
@@ -313,15 +331,15 @@ exports.Prisma.QueryMode = {
   insensitive: 'insensitive'
 };
 
-exports.Prisma.NullsOrder = {
-  first: 'first',
-  last: 'last'
-};
-
 exports.Prisma.JsonNullValueFilter = {
   DbNull: Prisma.DbNull,
   JsonNull: Prisma.JsonNull,
   AnyNull: Prisma.AnyNull
+};
+
+exports.Prisma.NullsOrder = {
+  first: 'first',
+  last: 'last'
 };
 exports.InterviewType = exports.$Enums.InterviewType = {
   TECHNICAL: 'TECHNICAL',
@@ -334,11 +352,13 @@ exports.InterviewStatus = exports.$Enums.InterviewStatus = {
   SCHEDULED: 'SCHEDULED',
   IN_PROGRESS: 'IN_PROGRESS',
   COMPLETED: 'COMPLETED',
-  EVALUATED: 'EVALUATED'
+  EVALUATED: 'EVALUATED',
+  ABANDONED: 'ABANDONED'
 };
 
 exports.QuestionCategory = exports.$Enums.QuestionCategory = {
   TECHNICAL: 'TECHNICAL',
+  SCENARIO: 'SCENARIO',
   BEHAVIORAL: 'BEHAVIORAL',
   HR: 'HR'
 };

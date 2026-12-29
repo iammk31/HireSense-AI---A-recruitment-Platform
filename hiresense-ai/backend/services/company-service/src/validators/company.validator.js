@@ -28,6 +28,16 @@ export const inviteMemberSchema = {
   }),
 };
 
+export const createMemberSchema = {
+  body: z.object({
+    firstName: z.string().min(1, 'First name is required').max(80).trim(),
+    lastName: z.string().min(1, 'Last name is required').max(80).trim(),
+    email: z.string().email().toLowerCase().trim(),
+    password: z.string().min(8, 'Password must be at least 8 characters').max(128),
+    role: z.enum(['RECRUITER', 'INTERVIEWER', 'COMPANY_ADMIN']).default('RECRUITER'),
+  }),
+};
+
 export const updateMemberRoleSchema = {
   body: z.object({
     role: z.enum(['COMPANY_ADMIN', 'RECRUITER', 'INTERVIEWER']),

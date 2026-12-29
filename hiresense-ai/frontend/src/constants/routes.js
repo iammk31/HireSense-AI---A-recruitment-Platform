@@ -25,4 +25,6 @@ export const APP_ROUTES = Object.freeze({
   CANDIDATE_APPLICATIONS: '/candidate/applications',
   CANDIDATE_TESTS: '/candidate/tests',
   CANDIDATE_TEST_RUNNER: '/candidate/tests/:assessmentId',
+  CANDIDATE_INTERVIEWS: '/candidate/interviews',
+  CANDIDATE_INTERVIEW_BOT: '/candidate/interviews/:interviewId',
 });

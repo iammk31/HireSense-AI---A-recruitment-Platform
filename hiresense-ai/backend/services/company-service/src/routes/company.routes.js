@@ -5,6 +5,7 @@ import {
   createCompanySchema,
   updateCompanySchema,
   inviteMemberSchema,
+  createMemberSchema,
   updateMemberRoleSchema,
   updateSettingsSchema,
 } from '../validators/company.validator.js';
@@ -16,6 +17,8 @@ router.get('/current', companyController.getCurrent);
 router.patch('/current', validateRequest(updateCompanySchema), companyController.updateCurrent);
 
 router.get('/members', companyController.listMembers);
+router.post('/members', validateRequest(createMemberSchema), companyController.createMember);
+router.get('/internal/members', companyController.listInternalMembers);
 router.patch('/members/:memberId/role', validateRequest(updateMemberRoleSchema), companyController.updateMemberRole);
 router.delete('/members/:memberId', companyController.removeMember);
 

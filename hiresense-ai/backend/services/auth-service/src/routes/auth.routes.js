@@ -9,6 +9,7 @@ import {
   resetPasswordSchema,
   updateProfileSchema,
   assignCompanySchema,
+  createCompanyUserSchema,
 } from '../validators/auth.validator.js';
 
 const router = Router();
@@ -23,6 +24,7 @@ router.get('/me', authController.getMe);
 router.patch('/me', validateRequest(updateProfileSchema), authController.updateMe);
 
 // Internal endpoints for company-service inter-service calls
+router.post('/internal/users', validateRequest(createCompanyUserSchema), authController.createCompanyUser);
 router.patch('/internal/users/:userId/company', validateRequest(assignCompanySchema), authController.assignCompany);
 router.post('/internal/users/batch', authController.batchGetUsers);
 

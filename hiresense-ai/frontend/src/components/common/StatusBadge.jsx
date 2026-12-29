@@ -21,6 +21,7 @@ const STATUS_STYLES = {
   PENDING: 'bg-amber-50 text-amber-700 border-amber-200',
   PROCESSING: 'bg-blue-50 text-blue-700 border-blue-200',
   FAILED: 'bg-rose-50 text-rose-700 border-rose-200',
+  ABANDONED: 'bg-rose-100 text-rose-800 border-rose-300 font-bold',
 };
 
 export function StatusBadge({ status }) {

@@ -416,34 +416,59 @@ export async function syncParsedResumeFromAi(resumeId, payload) {
 }
 
 export async function getInternalStats(companyId) {
-  const [totalCandidates, totalApplications, shortlistedCount, statusCounts, recentCandidates] =
-    await Promise.all([
-      prisma.candidate.count({ where: { companyId, deletedAt: null } }),
-      prisma.application.count({ where: { companyId } }),
-      prisma.application.count({ where: { companyId, status: 'SHORTLISTED' } }),
-      prisma.application.groupBy({
-        by: ['status'],
-        where: { companyId },
-        _count: { status: true },
-      }),
-      prisma.candidate.findMany({
-        where: { companyId, deletedAt: null },
-        orderBy: { createdAt: 'desc' },
-        take: 5,
-        include: { applications: { take: 1, orderBy: { updatedAt: 'desc' } } },
-      }),
-    ]);
+  const [
+    totalCandidates,
+    totalApplications,
+    shortlistedCount,
+    statusCounts,
+    recentCandidates,
+    resumesProcessed,
+    resumesPending,
+    resumesFailed,
+  ] = await Promise.all([
+    prisma.candidate.count({ where: { companyId, deletedAt: null } }),
+    prisma.application.count({ where: { companyId } }),
+    prisma.application.count({ where: { companyId, status: 'SHORTLISTED' } }),
+    prisma.application.groupBy({
+      by: ['status'],
+      where: { companyId },
+      _count: { status: true },
+    }),
+    prisma.candidate.findMany({
+      where: { companyId, deletedAt: null },
+      orderBy: { createdAt: 'desc' },
+      take: 10,
+      include: {
+        applications: {
+          take: 1,
+          orderBy: { updatedAt: 'desc' },
+          include: { resume: { select: { parsingStatus: true, originalFileName: true } } },
+        },
+        resumes: {
+          take: 1,
+          orderBy: { createdAt: 'desc' },
+          select: { parsingStatus: true, originalFileName: true },
+        },
+      },
+    }),
+    prisma.resume.count({ where: { companyId, parsingStatus: 'COMPLETED' } }),
+    prisma.resume.count({ where: { companyId, parsingStatus: { in: ['PENDING', 'PROCESSING'] } } }),
+    prisma.resume.count({ where: { companyId, parsingStatus: 'FAILED' } }),
+  ]);
 
   const recentActivities = await prisma.candidateActivity.findMany({
     where: { companyId },
     orderBy: { createdAt: 'desc' },
-    take: 8,
+    take: 10,
   });
 
   return {
     totalCandidates,
     totalApplications,
     shortlistedCount,
+    resumesProcessed,
+    resumesPending,
+    resumesFailed,
     pipelineBreakdown: statusCounts.map((s) => ({ status: s.status, count: s._count.status })),
     recentCandidates,
     recentActivities,

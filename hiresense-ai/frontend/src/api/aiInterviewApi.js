@@ -40,6 +40,36 @@ export const aiInterviewApi = {
   submitPortalAssessment: (id, payload) =>
     axiosClient.post(API_CONFIG.AI_INTERVIEW.PORTAL_ASSESSMENT_SUBMIT(id), payload).then((r) => r.data),
 
+  // Candidate Portal AI Bot Interviews
+  listPortalInterviews: () =>
+    axiosClient.get(API_CONFIG.AI_INTERVIEW.PORTAL_INTERVIEWS).then((r) => r.data),
+  getPortalInterviewById: (id) =>
+    axiosClient.get(API_CONFIG.AI_INTERVIEW.PORTAL_INTERVIEW_DETAIL(id)).then((r) => r.data),
+  startPortalInterview: (id) =>
+    axiosClient.post(API_CONFIG.AI_INTERVIEW.PORTAL_INTERVIEW_START(id)).then((r) => r.data),
+  submitPortalBotTurn: (id, payload) =>
+    axiosClient.post(API_CONFIG.AI_INTERVIEW.PORTAL_INTERVIEW_TURN(id), payload).then((r) => r.data),
+  completePortalInterview: (id) =>
+    axiosClient.post(API_CONFIG.AI_INTERVIEW.PORTAL_INTERVIEW_COMPLETE(id)).then((r) => r.data),
+  recordPortalProctoringEvent: (id, payload) =>
+    axiosClient.post(API_CONFIG.AI_INTERVIEW.PORTAL_INTERVIEW_PROCTORING(id), payload).then((r) => r.data),
+  abandonPortalInterview: (id, payload) =>
+    axiosClient.post(API_CONFIG.AI_INTERVIEW.PORTAL_INTERVIEW_ABANDON(id), payload).then((r) => r.data),
+  uploadPortalInterviewRecording: (id, blob, { durationSeconds, proctoringEvents } = {}) => {
+    const formData = new FormData();
+    formData.append('recording', blob, `ai-interview-${id}-${Date.now()}.webm`);
+    if (durationSeconds !== undefined) formData.append('durationSeconds', String(Math.round(durationSeconds)));
+    if (proctoringEvents) formData.append('proctoringEvents', JSON.stringify(proctoringEvents));
+    return axiosClient
+      .post(API_CONFIG.AI_INTERVIEW.PORTAL_INTERVIEW_RECORDING(id), formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+        timeout: 120000,
+      })
+      .then((r) => r.data);
+  },
+  getInterviewRecordingStreamUrl: (interviewId, accessToken) =>
+    `${API_CONFIG.BASE_URL}${API_CONFIG.AI_INTERVIEW.INTERVIEW_RECORDING_STREAM(interviewId)}?token=${encodeURIComponent(accessToken || '')}`,
+
   // Video Interview Rooms & Recordings
   listVideoRooms: () =>
     axiosClient.get(API_CONFIG.AI_INTERVIEW.VIDEO_ROOMS).then((r) => r.data),

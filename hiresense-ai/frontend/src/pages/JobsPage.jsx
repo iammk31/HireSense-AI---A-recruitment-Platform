@@ -18,13 +18,16 @@ import {
 } from 'lucide-react';
 import { jobApi } from '../api/jobApi.js';
 import { APP_ROUTES } from '../constants/routes.js';
-import { JOB_STATUSES } from '../constants/roles.js';
+import { JOB_STATUSES, isAdminRole } from '../constants/roles.js';
+import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { LoadingSkeleton } from '../components/common/LoadingSkeleton.jsx';
 import { EmptyState } from '../components/common/EmptyState.jsx';
 import { StatusBadge } from '../components/common/StatusBadge.jsx';
 
 export function JobsPage() {
+  const { user } = useAuth();
+  const readOnlyAdmin = isAdminRole(user?.role);
   const { showToast } = useToast();
   const queryClient = useQueryClient();
   const [search, setSearch] = useState('');
@@ -95,13 +98,19 @@ export function JobsPage() {
               <p className="text-lg font-extrabold leading-none">{totalApplicants}</p>
               <p className="text-[11px] text-indigo-200 mt-1">Applicants</p>
             </div>
-            <Link
-              to={APP_ROUTES.CREATE_JOB}
-              className="inline-flex items-center gap-2 rounded-2xl bg-indigo-500 hover:bg-indigo-400 px-5 py-3 text-sm font-bold text-white shadow-md shadow-indigo-950/40 transition"
-            >
-              <Plus className="h-4 w-4" />
-              Create Job
-            </Link>
+            {!readOnlyAdmin ? (
+              <Link
+                to={APP_ROUTES.CREATE_JOB}
+                className="inline-flex items-center gap-2 rounded-2xl bg-indigo-500 hover:bg-indigo-400 px-5 py-3 text-sm font-bold text-white shadow-md shadow-indigo-950/40 transition"
+              >
+                <Plus className="h-4 w-4" />
+                Create Job
+              </Link>
+            ) : (
+              <span className="rounded-2xl bg-white/10 border border-white/20 px-4 py-2.5 text-xs font-semibold text-indigo-100">
+                Admin Read-Only Oversight
+              </span>
+            )}
           </div>
         </div>
 
@@ -173,14 +182,20 @@ export function JobsPage() {
         <EmptyState
           icon={Briefcase}
           title="No jobs found"
-          description="Create your first job opening with optional AI description generation."
+          description={
+            readOnlyAdmin
+              ? 'Your HR recruiters have not created any job openings yet.'
+              : 'Create your first job opening with optional AI description generation.'
+          }
           action={
-            <Link
-              to={APP_ROUTES.CREATE_JOB}
-              className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
-            >
-              <Plus className="h-4 w-4" /> Create Job
-            </Link>
+            !readOnlyAdmin && (
+              <Link
+                to={APP_ROUTES.CREATE_JOB}
+                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+              >
+                <Plus className="h-4 w-4" /> Create Job
+              </Link>
+            )
           }
         />
       ) : viewMode === 'cards' ? (
@@ -207,18 +222,20 @@ export function JobsPage() {
 
                     <div className="flex items-center gap-1.5 shrink-0">
                       <StatusBadge status={job.status} />
-                      <select
-                        aria-label={`Change status for ${job.title}`}
-                        value={job.status}
-                        onChange={(e) => statusMutation.mutate({ jobId: job.id, status: e.target.value })}
-                        className="rounded-lg border border-slate-200 bg-slate-50 px-1.5 py-1 text-[11px] font-medium text-slate-700"
-                      >
-                        {Object.values(JOB_STATUSES).map((s) => (
-                          <option key={s} value={s}>
-                            {s.replace(/_/g, ' ')}
-                          </option>
-                        ))}
-                      </select>
+                      {!readOnlyAdmin && (
+                        <select
+                          aria-label={`Change status for ${job.title}`}
+                          value={job.status}
+                          onChange={(e) => statusMutation.mutate({ jobId: job.id, status: e.target.value })}
+                          className="rounded-lg border border-slate-200 bg-slate-50 px-1.5 py-1 text-[11px] font-medium text-slate-700"
+                        >
+                          {Object.values(JOB_STATUSES).map((s) => (
+                            <option key={s} value={s}>
+                              {s.replace(/_/g, ' ')}
+                            </option>
+                          ))}
+                        </select>
+                      )}
                     </div>
                   </div>
 
@@ -266,35 +283,37 @@ export function JobsPage() {
                     <Users className="h-3.5 w-3.5 text-indigo-600" /> {job.applicantsCount || 0} applicants
                   </span>
 
-                  <div className="flex items-center gap-1.5">
-                    <Link
-                      to={`${APP_ROUTES.RESUME_SCREENING}?jobId=${job.id}`}
-                      className="inline-flex items-center gap-1 rounded-xl bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-100"
-                    >
-                      <Sparkles className="h-3.5 w-3.5" /> Screen
-                    </Link>
-                    <Link
-                      to={`${APP_ROUTES.ASSESSMENTS}?jobId=${job.id}`}
-                      className="inline-flex items-center gap-1 rounded-xl bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
-                    >
-                      <ClipboardCheck className="h-3.5 w-3.5" /> Test
-                    </Link>
-                    <Link
-                      to={`/jobs/${job.id}/edit`}
-                      className="p-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100"
-                      title="Edit Job"
-                    >
-                      <Pencil className="h-3.5 w-3.5" />
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => deleteMutation.mutate(job.id)}
-                      className="p-2 rounded-xl border border-slate-200 text-rose-600 hover:bg-rose-50"
-                      title="Delete Job"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
+                  {!readOnlyAdmin && (
+                    <div className="flex items-center gap-1.5">
+                      <Link
+                        to={`${APP_ROUTES.RESUME_SCREENING}?jobId=${job.id}`}
+                        className="inline-flex items-center gap-1 rounded-xl bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-100"
+                      >
+                        <Sparkles className="h-3.5 w-3.5" /> Screen
+                      </Link>
+                      <Link
+                        to={`${APP_ROUTES.ASSESSMENTS}?jobId=${job.id}`}
+                        className="inline-flex items-center gap-1 rounded-xl bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
+                      >
+                        <ClipboardCheck className="h-3.5 w-3.5" /> Test
+                      </Link>
+                      <Link
+                        to={`/jobs/${job.id}/edit`}
+                        className="p-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100"
+                        title="Edit Job"
+                      >
+                        <Pencil className="h-3.5 w-3.5" />
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => deleteMutation.mutate(job.id)}
+                        className="p-2 rounded-xl border border-slate-200 text-rose-600 hover:bg-rose-50"
+                        title="Delete Job"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  )}
                 </div>
               </div>
             );
@@ -328,50 +347,56 @@ export function JobsPage() {
                   <td className="px-5 py-4">
                     <div className="flex items-center gap-2">
                       <StatusBadge status={job.status} />
-                      <select
-                        aria-label={`Change status for ${job.title}`}
-                        value={job.status}
-                        onChange={(e) => statusMutation.mutate({ jobId: job.id, status: e.target.value })}
-                        className="rounded border border-slate-200 bg-white px-1.5 py-0.5 text-xs text-slate-600"
-                      >
-                        {Object.values(JOB_STATUSES).map((s) => (
-                          <option key={s} value={s}>
-                            {s.replace(/_/g, ' ')}
-                          </option>
-                        ))}
-                      </select>
+                      {!readOnlyAdmin && (
+                        <select
+                          aria-label={`Change status for ${job.title}`}
+                          value={job.status}
+                          onChange={(e) => statusMutation.mutate({ jobId: job.id, status: e.target.value })}
+                          className="rounded border border-slate-200 bg-white px-1.5 py-0.5 text-xs text-slate-600"
+                        >
+                          {Object.values(JOB_STATUSES).map((s) => (
+                            <option key={s} value={s}>
+                              {s.replace(/_/g, ' ')}
+                            </option>
+                          ))}
+                        </select>
+                      )}
                     </div>
                   </td>
                   <td className="px-5 py-4 text-right">
-                    <div className="inline-flex items-center gap-2">
-                      <Link
-                        to={`${APP_ROUTES.RESUME_SCREENING}?jobId=${job.id}`}
-                        className="inline-flex items-center gap-1 rounded-lg bg-indigo-50 px-2.5 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-100"
-                      >
-                        <Sparkles className="h-3.5 w-3.5" /> Screen
-                      </Link>
-                      <Link
-                        to={`${APP_ROUTES.ASSESSMENTS}?jobId=${job.id}`}
-                        className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-medium text-emerald-700 hover:bg-emerald-100"
-                      >
-                        <ClipboardCheck className="h-3.5 w-3.5" /> Test
-                      </Link>
-                      <Link
-                        to={`/jobs/${job.id}/edit`}
-                        className="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100"
-                        title="Edit Job"
-                      >
-                        <Pencil className="h-4 w-4" />
-                      </Link>
-                      <button
-                        type="button"
-                        onClick={() => deleteMutation.mutate(job.id)}
-                        className="p-1.5 rounded-lg border border-slate-200 text-rose-600 hover:bg-rose-50"
-                        title="Delete Job"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
-                    </div>
+                    {readOnlyAdmin ? (
+                      <span className="text-xs text-slate-400">Read-only</span>
+                    ) : (
+                      <div className="inline-flex items-center gap-2">
+                        <Link
+                          to={`${APP_ROUTES.RESUME_SCREENING}?jobId=${job.id}`}
+                          className="inline-flex items-center gap-1 rounded-lg bg-indigo-50 px-2.5 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-100"
+                        >
+                          <Sparkles className="h-3.5 w-3.5" /> Screen
+                        </Link>
+                        <Link
+                          to={`${APP_ROUTES.ASSESSMENTS}?jobId=${job.id}`}
+                          className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-medium text-emerald-700 hover:bg-emerald-100"
+                        >
+                          <ClipboardCheck className="h-3.5 w-3.5" /> Test
+                        </Link>
+                        <Link
+                          to={`/jobs/${job.id}/edit`}
+                          className="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100"
+                          title="Edit Job"
+                        >
+                          <Pencil className="h-4 w-4" />
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => deleteMutation.mutate(job.id)}
+                          className="p-1.5 rounded-lg border border-slate-200 text-rose-600 hover:bg-rose-50"
+                          title="Delete Job"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      </div>
+                    )}
                   </td>
                 </tr>
               ))}

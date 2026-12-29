@@ -112,6 +112,15 @@ export const API_CONFIG = Object.freeze({
     PORTAL_ASSESSMENT_DETAIL: (id) => `${SERVICE_PREFIXES.AI_INTERVIEW}/portal/assessments/${id}`,
     PORTAL_ASSESSMENT_START: (id) => `${SERVICE_PREFIXES.AI_INTERVIEW}/portal/assessments/${id}/start`,
     PORTAL_ASSESSMENT_SUBMIT: (id) => `${SERVICE_PREFIXES.AI_INTERVIEW}/portal/assessments/${id}/submit`,
+    PORTAL_INTERVIEWS: `${SERVICE_PREFIXES.AI_INTERVIEW}/portal/interviews`,
+    PORTAL_INTERVIEW_DETAIL: (id) => `${SERVICE_PREFIXES.AI_INTERVIEW}/portal/interviews/${id}`,
+    PORTAL_INTERVIEW_START: (id) => `${SERVICE_PREFIXES.AI_INTERVIEW}/portal/interviews/${id}/start`,
+    PORTAL_INTERVIEW_TURN: (id) => `${SERVICE_PREFIXES.AI_INTERVIEW}/portal/interviews/${id}/turn`,
+    PORTAL_INTERVIEW_COMPLETE: (id) => `${SERVICE_PREFIXES.AI_INTERVIEW}/portal/interviews/${id}/complete`,
+    PORTAL_INTERVIEW_PROCTORING: (id) => `${SERVICE_PREFIXES.AI_INTERVIEW}/portal/interviews/${id}/proctoring-event`,
+    PORTAL_INTERVIEW_ABANDON: (id) => `${SERVICE_PREFIXES.AI_INTERVIEW}/portal/interviews/${id}/abandon`,
+    PORTAL_INTERVIEW_RECORDING: (id) => `${SERVICE_PREFIXES.AI_INTERVIEW}/portal/interviews/${id}/recording`,
+    INTERVIEW_RECORDING_STREAM: (id) => `${SERVICE_PREFIXES.AI_INTERVIEW}/${id}/recording/stream`,
     VIDEO_ROOMS: `${SERVICE_PREFIXES.AI_INTERVIEW}/video-rooms`,
     VIDEO_ROOM_DETAIL: (roomId) => `${SERVICE_PREFIXES.AI_INTERVIEW}/video-rooms/${roomId}`,
     VIDEO_ROOM_EMAILS: (roomId) => `${SERVICE_PREFIXES.AI_INTERVIEW}/video-rooms/${roomId}/emails`,
@@ -130,6 +139,7 @@ export const API_CONFIG = Object.freeze({
     JOBS_PERFORMANCE: `${SERVICE_PREFIXES.ANALYTICS}/jobs-performance`,
     INTERVIEWS: `${SERVICE_PREFIXES.ANALYTICS}/interviews`,
     AI_PROCESSING: `${SERVICE_PREFIXES.ANALYTICS}/ai-processing`,
+    ADMIN_SUMMARY: `${SERVICE_PREFIXES.ANALYTICS}/admin-summary`,
   },
 
   NOTIFICATIONS: {

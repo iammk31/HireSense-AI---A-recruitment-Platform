@@ -51,3 +51,14 @@ export const assignCompanySchema = {
     role: z.enum(['SUPER_ADMIN', 'COMPANY_ADMIN', 'RECRUITER', 'INTERVIEWER', 'CANDIDATE']).optional(),
   }),
 };
+
+export const createCompanyUserSchema = {
+  body: z.object({
+    email: z.string().email().toLowerCase().trim(),
+    password: z.string().min(8, 'Password must be at least 8 characters').max(128),
+    firstName: z.string().min(1).max(80).trim(),
+    lastName: z.string().min(1).max(80).trim(),
+    companyId: z.string().uuid(),
+    role: z.enum(['COMPANY_ADMIN', 'RECRUITER', 'INTERVIEWER']).default('RECRUITER'),
+  }),
+};

@@ -241,27 +241,51 @@ export async function incrementApplicantsCount(jobId, delta = 1) {
 }
 
 export async function getJobStatsForCompany(companyId) {
-  const [totalJobs, publishedJobs, draftJobs, closedJobs, recentJobs] = await Promise.all([
-    prisma.job.count({ where: { companyId } }),
-    prisma.job.count({ where: { companyId, status: 'PUBLISHED' } }),
-    prisma.job.count({ where: { companyId, status: 'DRAFT' } }),
-    prisma.job.count({ where: { companyId, status: 'CLOSED' } }),
-    prisma.job.findMany({
-      where: { companyId },
-      orderBy: { createdAt: 'desc' },
-      take: 5,
-      select: {
-        id: true,
-        title: true,
-        department: true,
-        status: true,
-        applicantsCount: true,
-        location: true,
-        createdAt: true,
-      },
-    }),
-  ]);
-  return { totalJobs, publishedJobs, draftJobs, closedJobs, recentJobs };
+  const [totalJobs, publishedJobs, draftJobs, closedJobs, recentJobs, byCreatorRaw, pubByCreatorRaw] =
+    await Promise.all([
+      prisma.job.count({ where: { companyId } }),
+      prisma.job.count({ where: { companyId, status: 'PUBLISHED' } }),
+      prisma.job.count({ where: { companyId, status: 'DRAFT' } }),
+      prisma.job.count({ where: { companyId, status: 'CLOSED' } }),
+      prisma.job.findMany({
+        where: { companyId },
+        orderBy: { createdAt: 'desc' },
+        take: 10,
+        select: {
+          id: true,
+          createdByUserId: true,
+          title: true,
+          department: true,
+          status: true,
+          workMode: true,
+          employmentType: true,
+          applicantsCount: true,
+          location: true,
+          createdAt: true,
+        },
+      }),
+      prisma.job.groupBy({
+        by: ['createdByUserId'],
+        where: { companyId },
+        _count: { id: true },
+        _sum: { applicantsCount: true },
+      }),
+      prisma.job.groupBy({
+        by: ['createdByUserId'],
+        where: { companyId, status: 'PUBLISHED' },
+        _count: { id: true },
+      }),
+    ]);
+
+  const pubMap = new Map(pubByCreatorRaw.map((r) => [r.createdByUserId, r._count.id]));
+  const byCreator = byCreatorRaw.map((r) => ({
+    userId: r.createdByUserId,
+    jobsCreated: r._count.id,
+    publishedJobs: pubMap.get(r.createdByUserId) || 0,
+    totalApplicants: r._sum.applicantsCount || 0,
+  }));
+
+  return { totalJobs, publishedJobs, draftJobs, closedJobs, recentJobs, byCreator };
 }
 
 async function fetchCompaniesMap(companyIds, correlationId) {

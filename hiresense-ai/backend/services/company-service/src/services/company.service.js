@@ -143,6 +143,39 @@ export async function listMembers(companyId, correlationId) {
   }));
 }
 
+export async function createMemberDirectly(companyId, input, correlationId) {
+  if (!companyId) throw new ApiError(400, 'Company context required', 'NO_COMPANY');
+
+  const user = await callAuthService(
+    '/internal/users',
+    'POST',
+    {
+      email: input.email,
+      password: input.password,
+      firstName: input.firstName,
+      lastName: input.lastName,
+      companyId,
+      role: input.role || 'RECRUITER',
+    },
+    correlationId
+  );
+
+  const member = await prisma.companyMember.create({
+    data: {
+      companyId,
+      userId: user.id,
+      role: input.role || 'RECRUITER',
+      status: 'ACTIVE',
+      permissions:
+        input.role === 'COMPANY_ADMIN'
+          ? { canManageTeam: true, canManageBilling: true, canManageJobs: true }
+          : { canManageTeam: false, canManageJobs: true },
+    },
+  });
+
+  return { ...member, user };
+}
+
 export async function updateMemberRole(companyId, memberId, { role, permissions }) {
   const member = await prisma.companyMember.findFirst({ where: { id: memberId, companyId } });
   if (!member) throw new ApiError(404, 'Company member not found', 'MEMBER_NOT_FOUND');

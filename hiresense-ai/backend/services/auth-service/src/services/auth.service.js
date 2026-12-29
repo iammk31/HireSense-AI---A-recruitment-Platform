@@ -278,3 +278,25 @@ export async function findUsersByIds(userIds) {
   });
   return users.map(sanitizeUser);
 }
+
+export async function createCompanyUser(input) {
+  const existing = await prisma.user.findUnique({ where: { email: input.email } });
+  if (existing) {
+    throw new ApiError(409, 'An account with this email already exists', 'EMAIL_EXISTS');
+  }
+
+  const passwordHash = await bcrypt.hash(input.password, env.BCRYPT_SALT_ROUNDS);
+  const user = await prisma.user.create({
+    data: {
+      email: input.email,
+      passwordHash,
+      firstName: input.firstName,
+      lastName: input.lastName,
+      role: input.role || 'RECRUITER',
+      companyId: input.companyId,
+      isActive: true,
+      isEmailVerified: true,
+    },
+  });
+  return sanitizeUser(user);
+}

@@ -5,6 +5,8 @@ import { ArrowLeft, Send, FileDown, Sparkles, ClipboardCheck } from 'lucide-reac
 import { candidateApi } from '../api/candidateApi.js';
 import { aiResumeApi } from '../api/aiResumeApi.js';
 import { APP_ROUTES } from '../constants/routes.js';
+import { isAdminRole } from '../constants/roles.js';
+import { useAuth } from '../context/AuthContext.jsx';
 import { LoadingSkeleton } from '../components/common/LoadingSkeleton.jsx';
 import { StatusBadge } from '../components/common/StatusBadge.jsx';
 
@@ -15,6 +17,8 @@ const SUGGESTED_QUESTIONS = [
 ];
 
 export function CandidateDetailPage() {
+  const { user } = useAuth();
+  const readOnlyAdmin = isAdminRole(user?.role);
   const { candidateId } = useParams();
   const navigate = useNavigate();
   const [question, setQuestion] = useState('');
@@ -146,12 +150,14 @@ export function CandidateDetailPage() {
                       <span className="text-xs font-semibold text-indigo-600">{Math.round(app.aiMatchScore)}% match</span>
                     )}
                     <StatusBadge status={app.status} />
-                    <Link
-                      to={`${APP_ROUTES.ASSESSMENTS}?jobId=${app.jobId}&candidateId=${candidate.id}`}
-                      className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
-                    >
-                      <ClipboardCheck className="h-3.5 w-3.5" /> Assign AI Test
-                    </Link>
+                    {!readOnlyAdmin && (
+                      <Link
+                        to={`${APP_ROUTES.ASSESSMENTS}?jobId=${app.jobId}&candidateId=${candidate.id}`}
+                        className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
+                      >
+                        <ClipboardCheck className="h-3.5 w-3.5" /> Assign AI Test
+                      </Link>
+                    )}
                   </div>
                 </div>
               ))}

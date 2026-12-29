@@ -177,6 +177,7 @@ services:
       dockerfile: ai/services/ai-interview-service/Dockerfile
     container_name: hiresense-ai-interview-service
     env_file:
+      - ./backend/.env
       - ./ai/.env
     environment:
       <<: *backend-service-urls

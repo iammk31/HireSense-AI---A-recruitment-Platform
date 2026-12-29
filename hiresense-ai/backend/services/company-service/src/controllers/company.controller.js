@@ -21,6 +21,21 @@ export const listMembers = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, members);
 });
 
+export const createMember = asyncHandler(async (req, res) => {
+  const member = await companyService.createMemberDirectly(
+    req.authContext.companyId,
+    req.body,
+    req.correlationId
+  );
+  return ApiResponse.created(res, member, 'HR member created successfully');
+});
+
+export const listInternalMembers = asyncHandler(async (req, res) => {
+  const companyId = req.query.companyId || req.authContext.companyId;
+  const members = await companyService.listMembers(companyId, req.correlationId);
+  return ApiResponse.success(res, members);
+});
+
 export const updateMemberRole = asyncHandler(async (req, res) => {
   const member = await companyService.updateMemberRole(
     req.authContext.companyId,
