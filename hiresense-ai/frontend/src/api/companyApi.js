@@ -16,4 +16,7 @@ export const companyApi = {
   acceptInvitation: (token) => axiosClient.post(API_CONFIG.COMPANY.ACCEPT_INVITATION(token)).then((r) => r.data),
   getSettings: () => axiosClient.get(API_CONFIG.COMPANY.SETTINGS).then((r) => r.data),
   updateSettings: (payload) => axiosClient.patch(API_CONFIG.COMPANY.SETTINGS, payload).then((r) => r.data),
+  getSidebarConfig: () => axiosClient.get(API_CONFIG.COMPANY.SIDEBAR_CONFIG).then((r) => r.data),
+  updateSidebarConfig: (payload) =>
+    axiosClient.patch(API_CONFIG.COMPANY.SIDEBAR_CONFIG, payload).then((r) => r.data),
 };

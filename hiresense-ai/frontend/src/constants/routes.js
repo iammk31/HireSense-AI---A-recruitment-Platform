@@ -18,6 +18,7 @@ export const APP_ROUTES = Object.freeze({
   ASSESSMENTS: '/assessments',
   ANALYTICS: '/analytics',
   TEAM: '/team',
+  MASTER: '/master',
   SETTINGS: '/settings',
   CANDIDATE_JOBS: '/candidate/jobs',
   CANDIDATE_RESUME: '/candidate/resume',

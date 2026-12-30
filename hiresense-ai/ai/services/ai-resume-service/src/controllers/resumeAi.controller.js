@@ -37,6 +37,15 @@ export const askCandidateRag = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, data);
 });
 
+export const getCandidateRagContextInternal = asyncHandler(async (req, res) => {
+  const data = await resumeAiService.getCandidateRagContext(
+    req.authContext.companyId,
+    req.params.candidateId,
+    req.body
+  );
+  return ApiResponse.success(res, data);
+});
+
 export const generateJdInternal = asyncHandler(async (req, res) => {
   const data = await resumeAiService.generateJobDescription(req.body);
   return ApiResponse.success(res, data);

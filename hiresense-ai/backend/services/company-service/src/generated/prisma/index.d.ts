@@ -4686,6 +4686,7 @@ export namespace Prisma {
     emailNotificationsEnabled: number
     inAppNotificationsEnabled: number
     dataRetentionDays: number
+    sidebarConfig: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -4734,6 +4735,7 @@ export namespace Prisma {
     emailNotificationsEnabled?: true
     inAppNotificationsEnabled?: true
     dataRetentionDays?: true
+    sidebarConfig?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -4833,6 +4835,7 @@ export namespace Prisma {
     emailNotificationsEnabled: boolean
     inAppNotificationsEnabled: boolean
     dataRetentionDays: number
+    sidebarConfig: JsonValue | null
     createdAt: Date
     updatedAt: Date
     _count: CompanySettingsCountAggregateOutputType | null
@@ -4864,6 +4867,7 @@ export namespace Prisma {
     emailNotificationsEnabled?: boolean
     inAppNotificationsEnabled?: boolean
     dataRetentionDays?: boolean
+    sidebarConfig?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     company?: boolean | CompanyDefaultArgs<ExtArgs>
@@ -4877,6 +4881,7 @@ export namespace Prisma {
     emailNotificationsEnabled?: boolean
     inAppNotificationsEnabled?: boolean
     dataRetentionDays?: boolean
+    sidebarConfig?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     company?: boolean | CompanyDefaultArgs<ExtArgs>
@@ -4890,6 +4895,7 @@ export namespace Prisma {
     emailNotificationsEnabled?: boolean
     inAppNotificationsEnabled?: boolean
     dataRetentionDays?: boolean
+    sidebarConfig?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     company?: boolean | CompanyDefaultArgs<ExtArgs>
@@ -4903,11 +4909,12 @@ export namespace Prisma {
     emailNotificationsEnabled?: boolean
     inAppNotificationsEnabled?: boolean
     dataRetentionDays?: boolean
+    sidebarConfig?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type CompanySettingsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyId" | "aiAutoScreenEnabled" | "minShortlistScoreHint" | "emailNotificationsEnabled" | "inAppNotificationsEnabled" | "dataRetentionDays" | "createdAt" | "updatedAt", ExtArgs["result"]["companySettings"]>
+  export type CompanySettingsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyId" | "aiAutoScreenEnabled" | "minShortlistScoreHint" | "emailNotificationsEnabled" | "inAppNotificationsEnabled" | "dataRetentionDays" | "sidebarConfig" | "createdAt" | "updatedAt", ExtArgs["result"]["companySettings"]>
   export type CompanySettingsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     company?: boolean | CompanyDefaultArgs<ExtArgs>
   }
@@ -4931,6 +4938,7 @@ export namespace Prisma {
       emailNotificationsEnabled: boolean
       inAppNotificationsEnabled: boolean
       dataRetentionDays: number
+      sidebarConfig: Prisma.JsonValue | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["companySettings"]>
@@ -5364,6 +5372,7 @@ export namespace Prisma {
     readonly emailNotificationsEnabled: FieldRef<"CompanySettings", 'Boolean'>
     readonly inAppNotificationsEnabled: FieldRef<"CompanySettings", 'Boolean'>
     readonly dataRetentionDays: FieldRef<"CompanySettings", 'Int'>
+    readonly sidebarConfig: FieldRef<"CompanySettings", 'Json'>
     readonly createdAt: FieldRef<"CompanySettings", 'DateTime'>
     readonly updatedAt: FieldRef<"CompanySettings", 'DateTime'>
   }
@@ -5850,6 +5859,7 @@ export namespace Prisma {
     emailNotificationsEnabled: 'emailNotificationsEnabled',
     inAppNotificationsEnabled: 'inAppNotificationsEnabled',
     dataRetentionDays: 'dataRetentionDays',
+    sidebarConfig: 'sidebarConfig',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -6269,6 +6279,7 @@ export namespace Prisma {
     emailNotificationsEnabled?: BoolFilter<"CompanySettings"> | boolean
     inAppNotificationsEnabled?: BoolFilter<"CompanySettings"> | boolean
     dataRetentionDays?: IntFilter<"CompanySettings"> | number
+    sidebarConfig?: JsonNullableFilter<"CompanySettings">
     createdAt?: DateTimeFilter<"CompanySettings"> | Date | string
     updatedAt?: DateTimeFilter<"CompanySettings"> | Date | string
     company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
@@ -6282,6 +6293,7 @@ export namespace Prisma {
     emailNotificationsEnabled?: SortOrder
     inAppNotificationsEnabled?: SortOrder
     dataRetentionDays?: SortOrder
+    sidebarConfig?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     company?: CompanyOrderByWithRelationInput
@@ -6298,6 +6310,7 @@ export namespace Prisma {
     emailNotificationsEnabled?: BoolFilter<"CompanySettings"> | boolean
     inAppNotificationsEnabled?: BoolFilter<"CompanySettings"> | boolean
     dataRetentionDays?: IntFilter<"CompanySettings"> | number
+    sidebarConfig?: JsonNullableFilter<"CompanySettings">
     createdAt?: DateTimeFilter<"CompanySettings"> | Date | string
     updatedAt?: DateTimeFilter<"CompanySettings"> | Date | string
     company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
@@ -6311,6 +6324,7 @@ export namespace Prisma {
     emailNotificationsEnabled?: SortOrder
     inAppNotificationsEnabled?: SortOrder
     dataRetentionDays?: SortOrder
+    sidebarConfig?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: CompanySettingsCountOrderByAggregateInput
@@ -6331,6 +6345,7 @@ export namespace Prisma {
     emailNotificationsEnabled?: BoolWithAggregatesFilter<"CompanySettings"> | boolean
     inAppNotificationsEnabled?: BoolWithAggregatesFilter<"CompanySettings"> | boolean
     dataRetentionDays?: IntWithAggregatesFilter<"CompanySettings"> | number
+    sidebarConfig?: JsonNullableWithAggregatesFilter<"CompanySettings">
     createdAt?: DateTimeWithAggregatesFilter<"CompanySettings"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"CompanySettings"> | Date | string
   }
@@ -6625,6 +6640,7 @@ export namespace Prisma {
     emailNotificationsEnabled?: boolean
     inAppNotificationsEnabled?: boolean
     dataRetentionDays?: number
+    sidebarConfig?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     company: CompanyCreateNestedOneWithoutSettingsInput
@@ -6638,6 +6654,7 @@ export namespace Prisma {
     emailNotificationsEnabled?: boolean
     inAppNotificationsEnabled?: boolean
     dataRetentionDays?: number
+    sidebarConfig?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -6649,6 +6666,7 @@ export namespace Prisma {
     emailNotificationsEnabled?: BoolFieldUpdateOperationsInput | boolean
     inAppNotificationsEnabled?: BoolFieldUpdateOperationsInput | boolean
     dataRetentionDays?: IntFieldUpdateOperationsInput | number
+    sidebarConfig?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneRequiredWithoutSettingsNestedInput
@@ -6662,6 +6680,7 @@ export namespace Prisma {
     emailNotificationsEnabled?: BoolFieldUpdateOperationsInput | boolean
     inAppNotificationsEnabled?: BoolFieldUpdateOperationsInput | boolean
     dataRetentionDays?: IntFieldUpdateOperationsInput | number
+    sidebarConfig?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -6674,6 +6693,7 @@ export namespace Prisma {
     emailNotificationsEnabled?: boolean
     inAppNotificationsEnabled?: boolean
     dataRetentionDays?: number
+    sidebarConfig?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -6685,6 +6705,7 @@ export namespace Prisma {
     emailNotificationsEnabled?: BoolFieldUpdateOperationsInput | boolean
     inAppNotificationsEnabled?: BoolFieldUpdateOperationsInput | boolean
     dataRetentionDays?: IntFieldUpdateOperationsInput | number
+    sidebarConfig?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -6697,6 +6718,7 @@ export namespace Prisma {
     emailNotificationsEnabled?: BoolFieldUpdateOperationsInput | boolean
     inAppNotificationsEnabled?: BoolFieldUpdateOperationsInput | boolean
     dataRetentionDays?: IntFieldUpdateOperationsInput | number
+    sidebarConfig?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -7081,6 +7103,7 @@ export namespace Prisma {
     emailNotificationsEnabled?: SortOrder
     inAppNotificationsEnabled?: SortOrder
     dataRetentionDays?: SortOrder
+    sidebarConfig?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -7637,6 +7660,7 @@ export namespace Prisma {
     emailNotificationsEnabled?: boolean
     inAppNotificationsEnabled?: boolean
     dataRetentionDays?: number
+    sidebarConfig?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -7648,6 +7672,7 @@ export namespace Prisma {
     emailNotificationsEnabled?: boolean
     inAppNotificationsEnabled?: boolean
     dataRetentionDays?: number
+    sidebarConfig?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -7738,6 +7763,7 @@ export namespace Prisma {
     emailNotificationsEnabled?: BoolFieldUpdateOperationsInput | boolean
     inAppNotificationsEnabled?: BoolFieldUpdateOperationsInput | boolean
     dataRetentionDays?: IntFieldUpdateOperationsInput | number
+    sidebarConfig?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -7749,6 +7775,7 @@ export namespace Prisma {
     emailNotificationsEnabled?: BoolFieldUpdateOperationsInput | boolean
     inAppNotificationsEnabled?: BoolFieldUpdateOperationsInput | boolean
     dataRetentionDays?: IntFieldUpdateOperationsInput | number
+    sidebarConfig?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

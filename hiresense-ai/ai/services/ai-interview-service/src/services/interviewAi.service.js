@@ -7,7 +7,7 @@ import {
   publishDomainEvent,
   parsePagination,
 } from '@hiresense/backend-shared';
-import { createGrokClient, generateStructuredJson } from '@hiresense/ai-shared';
+import { createGrokClient, generateStructuredJson, stripMarkdownSymbols } from '@hiresense/ai-shared';
 import { prisma } from '../config/prisma.js';
 import { env } from '../config/env.js';
 import { uploadInterviewVideoRecording } from './cloudinaryStorage.service.js';
@@ -116,7 +116,18 @@ export async function generateInterviewQuestions(companyId, input, correlationId
   );
   if (!job) throw new ApiError(404, 'Job not found', 'JOB_NOT_FOUND');
 
-  const [candidateAnalysis, candidate] = await Promise.all([
+  const ragQuery = `${job.title} ${job.department || ''} ${(job.skills || [])
+    .map((s) => s.skillName || s)
+    .join(', ')} ${String(job.description || '').slice(0, 800)}`.trim();
+
+  const [ragContextRes, candidateAnalysis, candidate] = await Promise.all([
+    fetchInternal(
+      `${env.AI_RESUME_SERVICE_URL}/api/v1/ai/resumes/internal/candidates/${input.candidateId}/rag-context`,
+      companyId,
+      correlationId,
+      'POST',
+      { query: ragQuery, topK: 6 }
+    ),
     fetchInternal(
       `${env.AI_RESUME_SERVICE_URL}/api/v1/ai/resumes/candidates/${input.candidateId}/analysis`,
       companyId,
@@ -130,6 +141,7 @@ export async function generateInterviewQuestions(companyId, input, correlationId
   ]);
 
   const effectiveAnalysis =
+    ragContextRes?.analysis ||
     candidateAnalysis ||
     (candidate
       ? {
@@ -139,9 +151,14 @@ export async function generateInterviewQuestions(companyId, input, correlationId
         }
       : null);
 
+  const ragChunks = Array.isArray(ragContextRes?.retrievedChunks)
+    ? ragContextRes.retrievedChunks
+    : [];
+
   const prompts = buildQuestionGenPrompts({
     job,
     candidateAnalysis: effectiveAnalysis,
+    ragChunks,
     interviewType: input.interviewType,
     questionCount: input.questionCount,
   });
@@ -151,13 +168,21 @@ export async function generateInterviewQuestions(companyId, input, correlationId
     model: env.GROK_CHAT_MODEL,
     ...prompts,
     schema: generatedQuestionsOutputSchema,
-    temperature: 0.35,
+    temperature: 0.4,
   });
+
+  const cleanedQuestions = (result.data.questions || []).map((q) => ({
+    ...q,
+    questionText: stripMarkdownSymbols(q.questionText),
+    expectedKeyPoints: (q.expectedKeyPoints || []).map((kp) => stripMarkdownSymbols(kp)),
+    rationale: q.rationale ? stripMarkdownSymbols(q.rationale) : '',
+  }));
 
   return {
     jobTitle: job.title,
     candidateName: candidate?.fullName || null,
-    questions: result.data.questions,
+    ragChunksUsed: ragChunks.length,
+    questions: cleanedQuestions,
     modelUsed: result.model,
   };
 }
@@ -363,16 +388,26 @@ export async function evaluateInterview(companyId, interviewId, correlationId) {
       schema: rubricEvaluationOutputSchema,
     });
 
+    const cleanEval = {
+      ...evalRes.data,
+      explanation: stripMarkdownSymbols(evalRes.data.explanation),
+      strengths: (evalRes.data.strengths || []).map((s) => stripMarkdownSymbols(s)),
+      weaknesses: (evalRes.data.weaknesses || []).map((s) => stripMarkdownSymbols(s)),
+      suggestedImprovements: (evalRes.data.suggestedImprovements || []).map((s) =>
+        stripMarkdownSymbols(s)
+      ),
+    };
+
     const savedEval = await prisma.interviewEvaluation.upsert({
       where: { answerId: q.answer.id },
       update: {
-        ...evalRes.data,
+        ...cleanEval,
         modelUsed: evalRes.model,
       },
       create: {
         interviewId,
         answerId: q.answer.id,
-        ...evalRes.data,
+        ...cleanEval,
         modelUsed: evalRes.model,
       },
     });
@@ -391,24 +426,25 @@ export async function evaluateInterview(companyId, interviewId, correlationId) {
     schema: reportSynthesisOutputSchema,
   });
 
+  const cleanReport = {
+    executiveSummary: stripMarkdownSymbols(synthRes.data.executiveSummary),
+    strengthsSummary: (synthRes.data.strengthsSummary || []).map((s) => stripMarkdownSymbols(s)),
+    areasOfConcern: (synthRes.data.areasOfConcern || []).map((s) => stripMarkdownSymbols(s)),
+    recommendationNote: stripMarkdownSymbols(synthRes.data.recommendationNote),
+  };
+
   const report = await prisma.interviewReport.upsert({
     where: { interviewId },
     update: {
       averageScore,
-      executiveSummary: synthRes.data.executiveSummary,
-      strengthsSummary: synthRes.data.strengthsSummary,
-      areasOfConcern: synthRes.data.areasOfConcern,
-      recommendationNote: synthRes.data.recommendationNote,
+      ...cleanReport,
       generatedAt: new Date(),
     },
     create: {
       companyId,
       interviewId,
       averageScore,
-      executiveSummary: synthRes.data.executiveSummary,
-      strengthsSummary: synthRes.data.strengthsSummary,
-      areasOfConcern: synthRes.data.areasOfConcern,
-      recommendationNote: synthRes.data.recommendationNote,
+      ...cleanReport,
     },
   });
 
@@ -948,6 +984,8 @@ export async function submitBotTurn(userId, email, interviewId, input, correlati
     if (aiRes?.data) {
       botResponse = {
         ...aiRes.data,
+        botReply: stripMarkdownSymbols(aiRes.data.botReply),
+        followUpQuestion: stripMarkdownSymbols(aiRes.data.followUpQuestion || ''),
         needsFollowUp: input.isFollowUp ? false : Boolean(aiRes.data.needsFollowUp && aiRes.data.followUpQuestion),
       };
     }

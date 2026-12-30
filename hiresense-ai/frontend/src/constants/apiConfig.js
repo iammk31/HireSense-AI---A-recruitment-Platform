@@ -53,6 +53,7 @@ export const API_CONFIG = Object.freeze({
     REVOKE_INVITATION: (invitationId) => `${SERVICE_PREFIXES.COMPANY}/invitations/${invitationId}`,
     ACCEPT_INVITATION: (token) => `${SERVICE_PREFIXES.COMPANY}/invitations/${token}/accept`,
     SETTINGS: `${SERVICE_PREFIXES.COMPANY}/settings`,
+    SIDEBAR_CONFIG: `${SERVICE_PREFIXES.COMPANY}/sidebar-config`,
   },
 
   JOBS: {

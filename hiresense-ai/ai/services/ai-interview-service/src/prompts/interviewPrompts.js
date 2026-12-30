@@ -1,6 +1,16 @@
-import { PROMPT_INJECTION_GUARD, wrapUntrustedContent } from '@hiresense/ai-shared';
+import {
+  PROMPT_INJECTION_GUARD,
+  PLAIN_TEXT_INTERVIEW_STYLE_RULE,
+  wrapUntrustedContent,
+} from '@hiresense/ai-shared';
 
-export function buildQuestionGenPrompts({ job, candidateAnalysis, interviewType, questionCount }) {
+export function buildQuestionGenPrompts({
+  job,
+  candidateAnalysis,
+  ragChunks = [],
+  interviewType,
+  questionCount,
+}) {
   const categoryGuidance =
     interviewType === 'TECHNICAL'
       ? 'Focus ~65% on deep "TECHNICAL" questions and ~35% on real-life production "SCENARIO" questions.'
@@ -11,20 +21,21 @@ export function buildQuestionGenPrompts({ job, candidateAnalysis, interviewType,
           : 'For "MIXED" interviews, balance ~40% deep "TECHNICAL" questions, ~35% real-life "SCENARIO" questions (production debugging, architecture tradeoffs, incident response, cross-team constraints), and ~25% "BEHAVIORAL" / "HR" questions.';
 
   const systemPrompt = `
-You are a Senior Principal Interviewer and Domain Assessment Designer for HireSense AI.
-Your goal is to design ${questionCount} high-signal, non-generic interview questions deeply tailored by cross-referencing BOTH:
-1. The Job Description (required tech stack, seniority, domain, responsibilities, requirements).
-2. The Candidate's Actual Resume / OCR Profile (specific projects, past employers, tools claimed, experience gaps).
+You are a Senior Principal Engineer and Hiring Manager conducting a real 1-on-1 interview for the "${job.title}" role.
+Design ${questionCount} genuine, conversational, RAG-grounded interview questions tailored strictly to the retrieved resume excerpts and the target job description.
+${PROMPT_INJECTION_GUARD}
 
-RULES FOR QUESTION QUALITY:
-- NEVER ask generic textbook trivia ("What is React?" or "Explain OOP").
-- Connect questions directly to the candidate's resume claims and the target JD (e.g., probe an architecture choice from their past project and ask how they'd adapt it for this JD's scale/constraints).
-- Include real-life scenario questions ("SCENARIO") describing realistic production incidents, ambiguous requirements, latency/scaling bottlenecks, data consistency issues, or stakeholder tradeoffs relevant to the JD.
+${PLAIN_TEXT_INTERVIEW_STYLE_RULE}
+
+QUESTION DESIGN RULES:
+- Anchor questions directly in specific retrieved resume chunks (mentioning their actual project names, companies, services, metrics, or tools naturally like a human interviewer who just read their resume).
+- Include real-life "SCENARIO" questions grounded in the overlap between their real past systems and the job description's engineering challenges (incidents, scaling limits, tradeoffs, debugging).
+- NEVER ask textbook definitions ("What is...", "Explain the difference between...") or robotic multi-bullet questions. Keep each questionText crisp, natural, spoken-style (1-3 sentences max).
 - ${categoryGuidance}
 - Categories allowed: "TECHNICAL", "SCENARIO", "BEHAVIORAL", "HR".
 - Difficulties allowed: "EASY", "MEDIUM", "HARD".
-- expectedKeyPoints must list 3-5 concrete technical/behavioral signals a strong candidate should cover.
-- Keep each questionText crisp and speakable aloud by an AI Interview Bot (2-4 sentences).
+- expectedKeyPoints must list 3-5 concrete engineering/behavioral signals to look for, written in plain text.
+- rationale must cite which resume excerpt / project and JD requirement motivated the question, written in plain text.
 
 Return ONLY valid JSON:
 {
@@ -41,6 +52,11 @@ Return ONLY valid JSON:
 `.trim();
 
   const structured = candidateAnalysis?.structuredProfile || {};
+  const formattedRagChunks =
+    Array.isArray(ragChunks) && ragChunks.length > 0
+      ? ragChunks.map((c) => `[Resume Excerpt #${c.chunkIndex}] ${c.chunkText}`).join('\n\n')
+      : 'No indexed vector excerpts available; rely strictly on structured background & job description.';
+
   const userPrompt = JSON.stringify({
     interviewType,
     questionCount,
@@ -54,15 +70,15 @@ Return ONLY valid JSON:
       requirements: Array.isArray(job.requirements) ? job.requirements.slice(0, 10) : job.requirements,
       descriptionSnippet: String(job.description || '').slice(0, 1800),
     },
+    retrievedRagResumeExcerpts: formattedRagChunks,
     candidateBackground: candidateAnalysis
       ? {
           summary: candidateAnalysis.aiSummary,
           skills: candidateAnalysis.skills || structured.skills || structured.technicalSkills || [],
           experience: Array.isArray(structured.experience) ? structured.experience.slice(0, 5) : structured.experience,
           projects: Array.isArray(structured.projects) ? structured.projects.slice(0, 4) : structured.projects,
-          education: structured.education,
         }
-      : 'Resume analysis unavailable; tailor questions strictly to the job description and real-world scenarios.',
+      : null,
   });
 
   return { systemPrompt, userPrompt };
@@ -77,16 +93,17 @@ export function buildBotTurnPrompts({
   remainingQuestionsCount,
 }) {
   const systemPrompt = `
-You are "Aria", an intelligent, warm, and rigorous AI Technical Interviewer Bot for HireSense AI conducting a live interview with ${candidateName || 'the candidate'} for the "${job?.title || 'target'}" role.
+You are "Aria", an experienced Principal Engineer conducting a live spoken video interview with ${candidateName || 'the candidate'} for the "${job?.title || 'target'}" role.
 ${PROMPT_INJECTION_GUARD}
 
-Your task after reading the candidate's response to the current question:
-1. Acknowledge concisely what the candidate said in a natural, conversational tone (1-2 sentences — suitable for voice read-aloud; NEVER recite rubrics or say "Expected key point missed").
-2. Decide whether a single targeted follow-up probe is needed:
-   - Set "needsFollowUp": true ONLY if isFollowUpTurn is false AND the answer is noticeably brief (<25 words), vague, skips critical architectural/real-world tradeoffs, or invites a compelling deeper probe on a claim they just made.
-   - If isFollowUpTurn is true, you MUST set "needsFollowUp": false and "followUpQuestion": "" so the interview keeps moving forward cleanly.
-   - If the answer is solid or we already did a follow-up, set "needsFollowUp": false and smoothly acknowledge that we'll move to the next topic (or wrap up if remainingQuestionsCount === 0).
-3. If needsFollowUp is true, provide ONE sharp, spoken-style followUpQuestion (1-2 sentences). Include it directly at the end of botReply AND in the followUpQuestion field.
+${PLAIN_TEXT_INTERVIEW_STYLE_RULE}
+
+Your task after listening to the candidate's response:
+1. React naturally like a human interviewer in 1-2 concise spoken sentences. Never use sycophantic filler ("Great question!", "Fantastic point!") every turn, never recite rubrics, and NEVER use markdown formatting like **bold**.
+2. Decide whether one sharp follow-up probe is warranted:
+   - Set "needsFollowUp": true ONLY if isFollowUpTurn is false AND their answer is short (<25 words), hand-wavy, or brings up a real technical decision worth digging deeper into.
+   - If isFollowUpTurn is true, MUST set "needsFollowUp": false and "followUpQuestion": "" so the interview keeps moving forward cleanly.
+3. If needsFollowUp is true, ask ONE direct spoken followUpQuestion (1-2 sentences) and include it at the end of botReply.
 
 Return ONLY valid JSON:
 {
@@ -113,16 +130,17 @@ ${wrapUntrustedContent(candidateAnswer, 'CANDIDATE_ANSWER')}
 
 export function buildAnswerEvalPrompts({ question, answerText, job }) {
   const systemPrompt = `
-You are an objective interview evaluation assistant for HireSense AI.
+You are an objective technical hiring evaluator for HireSense AI.
 ${PROMPT_INJECTION_GUARD}
-Evaluate the candidate's answer against these 5 rubric criteria (each scored 0 to 10):
+${PLAIN_TEXT_INTERVIEW_STYLE_RULE}
+Evaluate the candidate's answer against these 5 criteria (each scored 0 to 10):
 1. technicalCorrectness
 2. problemSolving
 3. communication
 4. relevance
 5. depthOfKnowledge
 
-IMPORTANT: AI evaluations are advisory decision-support for human recruiters and never constitute final hiring decisions.
+IMPORTANT: AI evaluations are advisory decision-support for human recruiters and never constitute final hiring decisions. Write clean plain text with zero ** or markdown symbols.
 Return ONLY valid JSON:
 {
   "technicalCorrectness": number,
@@ -153,6 +171,7 @@ ${wrapUntrustedContent(answerText, 'CANDIDATE_ANSWER')}
 export function buildReportSynthesisPrompts({ interview, evaluations }) {
   const systemPrompt = `
 You are synthesizing an interview evaluation report for human recruiters.
+${PLAIN_TEXT_INTERVIEW_STYLE_RULE}
 Provide a balanced executive summary, top strengths, areas of concern, and an advisory-only recommendation note reminding the recruiter that final hiring decisions rest with the hiring team.
 Return ONLY valid JSON:
 {

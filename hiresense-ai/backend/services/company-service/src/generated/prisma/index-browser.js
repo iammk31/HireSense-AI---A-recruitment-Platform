@@ -168,6 +168,7 @@ exports.Prisma.CompanySettingsScalarFieldEnum = {
   emailNotificationsEnabled: 'emailNotificationsEnabled',
   inAppNotificationsEnabled: 'inAppNotificationsEnabled',
   dataRetentionDays: 'dataRetentionDays',
+  sidebarConfig: 'sidebarConfig',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };

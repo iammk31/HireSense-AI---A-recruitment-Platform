@@ -99,3 +99,13 @@ export const batchGetCompanies = asyncHandler(async (req, res) => {
   const companies = await companyService.findCompaniesByIds(companyIds);
   return ApiResponse.success(res, companies);
 });
+
+export const getSidebarConfig = asyncHandler(async (req, res) => {
+  const config = await companyService.getSidebarConfig(req.authContext?.companyId || null);
+  return ApiResponse.success(res, config);
+});
+
+export const updateSidebarConfig = asyncHandler(async (req, res) => {
+  const config = await companyService.updateSidebarConfig(req.authContext.companyId, req.body);
+  return ApiResponse.success(res, config, 'Master sidebar configuration updated');
+});

@@ -33,14 +33,6 @@ export function CandidateTestsPage() {
   const pendingTests = assessments.filter((t) => t.status === 'ASSIGNED' || t.status === 'IN_PROGRESS');
   const completedTests = assessments.filter((t) => t.status === 'EVALUATED' || t.status === 'SUBMITTED');
 
-  const evaluatedScores = completedTests
-    .map((t) => t.totalScore)
-    .filter((s) => typeof s === 'number');
-  const avgScore =
-    evaluatedScores.length > 0
-      ? Math.round(evaluatedScores.reduce((a, b) => a + b, 0) / evaluatedScores.length)
-      : null;
-
   const filtered = assessments.filter((t) => {
     const isPending = t.status === 'ASSIGNED' || t.status === 'IN_PROGRESS';
     const isDone = t.status === 'EVALUATED' || t.status === 'SUBMITTED';
@@ -59,7 +51,6 @@ export function CandidateTestsPage() {
   const renderCard = (test) => {
     const isDone = test.status === 'EVALUATED' || test.status === 'SUBMITTED';
     const isInProgress = test.status === 'IN_PROGRESS';
-    const score = typeof test.totalScore === 'number' ? Math.round(test.totalScore) : null;
 
     return (
       <div
@@ -121,22 +112,12 @@ export function CandidateTestsPage() {
             </div>
           </div>
 
-          {isDone && score !== null ? (
-            <div className="rounded-xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 p-3.5 space-y-2">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-emerald-900">Overall Score</span>
-                <span className="text-base font-extrabold text-emerald-700">{test.totalScore}%</span>
-              </div>
-              <div className="h-2 w-full rounded-full bg-emerald-200/70 overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-emerald-600 transition-all"
-                  style={{ width: `${Math.min(100, Math.max(0, score))}%` }}
-                />
-              </div>
-              <div className="flex items-center justify-between text-[11px] text-emerald-800 font-medium">
-                <span>MCQ: {test.mcqScore ?? '—'}%</span>
-                <span>Coding: {test.codingScore ?? '—'}%</span>
-              </div>
+          {isDone ? (
+            <div className="rounded-xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 px-4 py-3 flex items-center justify-between text-xs">
+              <span className="font-bold text-emerald-900 flex items-center gap-1.5">
+                <CheckCircle2 className="h-4 w-4 text-emerald-600" /> Submitted &amp; Recorded
+              </span>
+              <span className="text-[11px] font-medium text-emerald-700">Under HR Review</span>
             </div>
           ) : (
             <div className="rounded-xl bg-indigo-50/70 border border-indigo-100 px-3.5 py-2.5 text-xs text-indigo-800 flex items-center justify-between">
@@ -164,7 +145,7 @@ export function CandidateTestsPage() {
           >
             {isDone ? (
               <>
-                <CheckCircle2 className="h-3.5 w-3.5" /> View Results
+                <CheckCircle2 className="h-3.5 w-3.5" /> Submitted
               </>
             ) : (
               <>
@@ -209,10 +190,8 @@ export function CandidateTestsPage() {
               <p className="text-[11px] text-indigo-200 mt-1">Completed</p>
             </div>
             <div className="rounded-2xl bg-emerald-500/20 border border-emerald-300/30 px-4 py-2.5 backdrop-blur text-center min-w-[92px]">
-              <p className="text-lg font-extrabold leading-none text-emerald-200">
-                {avgScore !== null ? `${avgScore}%` : '—'}
-              </p>
-              <p className="text-[11px] text-emerald-100 mt-1">Avg Score</p>
+              <p className="text-lg font-extrabold leading-none text-emerald-200">{assessments.length}</p>
+              <p className="text-[11px] text-emerald-100 mt-1">Total</p>
             </div>
           </div>
         </div>

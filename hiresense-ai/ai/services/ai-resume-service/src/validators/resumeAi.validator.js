@@ -7,6 +7,13 @@ export const ragAskSchema = {
   }),
 };
 
+export const ragContextInternalSchema = {
+  body: z.object({
+    query: z.string().min(2).max(4000).trim(),
+    topK: z.coerce.number().int().min(1).max(12).default(6),
+  }),
+};
+
 export const generateJdInternalSchema = {
   body: z.object({
     title: z.string().min(2),

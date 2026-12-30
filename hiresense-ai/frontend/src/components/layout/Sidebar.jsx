@@ -21,15 +21,19 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Bot,
+  SlidersHorizontal,
 } from 'lucide-react';
 import { APP_ROUTES } from '../../constants/routes.js';
 import { isAdminRole, isCandidateRole } from '../../constants/roles.js';
+import { isSidebarItemEnabled } from '../../constants/sidebarMaster.js';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { aiInterviewApi } from '../../api/aiInterviewApi.js';
+import { companyApi } from '../../api/companyApi.js';
 
 const ADMIN_NAV_ITEMS = [
   { label: 'Admin Overview', to: APP_ROUTES.DASHBOARD, icon: LayoutDashboard },
   { label: 'HR Team', to: APP_ROUTES.TEAM, icon: UserPlus },
+  { label: 'Master', to: APP_ROUTES.MASTER, icon: SlidersHorizontal },
   { label: 'Jobs Overview', to: APP_ROUTES.JOBS, icon: Briefcase },
   { label: 'Candidates Data', to: APP_ROUTES.CANDIDATES, icon: Users },
   { label: 'Analytics', to: APP_ROUTES.ANALYTICS, icon: BarChart3 },
@@ -37,23 +41,23 @@ const ADMIN_NAV_ITEMS = [
 ];
 
 const HR_NAV_ITEMS = [
-  { label: 'Dashboard', to: APP_ROUTES.DASHBOARD, icon: LayoutDashboard },
-  { label: 'Jobs (JDs)', to: APP_ROUTES.JOBS, icon: Briefcase },
-  { label: 'Candidates', to: APP_ROUTES.CANDIDATES, icon: Users },
-  { label: 'Resume Screening', to: APP_ROUTES.RESUME_SCREENING, icon: Sparkles },
-  { label: 'Assessments', to: APP_ROUTES.ASSESSMENTS, icon: ClipboardCheck },
-  { label: 'Video Interviews', to: APP_ROUTES.VIDEO_INTERVIEWS, icon: Video },
-  { label: 'AI Interviews', to: APP_ROUTES.AI_INTERVIEWS, icon: MessageSquareCode },
-  { label: 'Analytics', to: APP_ROUTES.ANALYTICS, icon: BarChart3 },
+  { masterKey: 'DASHBOARD', label: 'Dashboard', to: APP_ROUTES.DASHBOARD, icon: LayoutDashboard },
+  { masterKey: 'JOBS', label: 'Jobs (JDs)', to: APP_ROUTES.JOBS, icon: Briefcase },
+  { masterKey: 'CANDIDATES', label: 'Candidates', to: APP_ROUTES.CANDIDATES, icon: Users },
+  { masterKey: 'RESUME_SCREENING', label: 'Resume Screening', to: APP_ROUTES.RESUME_SCREENING, icon: Sparkles },
+  { masterKey: 'ASSESSMENTS', label: 'Assessments', to: APP_ROUTES.ASSESSMENTS, icon: ClipboardCheck },
+  { masterKey: 'VIDEO_INTERVIEWS', label: 'Video Interviews', to: APP_ROUTES.VIDEO_INTERVIEWS, icon: Video },
+  { masterKey: 'AI_INTERVIEWS', label: 'AI Interviews', to: APP_ROUTES.AI_INTERVIEWS, icon: MessageSquareCode },
+  { masterKey: 'ANALYTICS', label: 'Analytics', to: APP_ROUTES.ANALYTICS, icon: BarChart3 },
 ];
 
 const CANDIDATE_NAV_ITEMS = [
-  { label: 'Open JDs', to: APP_ROUTES.CANDIDATE_JOBS, icon: Briefcase },
-  { label: 'Applied JDs', to: APP_ROUTES.CANDIDATE_APPLICATIONS, icon: Send },
-  { label: 'Assessments', to: APP_ROUTES.CANDIDATE_TESTS, icon: Code2, badgeKey: 'tests' },
-  { label: 'AI Interviews', to: APP_ROUTES.CANDIDATE_INTERVIEWS, icon: Bot, badgeKey: 'interviews' },
-  { label: 'Resume', to: APP_ROUTES.CANDIDATE_RESUME, icon: FileText },
-  { label: 'Profile', to: APP_ROUTES.CANDIDATE_PROFILE, icon: UserCircle },
+  { masterKey: 'OPEN_JDS', label: 'Open JDs', to: APP_ROUTES.CANDIDATE_JOBS, icon: Briefcase },
+  { masterKey: 'APPLIED_JDS', label: 'Applied JDs', to: APP_ROUTES.CANDIDATE_APPLICATIONS, icon: Send },
+  { masterKey: 'ASSESSMENTS', label: 'Assessments', to: APP_ROUTES.CANDIDATE_TESTS, icon: Code2, badgeKey: 'tests' },
+  { masterKey: 'AI_INTERVIEWS', label: 'AI Interviews', to: APP_ROUTES.CANDIDATE_INTERVIEWS, icon: Bot, badgeKey: 'interviews' },
+  { masterKey: 'RESUME', label: 'Resume', to: APP_ROUTES.CANDIDATE_RESUME, icon: FileText },
+  { masterKey: 'PROFILE', label: 'Profile', to: APP_ROUTES.CANDIDATE_PROFILE, icon: UserCircle },
 ];
 
 export function Sidebar() {
@@ -69,6 +73,15 @@ export function Sidebar() {
 
   const candidateMode = isCandidateRole(user?.role);
   const adminMode = isAdminRole(user?.role);
+
+  const { data: sidebarConfigRes } = useQuery({
+    queryKey: ['master-sidebar-config'],
+    queryFn: () => companyApi.getSidebarConfig(),
+    enabled: Boolean(user),
+    refetchInterval: 15000,
+    retry: false,
+  });
+  const masterConfig = sidebarConfigRes?.data;
 
   const { data: portalTestsRes } = useQuery({
     queryKey: ['portal-assessments'],
@@ -93,7 +106,11 @@ export function Sidebar() {
 
   const badgeCounts = { tests: pendingTestsCount, interviews: pendingInterviewsCount };
 
-  const navItems = candidateMode ? CANDIDATE_NAV_ITEMS : adminMode ? ADMIN_NAV_ITEMS : HR_NAV_ITEMS;
+  const navItems = candidateMode
+    ? CANDIDATE_NAV_ITEMS.filter((item) => isSidebarItemEnabled(masterConfig, 'candidate', item.masterKey))
+    : adminMode
+    ? ADMIN_NAV_ITEMS
+    : HR_NAV_ITEMS.filter((item) => isSidebarItemEnabled(masterConfig, 'hr', item.masterKey));
 
   const toggleCollapsed = () => {
     setCollapsed((prev) => {

@@ -103,6 +103,45 @@ export function getLanguageMeta(languageId) {
   return LANGUAGE_MAP.get(languageId) || null;
 }
 
+export function detectCodeLanguage(sourceCode, fallbackLanguage = 'javascript') {
+  const code = String(sourceCode || '').trim();
+  if (!code) return fallbackLanguage;
+
+  if (/^\s*<\?php/i.test(code)) return 'php';
+  if (/^\s*#!/m.test(code) && /\b(bash|sh)\b/.test(code.split('\n')[0] || '')) return 'bash';
+  if (
+    /#\s*include\s*<(iostream|bits\/stdc\+\+\.h|vector|string|algorithm|map|unordered_map|set|queue|stack|cmath|cstring|cstdio|cstdlib)>/i.test(
+      code
+    ) ||
+    /\busing\s+namespace\s+std\b/.test(code) ||
+    /\b(std::|cout\s*<<|cin\s*>>)/.test(code)
+  ) {
+    return 'cpp';
+  }
+  if (/#\s*include\s*<(stdio\.h|stdlib\.h|string\.h|math\.h)>/i.test(code) && /\b(printf|scanf)\s*\(/.test(code)) {
+    return 'c';
+  }
+  if (/\bpublic\s+static\s+void\s+main\s*\(/.test(code) || /\bSystem\.out\.print/.test(code)) {
+    return 'java';
+  }
+  if (/\bpackage\s+main\b/.test(code) && /\bfunc\s+main\s*\(/.test(code)) {
+    return 'go';
+  }
+  if (/\bfn\s+main\s*\(/.test(code) && /\bprintln!\s*\(/.test(code)) {
+    return 'rust';
+  }
+  if (/^\s*(SELECT|WITH|CREATE\s+TABLE|INSERT\s+INTO)\b/im.test(code) && !/\b(const|let|var|function|def|#include)\b/.test(code)) {
+    return 'sql';
+  }
+  if (
+    /\bdef\s+[a-zA-Z_]\w*\s*\([^)]*\)\s*:/.test(code) ||
+    (/\bimport\s+sys\b/.test(code) && /\bsys\.stdin\b/.test(code))
+  ) {
+    return 'python';
+  }
+  return fallbackLanguage;
+}
+
 export function buildStarterCodeMap(customMap = {}) {
   const map = {};
   for (const lang of SUPPORTED_LANGUAGES) {
@@ -201,17 +240,38 @@ async function resolvePythonBinary() {
   }
 }
 
-async function prepareExecutionPlan(language, sourceCode, workDir) {
+async function prepareExecutionPlan(requestedLanguage, sourceCode, workDir) {
+  let language = requestedLanguage;
+  if (language === 'javascript') {
+    const detected = detectCodeLanguage(sourceCode, language);
+    if (detected && LANGUAGE_MAP.has(detected)) {
+      language = detected;
+    }
+  }
+
   const langMeta = LANGUAGE_MAP.get(language);
   if (!langMeta) {
     throw new Error(`Unsupported compiler language: ${language}`);
   }
 
-  const srcPath = path.join(workDir, langMeta.fileName);
+  let fileName = langMeta.fileName;
+  let mainClassName = 'Main';
+  if (language === 'java') {
+    const publicClassMatch = String(sourceCode || '').match(/public\s+class\s+([A-Za-z_][A-Za-z0-9_]*)/);
+    if (publicClassMatch) {
+      mainClassName = publicClassMatch[1];
+      fileName = `${mainClassName}.java`;
+    } else {
+      const anyClassMatch = String(sourceCode || '').match(/\bclass\s+([A-Za-z_][A-Za-z0-9_]*)/);
+      if (anyClassMatch) mainClassName = anyClassMatch[1];
+    }
+  }
+
+  const srcPath = path.join(workDir, fileName);
   await fs.writeFile(srcPath, sourceCode, 'utf8');
 
   if (language === 'javascript') {
-    return { compileError: null, runCmd: 'node', runArgs: [srcPath] };
+    return { effectiveLanguage: language, compileError: null, runCmd: 'node', runArgs: [srcPath] };
   }
 
   if (language === 'typescript') {
@@ -238,17 +298,17 @@ async function prepareExecutionPlan(language, sourceCode, workDir) {
       await fs.access(compiledJs);
       await fs.rename(compiledJs, outJs);
     } catch {
-      return { compileError: res.stderr || res.stdout || 'TypeScript compilation failed', runCmd: null, runArgs: [] };
+      return { effectiveLanguage: language, compileError: res.stderr || res.stdout || 'TypeScript compilation failed', runCmd: null, runArgs: [] };
     }
     if (res.exitCode !== 0 && (res.stderr || res.stdout)) {
-      return { compileError: res.stderr || res.stdout, runCmd: null, runArgs: [] };
+      return { effectiveLanguage: language, compileError: res.stderr || res.stdout, runCmd: null, runArgs: [] };
     }
-    return { compileError: null, runCmd: 'node', runArgs: [outJs] };
+    return { effectiveLanguage: language, compileError: null, runCmd: 'node', runArgs: [outJs] };
   }
 
   if (language === 'python') {
     const py = await resolvePythonBinary();
-    return { compileError: null, runCmd: py, runArgs: [srcPath] };
+    return { effectiveLanguage: language, compileError: null, runCmd: py, runArgs: [srcPath] };
   }
 
   if (language === 'c') {
@@ -258,9 +318,9 @@ async function prepareExecutionPlan(language, sourceCode, workDir) {
       timeoutMs: COMPILE_TIMEOUT_MS,
     });
     if (res.exitCode !== 0) {
-      return { compileError: res.stderr || res.stdout || 'GCC compilation failed', runCmd: null, runArgs: [] };
+      return { effectiveLanguage: language, compileError: res.stderr || res.stdout || 'GCC compilation failed', runCmd: null, runArgs: [] };
     }
-    return { compileError: null, runCmd: outBin, runArgs: [] };
+    return { effectiveLanguage: language, compileError: null, runCmd: outBin, runArgs: [] };
   }
 
   if (language === 'cpp') {
@@ -270,9 +330,9 @@ async function prepareExecutionPlan(language, sourceCode, workDir) {
       timeoutMs: COMPILE_TIMEOUT_MS,
     });
     if (res.exitCode !== 0) {
-      return { compileError: res.stderr || res.stdout || 'G++ compilation failed', runCmd: null, runArgs: [] };
+      return { effectiveLanguage: language, compileError: res.stderr || res.stdout || 'G++ compilation failed', runCmd: null, runArgs: [] };
     }
-    return { compileError: null, runCmd: outBin, runArgs: [] };
+    return { effectiveLanguage: language, compileError: null, runCmd: outBin, runArgs: [] };
   }
 
   if (language === 'java') {
@@ -281,9 +341,9 @@ async function prepareExecutionPlan(language, sourceCode, workDir) {
       timeoutMs: COMPILE_TIMEOUT_MS,
     });
     if (res.exitCode !== 0) {
-      return { compileError: res.stderr || res.stdout || 'Java compilation failed', runCmd: null, runArgs: [] };
+      return { effectiveLanguage: language, compileError: res.stderr || res.stdout || 'Java compilation failed', runCmd: null, runArgs: [] };
     }
-    return { compileError: null, runCmd: 'java', runArgs: ['-cp', workDir, 'Main'] };
+    return { effectiveLanguage: language, compileError: null, runCmd: 'java', runArgs: ['-cp', workDir, mainClassName] };
   }
 
   if (language === 'go') {
@@ -293,9 +353,9 @@ async function prepareExecutionPlan(language, sourceCode, workDir) {
       timeoutMs: COMPILE_TIMEOUT_MS,
     });
     if (res.exitCode !== 0) {
-      return { compileError: res.stderr || res.stdout || 'Go compilation failed', runCmd: null, runArgs: [] };
+      return { effectiveLanguage: language, compileError: res.stderr || res.stdout || 'Go compilation failed', runCmd: null, runArgs: [] };
     }
-    return { compileError: null, runCmd: outBin, runArgs: [] };
+    return { effectiveLanguage: language, compileError: null, runCmd: outBin, runArgs: [] };
   }
 
   if (language === 'rust') {
@@ -305,25 +365,25 @@ async function prepareExecutionPlan(language, sourceCode, workDir) {
       timeoutMs: COMPILE_TIMEOUT_MS,
     });
     if (res.exitCode !== 0) {
-      return { compileError: res.stderr || res.stdout || 'Rust compilation failed', runCmd: null, runArgs: [] };
+      return { effectiveLanguage: language, compileError: res.stderr || res.stdout || 'Rust compilation failed', runCmd: null, runArgs: [] };
     }
-    return { compileError: null, runCmd: outBin, runArgs: [] };
+    return { effectiveLanguage: language, compileError: null, runCmd: outBin, runArgs: [] };
   }
 
   if (language === 'php') {
-    return { compileError: null, runCmd: 'php', runArgs: [srcPath] };
+    return { effectiveLanguage: language, compileError: null, runCmd: 'php', runArgs: [srcPath] };
   }
 
   if (language === 'ruby') {
-    return { compileError: null, runCmd: 'ruby', runArgs: [srcPath] };
+    return { effectiveLanguage: language, compileError: null, runCmd: 'ruby', runArgs: [srcPath] };
   }
 
   if (language === 'bash') {
-    return { compileError: null, runCmd: 'bash', runArgs: [srcPath] };
+    return { effectiveLanguage: language, compileError: null, runCmd: 'bash', runArgs: [srcPath] };
   }
 
   if (language === 'sql') {
-    return { compileError: null, runCmd: 'sqlite3', runArgs: [':memory:', `.read ${srcPath.replace(/\\/g, '/')}`] };
+    return { effectiveLanguage: language, compileError: null, runCmd: 'sqlite3', runArgs: [':memory:', `.read ${srcPath.replace(/\\/g, '/')}`] };
   }
 
   throw new Error(`Unsupported compiler language: ${language}`);
@@ -333,10 +393,11 @@ export async function executeCode({ language, sourceCode, stdin = '', timeoutMs 
   const workDir = await fs.mkdtemp(path.join(os.tmpdir(), 'hiresense-code-'));
   try {
     const plan = await prepareExecutionPlan(language, sourceCode, workDir);
+    const activeLang = plan.effectiveLanguage || language;
     if (plan.compileError) {
       return {
         ok: false,
-        language,
+        language: activeLang,
         stdout: '',
         stderr: '',
         compileError: plan.compileError,
@@ -354,7 +415,7 @@ export async function executeCode({ language, sourceCode, stdin = '', timeoutMs 
 
     return {
       ok: result.exitCode === 0 && !result.timedOut,
-      language,
+      language: activeLang,
       stdout: result.stdout,
       stderr: result.stderr,
       compileError: null,

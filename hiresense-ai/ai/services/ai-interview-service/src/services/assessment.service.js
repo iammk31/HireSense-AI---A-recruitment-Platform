@@ -1,5 +1,5 @@
 import { ApiError, parsePagination } from '@hiresense/backend-shared';
-import { createGrokClient, generateStructuredJson } from '@hiresense/ai-shared';
+import { createGrokClient, generateStructuredJson, stripMarkdownSymbols } from '@hiresense/ai-shared';
 import { prisma } from '../config/prisma.js';
 import { env } from '../config/env.js';
 import {
@@ -68,17 +68,36 @@ export async function generateAssessmentQuestions(companyId, input, correlationI
   if (!job) throw new ApiError(404, 'Job not found', 'JOB_NOT_FOUND');
 
   let candidateAnalysis = null;
+  let ragChunks = [];
   if (input.candidateId) {
-    candidateAnalysis = await fetchInternal(
-      `${env.AI_RESUME_SERVICE_URL}/api/v1/ai/resumes/candidates/${input.candidateId}/analysis`,
-      companyId,
-      correlationId
-    );
+    const ragQuery = `${job.title} ${job.department || ''} ${(job.skills || [])
+      .map((s) => s.skillName || s)
+      .join(', ')} ${String(job.description || '').slice(0, 800)}`.trim();
+
+    const [ragContextRes, directAnalysis] = await Promise.all([
+      fetchInternal(
+        `${env.AI_RESUME_SERVICE_URL}/api/v1/ai/resumes/internal/candidates/${input.candidateId}/rag-context`,
+        companyId,
+        correlationId,
+        'POST',
+        { query: ragQuery, topK: 6 }
+      ),
+      fetchInternal(
+        `${env.AI_RESUME_SERVICE_URL}/api/v1/ai/resumes/candidates/${input.candidateId}/analysis`,
+        companyId,
+        correlationId
+      ),
+    ]);
+    candidateAnalysis = ragContextRes?.analysis || directAnalysis;
+    ragChunks = Array.isArray(ragContextRes?.retrievedChunks)
+      ? ragContextRes.retrievedChunks
+      : [];
   }
 
   const prompts = buildAssessmentGenPrompts({
     job,
     candidateAnalysis,
+    ragChunks,
     mcqCount: input.mcqCount,
     codingCount: input.codingCount,
     difficulty: input.difficulty,
@@ -90,13 +109,20 @@ export async function generateAssessmentQuestions(companyId, input, correlationI
     model: env.GROK_CHAT_MODEL,
     ...prompts,
     schema: generatedAssessmentOutputSchema,
-    temperature: 0.3,
+    temperature: 0.35,
   });
 
   const normalizedQuestions = (result.data.questions || []).map((q) => {
-    if (q.questionType === 'CODING') {
+    const cleaned = {
+      ...q,
+      topic: stripMarkdownSymbols(q.topic || ''),
+      questionText: stripMarkdownSymbols(q.questionText),
+      explanation: stripMarkdownSymbols(q.explanation || ''),
+    };
+    if (cleaned.questionType === 'CODING') {
       return {
-        ...q,
+        ...cleaned,
+        constraints: cleaned.constraints ? stripMarkdownSymbols(cleaned.constraints) : null,
         starterCode: buildStarterCodeMap(q.starterCode || {}),
         testCases:
           q.testCases && q.testCases.length > 0
@@ -108,8 +134,11 @@ export async function generateAssessmentQuestions(companyId, input, correlationI
       };
     }
     return {
-      ...q,
-      options: q.options && q.options.length >= 2 ? q.options : ['Option A', 'Option B', 'Option C', 'Option D'],
+      ...cleaned,
+      options:
+        q.options && q.options.length >= 2
+          ? q.options.map((opt) => stripMarkdownSymbols(opt))
+          : ['Option A', 'Option B', 'Option C', 'Option D'],
       correctOptionIndex: typeof q.correctOptionIndex === 'number' ? q.correctOptionIndex : 0,
     };
   });
@@ -270,7 +299,16 @@ export async function listPortalAssessments(userId, email, correlationId) {
   }
 
   return assessments.map((a) => ({
-    ...a,
+    id: a.id,
+    title: a.title,
+    description: a.description,
+    difficulty: a.difficulty,
+    durationMinutes: a.durationMinutes,
+    allowedLanguages: a.allowedLanguages,
+    status: a.status,
+    startedAt: a.startedAt,
+    submittedAt: a.submittedAt,
+    createdAt: a.createdAt,
     mcqCount: a.questions.filter((q) => q.questionType === 'MCQ').length,
     codingCount: a.questions.filter((q) => q.questionType === 'CODING').length,
     job: jobsMap.get(a.jobId) || null,
@@ -292,14 +330,30 @@ export async function getPortalAssessmentDetail(userId, email, assessmentId, cor
   });
   if (!assessment) throw new ApiError(404, 'Assessment not found', 'ASSESSMENT_NOT_FOUND');
 
-  const isEvaluated = assessment.status === 'EVALUATED' || assessment.status === 'SUBMITTED';
   const sanitizedQuestions = assessment.questions.map((q) => ({
-    ...q,
-    correctOptionIndex: isEvaluated ? q.correctOptionIndex : undefined,
-    explanation: isEvaluated ? q.explanation : undefined,
+    id: q.id,
+    assessmentId: q.assessmentId,
+    orderIndex: q.orderIndex,
+    questionType: q.questionType,
+    difficulty: q.difficulty,
+    topic: q.topic,
+    points: q.points,
+    questionText: q.questionText,
+    options: q.options,
+    constraints: q.constraints,
+    starterCode: q.starterCode,
     testCases: Array.isArray(q.testCases)
-      ? q.testCases.filter((tc) => !tc.isHidden || isEvaluated)
+      ? q.testCases.filter((tc) => !tc.isHidden)
       : q.testCases,
+    submission: q.submission
+      ? {
+          id: q.submission.id,
+          language: q.submission.language,
+          sourceCode: q.submission.sourceCode,
+          selectedOptionIndex: q.submission.selectedOptionIndex,
+          submittedAt: q.submission.submittedAt,
+        }
+      : null,
   }));
 
   const job = await fetchInternal(
@@ -309,7 +363,16 @@ export async function getPortalAssessmentDetail(userId, email, assessmentId, cor
   );
 
   return {
-    ...assessment,
+    id: assessment.id,
+    title: assessment.title,
+    description: assessment.description,
+    difficulty: assessment.difficulty,
+    durationMinutes: assessment.durationMinutes,
+    allowedLanguages: assessment.allowedLanguages,
+    status: assessment.status,
+    startedAt: assessment.startedAt,
+    submittedAt: assessment.submittedAt,
+    createdAt: assessment.createdAt,
     questions: sanitizedQuestions,
     job,
   };
@@ -324,17 +387,30 @@ export async function startPortalAssessment(userId, email, assessmentId) {
   });
   if (!assessment) throw new ApiError(404, 'Assessment not found', 'ASSESSMENT_NOT_FOUND');
 
-  if (assessment.status === 'ASSIGNED') {
-    return prisma.assessment.update({
-      where: { id: assessmentId },
-      data: {
-        status: 'IN_PROGRESS',
-        startedAt: assessment.startedAt || new Date(),
-        ...(userId && !assessment.candidateUserId ? { candidateUserId: userId } : {}),
-      },
-    });
-  }
-  return assessment;
+  const updated =
+    assessment.status === 'ASSIGNED'
+      ? await prisma.assessment.update({
+          where: { id: assessmentId },
+          data: {
+            status: 'IN_PROGRESS',
+            startedAt: assessment.startedAt || new Date(),
+            ...(userId && !assessment.candidateUserId ? { candidateUserId: userId } : {}),
+          },
+        })
+      : assessment;
+
+  return {
+    id: updated.id,
+    title: updated.title,
+    description: updated.description,
+    difficulty: updated.difficulty,
+    durationMinutes: updated.durationMinutes,
+    allowedLanguages: updated.allowedLanguages,
+    status: updated.status,
+    startedAt: updated.startedAt,
+    submittedAt: updated.submittedAt,
+    createdAt: updated.createdAt,
+  };
 }
 
 export async function submitPortalAssessment(userId, email, assessmentId, input) {
@@ -439,9 +515,9 @@ export async function submitPortalAssessment(userId, email, assessmentId, input)
       ...evalPrompts,
       schema: assessmentEvalOutputSchema,
     });
-    aiFeedback = evalRes.data.overallFeedback;
+    aiFeedback = stripMarkdownSymbols(evalRes.data.overallFeedback);
     for (const r of evalRes.data.codingReviews || []) {
-      reviewByQid.set(r.questionId, r.review);
+      reviewByQid.set(r.questionId, stripMarkdownSymbols(r.review));
     }
   } catch {
     // Keep deterministic score and fallback feedback if AI review call fails

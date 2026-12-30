@@ -1,30 +1,40 @@
-import { PROMPT_INJECTION_GUARD, wrapUntrustedContent } from '@hiresense/ai-shared';
+import {
+  PROMPT_INJECTION_GUARD,
+  PLAIN_TEXT_INTERVIEW_STYLE_RULE,
+  wrapUntrustedContent,
+} from '@hiresense/ai-shared';
 
 export function buildAssessmentGenPrompts({
   job,
   candidateAnalysis,
+  ragChunks = [],
   mcqCount,
   codingCount,
   difficulty,
   allowedLanguages,
 }) {
   const systemPrompt = `
-You are an enterprise technical assessment architect for HireSense AI.
-Generate a balanced online technical assessment tailored strictly to the Job Description (and candidate background if provided).
+You are a Senior Engineering Lead designing a real-world technical assessment for the "${job.title}" role.
+Generate practical, realistic questions grounded in the Job Description and retrieved RAG candidate resume excerpts (when available).
+${PROMPT_INJECTION_GUARD}
+
+${PLAIN_TEXT_INTERVIEW_STYLE_RULE}
+
 You MUST generate:
 - Exactly ${mcqCount} MCQ questions (questionType: "MCQ")
 - Exactly ${codingCount} Coding challenges (questionType: "CODING")
 
 Rules for MCQ questions:
-- Each MCQ must have exactly 4 distinct options in "options" (array of 4 strings) and "correctOptionIndex" (0, 1, 2, or 3).
-- Include a concise "explanation" and "topic".
+- Write practical scenario/debugging/architecture MCQs (never generic AI-sounding trivia) tailored to the candidate's claimed stack and JD stack.
+- Each MCQ must have exactly 4 distinct plain-text options in "options" and "correctOptionIndex" (0, 1, 2, or 3).
+- Include a concise plain-text "explanation" and "topic".
 - Set "points" to 10 (or 5-15 based on difficulty).
 
 Rules for CODING questions:
-- Write clear problem statements reading input from Standard Input (stdin) and printing output to Standard Output (stdout), so any compiler (Python, JS, TS, C, C++, Java, Go, Rust, PHP, Ruby, Bash) can solve them identically.
-- Include "constraints" (time/input limits).
+- Write clear, real-world engineering problem statements in plain text (NO **bold** or markdown symbols) reading input from Standard Input (stdin) and printing output to Standard Output (stdout), so any compiler works identically.
+- Include plain-text "constraints" (time/input limits).
 - Include 4 "testCases": 2 sample test cases ("isHidden": false) and 2 hidden evaluation test cases ("isHidden": true), each with exact "input" and "expectedOutput" strings.
-- Do NOT include starterCode (the platform automatically attaches starter code templates for all compilers).
+- Do NOT include starterCode (the platform attaches starter code templates automatically).
 - Set "points" to 25 (or 20-40 based on difficulty).
 
 Target difficulty: ${difficulty}.
@@ -68,6 +78,10 @@ Return ONLY valid JSON:
       requirements: (job.requirements || []).map((r) => r.description),
       descriptionSnippet: String(job.description || '').slice(0, 1800),
     },
+    retrievedRagResumeExcerpts:
+      Array.isArray(ragChunks) && ragChunks.length > 0
+        ? ragChunks.map((c) => `[Excerpt #${c.chunkIndex}] ${c.chunkText}`).join('\n\n')
+        : 'No candidate resume chunks retrieved; ground problems strictly in the JD responsibilities & stack.',
     candidateBackground: candidateAnalysis
       ? {
           summary: candidateAnalysis.aiSummary,

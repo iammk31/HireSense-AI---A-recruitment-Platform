@@ -5,7 +5,7 @@ import { ROLES, STAFF_ROLES, ADMIN_ROLES, HR_OPERATIONAL_ROLES } from './constan
 import { ToastProvider } from './context/ToastContext.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { SocketProvider } from './context/SocketContext.jsx';
-import { ProtectedRoute } from './components/layout/ProtectedRoute.jsx';
+import { ProtectedRoute, MasterRouteGuard } from './components/layout/ProtectedRoute.jsx';
 import { AppLayout } from './components/layout/AppLayout.jsx';
 
 import { LoginPage } from './pages/auth/LoginPage.jsx';
@@ -27,6 +27,7 @@ import { InterviewRoomPage } from './pages/InterviewRoomPage.jsx';
 import { AiAssessmentsPage } from './pages/AiAssessmentsPage.jsx';
 import { AnalyticsPage } from './pages/AnalyticsPage.jsx';
 import { TeamPage } from './pages/TeamPage.jsx';
+import { AdminMasterPage } from './pages/AdminMasterPage.jsx';
 import { SettingsPage } from './pages/SettingsPage.jsx';
 
 import { CandidateJobsPage } from './pages/candidate/CandidateJobsPage.jsx';
@@ -80,11 +81,46 @@ export function App() {
                     </ProtectedRoute>
                   }
                 >
-                  <Route path={APP_ROUTES.DASHBOARD} element={<DashboardPage />} />
-                  <Route path={APP_ROUTES.JOBS} element={<JobsPage />} />
-                  <Route path={APP_ROUTES.CANDIDATES} element={<CandidatesPage />} />
-                  <Route path={APP_ROUTES.CANDIDATE_DETAIL} element={<CandidateDetailPage />} />
-                  <Route path={APP_ROUTES.ANALYTICS} element={<AnalyticsPage />} />
+                  <Route
+                    path={APP_ROUTES.DASHBOARD}
+                    element={
+                      <MasterRouteGuard section="hr" masterKey="DASHBOARD">
+                        <DashboardPage />
+                      </MasterRouteGuard>
+                    }
+                  />
+                  <Route
+                    path={APP_ROUTES.JOBS}
+                    element={
+                      <MasterRouteGuard section="hr" masterKey="JOBS">
+                        <JobsPage />
+                      </MasterRouteGuard>
+                    }
+                  />
+                  <Route
+                    path={APP_ROUTES.CANDIDATES}
+                    element={
+                      <MasterRouteGuard section="hr" masterKey="CANDIDATES">
+                        <CandidatesPage />
+                      </MasterRouteGuard>
+                    }
+                  />
+                  <Route
+                    path={APP_ROUTES.CANDIDATE_DETAIL}
+                    element={
+                      <MasterRouteGuard section="hr" masterKey="CANDIDATES">
+                        <CandidateDetailPage />
+                      </MasterRouteGuard>
+                    }
+                  />
+                  <Route
+                    path={APP_ROUTES.ANALYTICS}
+                    element={
+                      <MasterRouteGuard section="hr" masterKey="ANALYTICS">
+                        <AnalyticsPage />
+                      </MasterRouteGuard>
+                    }
+                  />
                 </Route>
 
                 {/* HR-Only Operational Hiring Routes (Admin does NOT create JDs/interviews/screenings) */}
@@ -95,15 +131,57 @@ export function App() {
                     </ProtectedRoute>
                   }
                 >
-                  <Route path={APP_ROUTES.CREATE_JOB} element={<CreateEditJobPage />} />
-                  <Route path={APP_ROUTES.EDIT_JOB} element={<CreateEditJobPage />} />
-                  <Route path={APP_ROUTES.RESUME_SCREENING} element={<ResumeScreeningPage />} />
-                  <Route path={APP_ROUTES.ASSESSMENTS} element={<AiAssessmentsPage />} />
-                  <Route path={APP_ROUTES.VIDEO_INTERVIEWS} element={<VideoInterviewsPage />} />
-                  <Route path={APP_ROUTES.AI_INTERVIEWS} element={<AiInterviewsPage />} />
+                  <Route
+                    path={APP_ROUTES.CREATE_JOB}
+                    element={
+                      <MasterRouteGuard section="hr" masterKey="JOBS">
+                        <CreateEditJobPage />
+                      </MasterRouteGuard>
+                    }
+                  />
+                  <Route
+                    path={APP_ROUTES.EDIT_JOB}
+                    element={
+                      <MasterRouteGuard section="hr" masterKey="JOBS">
+                        <CreateEditJobPage />
+                      </MasterRouteGuard>
+                    }
+                  />
+                  <Route
+                    path={APP_ROUTES.RESUME_SCREENING}
+                    element={
+                      <MasterRouteGuard section="hr" masterKey="RESUME_SCREENING">
+                        <ResumeScreeningPage />
+                      </MasterRouteGuard>
+                    }
+                  />
+                  <Route
+                    path={APP_ROUTES.ASSESSMENTS}
+                    element={
+                      <MasterRouteGuard section="hr" masterKey="ASSESSMENTS">
+                        <AiAssessmentsPage />
+                      </MasterRouteGuard>
+                    }
+                  />
+                  <Route
+                    path={APP_ROUTES.VIDEO_INTERVIEWS}
+                    element={
+                      <MasterRouteGuard section="hr" masterKey="VIDEO_INTERVIEWS">
+                        <VideoInterviewsPage />
+                      </MasterRouteGuard>
+                    }
+                  />
+                  <Route
+                    path={APP_ROUTES.AI_INTERVIEWS}
+                    element={
+                      <MasterRouteGuard section="hr" masterKey="AI_INTERVIEWS">
+                        <AiInterviewsPage />
+                      </MasterRouteGuard>
+                    }
+                  />
                 </Route>
 
-                {/* Admin-Only Routes (Create Multiple HRs & Company Settings) */}
+                {/* Admin-Only Routes (Create Multiple HRs, Master Sidebar Control & Company Settings) */}
                 <Route
                   element={
                     <ProtectedRoute allowedRoles={ADMIN_ROLES}>
@@ -112,6 +190,7 @@ export function App() {
                   }
                 >
                   <Route path={APP_ROUTES.TEAM} element={<TeamPage />} />
+                  <Route path={APP_ROUTES.MASTER} element={<AdminMasterPage />} />
                   <Route path={APP_ROUTES.SETTINGS} element={<SettingsPage />} />
                 </Route>
 
@@ -123,14 +202,70 @@ export function App() {
                     </ProtectedRoute>
                   }
                 >
-                  <Route path={APP_ROUTES.CANDIDATE_JOBS} element={<CandidateJobsPage />} />
-                  <Route path={APP_ROUTES.CANDIDATE_RESUME} element={<CandidateResumePage />} />
-                  <Route path={APP_ROUTES.CANDIDATE_PROFILE} element={<CandidateProfilePage />} />
-                  <Route path={APP_ROUTES.CANDIDATE_APPLICATIONS} element={<CandidateApplicationsPage />} />
-                  <Route path={APP_ROUTES.CANDIDATE_TESTS} element={<CandidateTestsPage />} />
-                  <Route path={APP_ROUTES.CANDIDATE_TEST_RUNNER} element={<CandidateTestRunnerPage />} />
-                  <Route path={APP_ROUTES.CANDIDATE_INTERVIEWS} element={<CandidateInterviewsPage />} />
-                  <Route path={APP_ROUTES.CANDIDATE_INTERVIEW_BOT} element={<CandidateAiBotInterviewPage />} />
+                  <Route
+                    path={APP_ROUTES.CANDIDATE_JOBS}
+                    element={
+                      <MasterRouteGuard section="candidate" masterKey="OPEN_JDS">
+                        <CandidateJobsPage />
+                      </MasterRouteGuard>
+                    }
+                  />
+                  <Route
+                    path={APP_ROUTES.CANDIDATE_RESUME}
+                    element={
+                      <MasterRouteGuard section="candidate" masterKey="RESUME">
+                        <CandidateResumePage />
+                      </MasterRouteGuard>
+                    }
+                  />
+                  <Route
+                    path={APP_ROUTES.CANDIDATE_PROFILE}
+                    element={
+                      <MasterRouteGuard section="candidate" masterKey="PROFILE">
+                        <CandidateProfilePage />
+                      </MasterRouteGuard>
+                    }
+                  />
+                  <Route
+                    path={APP_ROUTES.CANDIDATE_APPLICATIONS}
+                    element={
+                      <MasterRouteGuard section="candidate" masterKey="APPLIED_JDS">
+                        <CandidateApplicationsPage />
+                      </MasterRouteGuard>
+                    }
+                  />
+                  <Route
+                    path={APP_ROUTES.CANDIDATE_TESTS}
+                    element={
+                      <MasterRouteGuard section="candidate" masterKey="ASSESSMENTS">
+                        <CandidateTestsPage />
+                      </MasterRouteGuard>
+                    }
+                  />
+                  <Route
+                    path={APP_ROUTES.CANDIDATE_TEST_RUNNER}
+                    element={
+                      <MasterRouteGuard section="candidate" masterKey="ASSESSMENTS">
+                        <CandidateTestRunnerPage />
+                      </MasterRouteGuard>
+                    }
+                  />
+                  <Route
+                    path={APP_ROUTES.CANDIDATE_INTERVIEWS}
+                    element={
+                      <MasterRouteGuard section="candidate" masterKey="AI_INTERVIEWS">
+                        <CandidateInterviewsPage />
+                      </MasterRouteGuard>
+                    }
+                  />
+                  <Route
+                    path={APP_ROUTES.CANDIDATE_INTERVIEW_BOT}
+                    element={
+                      <MasterRouteGuard section="candidate" masterKey="AI_INTERVIEWS">
+                        <CandidateAiBotInterviewPage />
+                      </MasterRouteGuard>
+                    }
+                  />
                 </Route>
 
                 {/* Live Video Interview Room (accessible to any authenticated participant registered on the link) */}

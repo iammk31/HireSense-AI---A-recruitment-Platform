@@ -13,6 +13,7 @@ const PUBLIC_PATHS = [
 
 const CANDIDATE_ALLOWED_PREFIXES = [
   '/api/v1/auth/',
+  '/api/v1/companies/sidebar-config',
   '/api/v1/jobs/portal',
   '/api/v1/candidates/portal',
   '/api/v1/ai/interviews/portal',
@@ -84,7 +85,8 @@ export function jwtAuthMiddleware(req, _res, next) {
       req.method !== 'GET' &&
       (req.path.startsWith('/api/v1/companies/members') ||
         (req.path.startsWith('/api/v1/companies/invitations') && !req.path.endsWith('/accept')) ||
-        req.path === '/api/v1/companies/settings');
+        req.path === '/api/v1/companies/settings' ||
+        req.path === '/api/v1/companies/sidebar-config');
     if (isAdminOnlyCompanyMutation && !ADMIN_ROLES.includes(req.user.role)) {
       return next(
         new ApiError(403, 'Only Company Admins can manage HR team accounts and settings', 'FORBIDDEN')

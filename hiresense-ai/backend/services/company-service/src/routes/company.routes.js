@@ -8,6 +8,7 @@ import {
   createMemberSchema,
   updateMemberRoleSchema,
   updateSettingsSchema,
+  updateSidebarConfigSchema,
 } from '../validators/company.validator.js';
 
 const router = Router();
@@ -29,6 +30,9 @@ router.post('/invitations/:token/accept', companyController.acceptInvitation);
 
 router.get('/settings', companyController.getSettings);
 router.patch('/settings', validateRequest(updateSettingsSchema), companyController.updateSettings);
+
+router.get('/sidebar-config', companyController.getSidebarConfig);
+router.patch('/sidebar-config', validateRequest(updateSidebarConfigSchema), companyController.updateSidebarConfig);
 
 router.post('/internal/batch', companyController.batchGetCompanies);
 

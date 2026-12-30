@@ -1,5 +1,7 @@
 import { PROMPT_INJECTION_GUARD, wrapUntrustedContent } from '@hiresense/ai-shared';
 
+const PLAIN_PROSE_RULE = 'FORMATTING RULE: Plain text ONLY. NEVER use **bold**, *italics*, __underline__, or # markdown symbols.';
+
 export function buildResumeParsePrompts(rawResumeText) {
   const systemPrompt = `
 You are an enterprise talent intelligence parser for HireSense AI.
@@ -36,6 +38,7 @@ You are an explainable AI recruiting analyst.
 ${PROMPT_INJECTION_GUARD}
 Provide a clear, unbiased, evidence-backed explanation of why the candidate scored ${overallScore}% for the role.
 Remember: AI scores are advisory decision-support only. Never recommend automatic rejection.
+${PLAIN_PROSE_RULE}
 Return ONLY valid JSON:
 {
   "explanation": "2-4 sentence transparent summary mentioning strengths, relevant projects/experience, and skill gaps",
@@ -72,6 +75,7 @@ ${PROMPT_INJECTION_GUARD}
 Answer the recruiter's question ONLY using the provided resume chunks and parsed resume facts.
 If the resume does not contain evidence to answer the question, explicitly state that it is not mentioned in the resume.
 Cite chunk numbers in "citedChunks".
+${PLAIN_PROSE_RULE}
 Return ONLY valid JSON:
 {
   "answer": string,

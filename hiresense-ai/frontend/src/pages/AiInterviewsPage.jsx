@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   Sparkles,
@@ -27,6 +28,11 @@ import { useToast } from '../context/ToastContext.jsx';
 import { StatusBadge } from '../components/common/StatusBadge.jsx';
 import { LoadingSkeleton } from '../components/common/LoadingSkeleton.jsx';
 
+const cleanPlainText = (text) =>
+  typeof text === 'string'
+    ? text.replace(/\*\*/g, '').replace(/__/g, '').replace(/(^|\s)\*([^*\n]{1,120})\*(?=[\s.,;:!?)]|$)/g, '$1$2')
+    : '';
+
 const CATEGORY_STYLE = {
   TECHNICAL: 'bg-indigo-100 text-indigo-700 border-indigo-200',
   SCENARIO: 'bg-amber-100 text-amber-800 border-amber-200',
@@ -38,10 +44,11 @@ export function AiInterviewsPage() {
   const { accessToken } = useAuth();
   const { showToast } = useToast();
   const queryClient = useQueryClient();
+  const [searchParams] = useSearchParams();
   const hrVideoRef = useRef(null);
 
-  const [jobId, setJobId] = useState('');
-  const [candidateId, setCandidateId] = useState('');
+  const [jobId, setJobId] = useState(() => searchParams.get('jobId') || '');
+  const [candidateId, setCandidateId] = useState(() => searchParams.get('candidateId') || '');
   const [interviewType, setInterviewType] = useState('MIXED');
   const [questionCount, setQuestionCount] = useState(6);
   const [mode, setMode] = useState('AI_BOT');
@@ -78,9 +85,15 @@ export function AiInterviewsPage() {
         questionCount: Number(questionCount),
       }),
     onSuccess: (res) => {
-      setDraftQuestions(res.data?.questions || []);
+      setDraftQuestions(
+        (res.data?.questions || []).map((q) => ({
+          ...q,
+          questionText: cleanPlainText(q.questionText),
+          rationale: cleanPlainText(q.rationale || ''),
+        }))
+      );
       showToast({
-        title: 'AI Bot questions generated from JD & Candidate Resume',
+        title: `RAG Interview Questions Ready (${res.data?.ragChunksUsed || 0} resume excerpts used)`,
         type: 'success',
       });
     },
@@ -777,7 +790,7 @@ export function AiInterviewsPage() {
                                 </span>
                               )}
                             </div>
-                            <p className="whitespace-pre-wrap leading-relaxed">{msg.text}</p>
+                            <p className="whitespace-pre-wrap leading-relaxed">{cleanPlainText(msg.text)}</p>
                           </div>
                         </div>
                       );

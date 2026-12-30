@@ -319,3 +319,62 @@ export async function findCompaniesByIds(companyIds) {
     },
   });
 }
+
+export const DEFAULT_SIDEBAR_CONFIG = {
+  hr: {
+    DASHBOARD: true,
+    JOBS: true,
+    CANDIDATES: true,
+    RESUME_SCREENING: true,
+    ASSESSMENTS: true,
+    VIDEO_INTERVIEWS: true,
+    AI_INTERVIEWS: true,
+    ANALYTICS: true,
+  },
+  candidate: {
+    OPEN_JDS: true,
+    APPLIED_JDS: true,
+    ASSESSMENTS: true,
+    AI_INTERVIEWS: true,
+    RESUME: true,
+    PROFILE: true,
+  },
+};
+
+function mergeSidebarConfig(raw) {
+  const cfg = raw && typeof raw === 'object' ? raw : {};
+  return {
+    hr: { ...DEFAULT_SIDEBAR_CONFIG.hr, ...(cfg.hr || {}) },
+    candidate: { ...DEFAULT_SIDEBAR_CONFIG.candidate, ...(cfg.candidate || {}) },
+  };
+}
+
+export async function getSidebarConfig(companyId) {
+  let settings = null;
+  if (companyId) {
+    settings = await getSettings(companyId);
+  } else {
+    settings = await prisma.companySettings.findFirst({
+      orderBy: { updatedAt: 'desc' },
+    });
+  }
+  return mergeSidebarConfig(settings?.sidebarConfig);
+}
+
+export async function updateSidebarConfig(companyId, input) {
+  if (!companyId) throw new ApiError(400, 'Company context required', 'NO_COMPANY');
+  const existing = await getSettings(companyId);
+  const current = mergeSidebarConfig(existing.sidebarConfig);
+  const nextConfig = {
+    hr: { ...current.hr, ...(input.hr || {}) },
+    candidate: { ...current.candidate, ...(input.candidate || {}) },
+  };
+
+  await prisma.companySettings.upsert({
+    where: { companyId },
+    update: { sidebarConfig: nextConfig },
+    create: { companyId, sidebarConfig: nextConfig },
+  });
+
+  return nextConfig;
+}

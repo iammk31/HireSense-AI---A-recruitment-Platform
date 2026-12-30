@@ -85,6 +85,7 @@ model CompanySettings {
   emailNotificationsEnabled Boolean  @default(true) @map("email_notifications_enabled")
   inAppNotificationsEnabled Boolean  @default(true) @map("in_app_notifications_enabled")
   dataRetentionDays         Int      @default(365) @map("data_retention_days")
+  sidebarConfig             Json?    @map("sidebar_config")
   createdAt                 DateTime @default(now()) @map("created_at")
   updatedAt                 DateTime @updatedAt @map("updated_at")
 

@@ -54,3 +54,10 @@ export const updateSettingsSchema = {
     dataRetentionDays: z.coerce.number().int().min(30).max(3650).optional(),
   }),
 };
+
+export const updateSidebarConfigSchema = {
+  body: z.object({
+    hr: z.record(z.boolean()).optional(),
+    candidate: z.record(z.boolean()).optional(),
+  }),
+};

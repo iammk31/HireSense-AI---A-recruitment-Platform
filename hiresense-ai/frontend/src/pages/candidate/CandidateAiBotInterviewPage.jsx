@@ -29,6 +29,14 @@ import { useToast } from '../../context/ToastContext.jsx';
 import { StatusBadge } from '../../components/common/StatusBadge.jsx';
 import { LoadingSkeleton } from '../../components/common/LoadingSkeleton.jsx';
 
+function cleanPlainText(text) {
+  if (typeof text !== 'string') return '';
+  return text
+    .replace(/\*\*/g, '')
+    .replace(/__/g, '')
+    .replace(/(^|\s)\*([^*\n]{1,120})\*(?=[\s.,;:!?)]|$)/g, '$1$2');
+}
+
 function formatTimer(totalSec) {
   const s = Math.max(0, Math.floor(totalSec));
   const mm = String(Math.floor(s / 60)).padStart(2, '0');
@@ -117,7 +125,7 @@ export function CandidateAiBotInterviewPage() {
       }
       try {
         window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
+        const utterance = new SpeechSynthesisUtterance(cleanPlainText(text));
         utterance.rate = 1.0;
         utterance.pitch = 1.02;
         utterance.onstart = () => setIsSpeaking(true);
@@ -159,7 +167,7 @@ export function CandidateAiBotInterviewPage() {
         streamRef.current = stream;
         if (videoRef.current) {
           videoRef.current.srcObject = stream;
-          await videoRef.current.play().catch(() => {});
+          await videoRef.current.play().catch(() => { });
         }
         setCameraReady(true);
         setCameraError('');
@@ -322,7 +330,7 @@ export function CandidateAiBotInterviewPage() {
                 offsetSeconds: getOffsetSeconds(),
                 message: 'Candidate face missing from camera frame',
               })
-              .catch(() => {});
+              .catch(() => { });
           }
           return;
         }
@@ -353,7 +361,7 @@ export function CandidateAiBotInterviewPage() {
               .then((r) => {
                 if (r?.data?.proctoringEvents) setProctoringLog(r.data.proctoringEvents);
               })
-              .catch(() => {});
+              .catch(() => { });
           }
           return;
         }
@@ -383,7 +391,7 @@ export function CandidateAiBotInterviewPage() {
                 offsetSeconds: getOffsetSeconds(),
                 message: 'Candidate drifted off-center of camera frame',
               })
-              .catch(() => {});
+              .catch(() => { });
           }
         } else {
           setFaceState({
@@ -428,17 +436,16 @@ export function CandidateAiBotInterviewPage() {
           setProctoringWarning(
             `Exam ABANDONED: Exceeded maximum ${d.maxTabSwitches} tab switches (${d.tabSwitchCount}/${d.maxTabSwitches}).`
           );
-          await stopAndUploadRecording(d.proctoringEvents).catch(() => {});
+          await stopAndUploadRecording(d.proctoringEvents).catch(() => { });
           stopMediaTracks();
           queryClient.invalidateQueries({ queryKey: ['portal-interview', interviewId] });
           queryClient.invalidateQueries({ queryKey: ['portal-interviews'] });
         } else {
           const remaining = d.maxTabSwitches - d.tabSwitchCount;
-          const warnMsg = `Tab switch ${d.tabSwitchCount}/${d.maxTabSwitches} recorded. ${
-            remaining === 0
-              ? 'FINAL WARNING: Next tab switch will ABANDON this interview!'
-              : `${remaining} allowed switch(es) left.`
-          }`;
+          const warnMsg = `Tab switch ${d.tabSwitchCount}/${d.maxTabSwitches} recorded. ${remaining === 0
+            ? 'FINAL WARNING: Next tab switch will ABANDON this interview!'
+            : `${remaining} allowed switch(es) left.`
+            }`;
           setProctoringWarning(warnMsg);
           showToast({
             title: `Tab Switch Warning (${d.tabSwitchCount}/${d.maxTabSwitches})`,
@@ -525,7 +532,7 @@ export function CandidateAiBotInterviewPage() {
       if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
         window.speechSynthesis.cancel();
       }
-      await stopAndUploadRecording().catch(() => {});
+      await stopAndUploadRecording().catch(() => { });
       const doneRes = await aiInterviewApi.completePortalInterview(interviewId);
       stopMediaTracks();
       return doneRes;
@@ -534,7 +541,7 @@ export function CandidateAiBotInterviewPage() {
       queryClient.invalidateQueries({ queryKey: ['portal-interview', interviewId] });
       queryClient.invalidateQueries({ queryKey: ['portal-interviews'] });
       showToast({
-        title: 'AI Video Interview saved to Cloudinary & evaluated!',
+        title: 'AI Video Interview saved & evaluated!',
         type: 'success',
       });
     },
@@ -634,8 +641,8 @@ export function CandidateAiBotInterviewPage() {
     faceState.status === 'CENTERED'
       ? 'border-emerald-400'
       : faceState.status === 'OFF_CENTER'
-      ? 'border-amber-400'
-      : 'border-rose-500';
+        ? 'border-amber-400'
+        : 'border-rose-500';
 
   return (
     <div className="max-w-6xl mx-auto space-y-5">
@@ -651,13 +658,12 @@ export function CandidateAiBotInterviewPage() {
         <div className="flex flex-wrap items-center gap-2">
           {!isFinished && (
             <span
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold ${
-                tabSwitchCount >= 3
-                  ? 'border-rose-300 bg-rose-50 text-rose-700'
-                  : tabSwitchCount > 0
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold ${tabSwitchCount >= 3
+                ? 'border-rose-300 bg-rose-50 text-rose-700'
+                : tabSwitchCount > 0
                   ? 'border-amber-300 bg-amber-50 text-amber-800'
                   : 'border-slate-200 bg-white text-slate-700'
-              }`}
+                }`}
             >
               <Eye className="h-3.5 w-3.5" />
               Tab Switches: {tabSwitchCount} / {maxTabSwitches}
@@ -672,11 +678,10 @@ export function CandidateAiBotInterviewPage() {
                 return !v;
               });
             }}
-            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
-              voiceOutputEnabled
-                ? 'border-indigo-200 bg-indigo-50 text-indigo-700'
-                : 'border-slate-200 bg-white text-slate-500'
-            }`}
+            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${voiceOutputEnabled
+              ? 'border-indigo-200 bg-indigo-50 text-indigo-700'
+              : 'border-slate-200 bg-white text-slate-500'
+              }`}
           >
             {voiceOutputEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
             {voiceOutputEnabled ? 'Bot Voice On' : 'Bot Voice Muted'}
@@ -690,9 +695,8 @@ export function CandidateAiBotInterviewPage() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
             <div
-              className={`h-12 w-12 rounded-2xl bg-indigo-500/30 border border-indigo-400/40 flex items-center justify-center ${
-                isSpeaking ? 'ring-4 ring-emerald-400/50 animate-pulse' : ''
-              }`}
+              className={`h-12 w-12 rounded-2xl bg-indigo-500/30 border border-indigo-400/40 flex items-center justify-center ${isSpeaking ? 'ring-4 ring-emerald-400/50 animate-pulse' : ''
+                }`}
             >
               <Bot className="h-6 w-6 text-indigo-200" />
             </div>
@@ -819,13 +823,12 @@ export function CandidateAiBotInterviewPage() {
                     {/* Face Count & Center Pill */}
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
                       <span
-                        className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold backdrop-blur ${
-                          faceState.status === 'CENTERED'
-                            ? 'bg-emerald-500/85 text-white'
-                            : faceState.status === 'OFF_CENTER'
+                        className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold backdrop-blur ${faceState.status === 'CENTERED'
+                          ? 'bg-emerald-500/85 text-white'
+                          : faceState.status === 'OFF_CENTER'
                             ? 'bg-amber-500/90 text-slate-950'
                             : 'bg-rose-600/90 text-white'
-                        }`}
+                          }`}
                       >
                         {faceState.status === 'CENTERED' ? (
                           <ShieldCheck className="h-3.5 w-3.5" />
@@ -835,12 +838,12 @@ export function CandidateAiBotInterviewPage() {
                         {faceState.status === 'CENTERED'
                           ? 'Centered · 1 Face'
                           : faceState.status === 'MULTIPLE_FACES'
-                          ? `${faceState.faceCount} People Detected!`
-                          : faceState.status === 'NO_FACE'
-                          ? 'No Face'
-                          : faceState.status === 'OFF_CENTER'
-                          ? 'Center Your Face'
-                          : 'Loading AI Proctor...'}
+                            ? `${faceState.faceCount} People Detected!`
+                            : faceState.status === 'NO_FACE'
+                              ? 'No Face'
+                              : faceState.status === 'OFF_CENTER'
+                                ? 'Center Your Face'
+                                : 'Loading AI Proctor...'}
                       </span>
                     </div>
                   </>
@@ -854,13 +857,12 @@ export function CandidateAiBotInterviewPage() {
                     <Video className="h-3.5 w-3.5 text-indigo-400" /> Live AI Proctoring Status
                   </p>
                   <p
-                    className={`rounded-lg px-2.5 py-1.5 font-medium ${
-                      faceState.status === 'CENTERED'
-                        ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
-                        : faceState.status === 'OFF_CENTER'
+                    className={`rounded-lg px-2.5 py-1.5 font-medium ${faceState.status === 'CENTERED'
+                      ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+                      : faceState.status === 'OFF_CENTER'
                         ? 'bg-amber-500/15 text-amber-200 border border-amber-500/30'
                         : 'bg-rose-500/15 text-rose-200 border border-rose-500/30'
-                    }`}
+                      }`}
                   >
                     {faceState.message}
                   </p>
@@ -938,17 +940,15 @@ export function CandidateAiBotInterviewPage() {
                       return (
                         <div key={msg.id} className={`flex ${isBot ? 'justify-start' : 'justify-end'}`}>
                           <div
-                            className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm shadow-sm ${
-                              isBot
-                                ? 'bg-white border border-slate-200 text-slate-800'
-                                : 'bg-indigo-600 text-white'
-                            }`}
+                            className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm shadow-sm ${isBot
+                              ? 'bg-white border border-slate-200 text-slate-800'
+                              : 'bg-indigo-600 text-white'
+                              }`}
                           >
                             <div className="flex items-center justify-between gap-3 mb-1">
                               <span
-                                className={`text-[11px] font-bold flex items-center gap-1.5 ${
-                                  isBot ? 'text-indigo-700' : 'text-indigo-100'
-                                }`}
+                                className={`text-[11px] font-bold flex items-center gap-1.5 ${isBot ? 'text-indigo-700' : 'text-indigo-100'
+                                  }`}
                               >
                                 {isBot && <Bot className="h-3.5 w-3.5" />}
                                 {msg.speaker}
@@ -969,7 +969,7 @@ export function CandidateAiBotInterviewPage() {
                                 </button>
                               )}
                             </div>
-                            <p className="whitespace-pre-wrap leading-relaxed">{msg.text}</p>
+                            <p className="whitespace-pre-wrap leading-relaxed">{cleanPlainText(msg.text)}</p>
                           </div>
                         </div>
                       );
@@ -1038,11 +1038,10 @@ export function CandidateAiBotInterviewPage() {
                               disabled={cameraBlockedAnswering}
                               onClick={toggleVoiceInput}
                               title={isListening ? 'Stop microphone dictation' : 'Speak answer via microphone'}
-                              className={`p-3 rounded-xl border transition shrink-0 disabled:opacity-50 ${
-                                isListening
-                                  ? 'bg-rose-600 border-rose-600 text-white animate-pulse'
-                                  : 'bg-slate-50 border-slate-300 text-slate-700 hover:bg-slate-100'
-                              }`}
+                              className={`p-3 rounded-xl border transition shrink-0 disabled:opacity-50 ${isListening
+                                ? 'bg-rose-600 border-rose-600 text-white animate-pulse'
+                                : 'bg-slate-50 border-slate-300 text-slate-700 hover:bg-slate-100'
+                                }`}
                             >
                               {isListening ? <MicOff className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
                             </button>

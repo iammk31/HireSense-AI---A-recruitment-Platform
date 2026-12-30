@@ -13,6 +13,7 @@ import {
   createEmbeddingClient,
   extractDocumentWithMetadata,
   chunkText,
+  stripMarkdownSymbols,
 } from '@hiresense/ai-shared';
 import { prisma } from '../config/prisma.js';
 import { env } from '../config/env.js';
@@ -555,14 +556,60 @@ export async function askCandidateRag(companyId, candidateId, question) {
 
   const citedText = chunks
     .filter((c) => result.data.citedChunks.includes(c.chunkIndex))
-    .map((c) => ({ chunkIndex: c.chunkIndex, excerpt: c.chunkText.slice(0, 260) }));
+    .map((c) => ({ chunkIndex: c.chunkIndex, excerpt: stripMarkdownSymbols(c.chunkText.slice(0, 260)) }));
 
   return {
     question,
-    answer: result.data.answer,
+    answer: stripMarkdownSymbols(result.data.answer),
     groundedInResume: result.data.groundedInResume,
     citations: citedText,
     modelUsed: result.model,
+  };
+}
+
+export async function getCandidateRagContext(companyId, candidateId, { query, topK = 6 }) {
+  const analysis = await prisma.resumeAnalysis.findFirst({
+    where: { companyId, candidateId },
+    include: { skills: true },
+    orderBy: { createdAt: 'desc' },
+  });
+
+  const [queryVector] = await tryEmbedTexts([query]);
+  let retrievedChunks = await retrieveRelevantResumeChunks({
+    companyId,
+    candidateId,
+    queryVector,
+    topK,
+  });
+
+  // Fallback: synthesize grounded excerpts from structured profile if vector table is empty
+  if ((!retrievedChunks || retrievedChunks.length === 0) && analysis?.structuredProfile) {
+    const p = analysis.structuredProfile;
+    const synth = [];
+    if (analysis.aiSummary) synth.push(`Summary: ${analysis.aiSummary}`);
+    if (Array.isArray(p.experience)) {
+      p.experience.slice(0, 4).forEach((e) => {
+        synth.push(`Experience at ${e.company} as ${e.role} (${e.duration || ''}): ${(e.highlights || []).join('; ')}`);
+      });
+    }
+    if (Array.isArray(p.projects)) {
+      p.projects.slice(0, 4).forEach((pr) => {
+        synth.push(`Project ${pr.name}: ${pr.description} (Tech: ${(pr.technologies || []).join(', ')})`);
+      });
+    }
+    if (Array.isArray(p.technicalSkills) && p.technicalSkills.length > 0) {
+      synth.push(`Skills: ${p.technicalSkills.join(', ')}`);
+    }
+    retrievedChunks = synth.map((chunkText, idx) => ({ chunkIndex: idx + 1, chunkText }));
+  }
+
+  return {
+    analysis,
+    retrievedChunks: (retrievedChunks || []).map((c) => ({
+      chunkIndex: c.chunkIndex,
+      chunkText: c.chunkText,
+      similarity: c.similarity ?? null,
+    })),
   };
 }
 
