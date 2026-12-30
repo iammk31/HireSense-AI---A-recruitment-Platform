@@ -19,6 +19,10 @@ export const candidateApi = {
   },
   getDownloadUrl: (candidateId, resumeId) =>
     `${API_CONFIG.BASE_URL}${API_CONFIG.CANDIDATES.DOWNLOAD_RESUME(candidateId, resumeId)}`,
+  downloadResume: (candidateId, resumeId) =>
+    axiosClient.get(API_CONFIG.CANDIDATES.DOWNLOAD_RESUME(candidateId, resumeId), {
+      responseType: 'blob',
+    }),
   updateApplicationStatus: (applicationId, payload) =>
     axiosClient.patch(API_CONFIG.CANDIDATES.UPDATE_APPLICATION_STATUS(applicationId), payload).then((r) => r.data),
   getActivity: (candidateId) =>

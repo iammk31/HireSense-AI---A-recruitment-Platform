@@ -11,7 +11,7 @@ import {
 } from '@hiresense/backend-shared';
 import { prisma } from '../config/prisma.js';
 import { env } from '../config/env.js';
-import { uploadResumeFile, getResumeDownloadInfo, readStoredResumeBuffer } from './storage.service.js';
+import { uploadResumeFile, readStoredResumeBuffer } from './storage.service.js';
 
 const PORTAL_COMPANY_ID = '00000000-0000-0000-0000-000000000000';
 
@@ -283,7 +283,21 @@ export async function getResumeDownload(companyId, candidateId, resumeId) {
     where: { id: resumeId, candidateId, companyId },
   });
   if (!resume) throw new ApiError(404, 'Resume not found', 'RESUME_NOT_FOUND');
-  return getResumeDownloadInfo(resume);
+
+  try {
+    const buffer = await readStoredResumeBuffer(resume);
+    return {
+      buffer,
+      mimeType: resume.mimeType || 'application/pdf',
+      fileName: resume.originalFileName || 'resume.pdf',
+    };
+  } catch (err) {
+    throw new ApiError(
+      404,
+      `Resume file could not be loaded: ${err.message}`,
+      'RESUME_FILE_NOT_FOUND'
+    );
+  }
 }
 
 export async function updateApplicationStatus(companyId, applicationId, userId, input, correlationId) {
@@ -632,12 +646,21 @@ export async function getPortalResumeDownload(userId) {
   if (!profile || !profile.fileUrl) {
     throw new ApiError(404, 'No resume uploaded yet', 'RESUME_NOT_FOUND');
   }
-  return getResumeDownloadInfo({
-    storageProvider: profile.storageProvider || 'LOCAL',
-    storageKey: profile.storageKey,
-    fileUrl: profile.fileUrl,
-    originalFileName: profile.originalFileName || 'resume.pdf',
-  });
+
+  try {
+    const buffer = await readStoredResumeBuffer(profile);
+    return {
+      buffer,
+      mimeType: profile.mimeType || 'application/pdf',
+      fileName: profile.originalFileName || 'resume.pdf',
+    };
+  } catch (err) {
+    throw new ApiError(
+      404,
+      `Resume file could not be loaded: ${err.message}`,
+      'RESUME_FILE_NOT_FOUND'
+    );
+  }
 }
 
 export async function applyToJob({ userId, email, jobId, file, correlationId }) {

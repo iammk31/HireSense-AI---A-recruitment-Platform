@@ -64,8 +64,9 @@ export function CandidatesPage() {
             </span>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Candidates</h1>
             <p className="text-sm text-indigo-100/85">
-              Click any candidate below to open their full workspace — manage hiring stages, review OCR
-              insights, assign AI tests &amp; video interviews, and download resumes.
+              Click any candidate below to open their full workspace — review Resume OCR insights,
+              Assessment results &amp; code submissions, AI Interview reports &amp; recordings, and
+              manage hiring stages in one place.
             </p>
           </div>
 

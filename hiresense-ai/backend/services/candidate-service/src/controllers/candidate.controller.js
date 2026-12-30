@@ -2,6 +2,13 @@ import { ApiResponse, asyncHandler } from '@hiresense/backend-shared';
 import * as candidateService from '../services/candidate.service.js';
 import { verifyMagicBytes } from '../middleware/upload.middleware.js';
 
+function sendResumeAttachment(res, file) {
+  const safeName = String(file.fileName || 'resume.pdf').replace(/["\r\n\\]/g, '_');
+  res.setHeader('Content-Type', file.mimeType || 'application/pdf');
+  res.setHeader('Content-Disposition', `attachment; filename="${safeName}"`);
+  return res.send(file.buffer);
+}
+
 export const listCandidates = asyncHandler(async (req, res) => {
   const result = await candidateService.listCandidates(req.authContext.companyId, req.query);
   return ApiResponse.success(res, result.items, 'Candidates retrieved', 200, result.meta);
@@ -46,15 +53,12 @@ export const uploadResumes = asyncHandler(async (req, res) => {
 });
 
 export const downloadResume = asyncHandler(async (req, res) => {
-  const info = await candidateService.getResumeDownload(
+  const file = await candidateService.getResumeDownload(
     req.authContext.companyId,
     req.params.candidateId,
     req.params.resumeId
   );
-  if (info.mode === 'redirect') {
-    return res.redirect(info.url);
-  }
-  return res.download(info.filePath, info.fileName);
+  return sendResumeAttachment(res, file);
 });
 
 export const updateApplicationStatus = asyncHandler(async (req, res) => {
@@ -137,11 +141,8 @@ export const uploadPortalResume = asyncHandler(async (req, res) => {
 });
 
 export const downloadPortalResume = asyncHandler(async (req, res) => {
-  const info = await candidateService.getPortalResumeDownload(req.authContext.userId);
-  if (info.mode === 'redirect') {
-    return res.redirect(info.url);
-  }
-  return res.download(info.filePath, info.fileName);
+  const file = await candidateService.getPortalResumeDownload(req.authContext.userId);
+  return sendResumeAttachment(res, file);
 });
 
 export const listPortalApplications = asyncHandler(async (req, res) => {

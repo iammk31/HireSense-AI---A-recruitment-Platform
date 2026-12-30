@@ -1,21 +1,22 @@
 import { useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   Sparkles,
   Code2,
-  CheckCircle2,
   Send,
   ClipboardList,
   Trash2,
   SlidersHorizontal,
-  Award,
-  Clock,
   Terminal,
+  ArrowRight,
+  Users,
+  Clock,
 } from 'lucide-react';
 import { jobApi } from '../api/jobApi.js';
 import { candidateApi } from '../api/candidateApi.js';
 import { aiInterviewApi } from '../api/aiInterviewApi.js';
+import { APP_ROUTES } from '../constants/routes.js';
 import { useToast } from '../context/ToastContext.jsx';
 import { StatusBadge } from '../components/common/StatusBadge.jsx';
 import { LoadingSkeleton } from '../components/common/LoadingSkeleton.jsx';
@@ -48,7 +49,6 @@ export function AiAssessmentsPage() {
     'sql',
   ]);
   const [draftQuestions, setDraftQuestions] = useState([]);
-  const [activeAssessmentId, setActiveAssessmentId] = useState('');
 
   useEffect(() => {
     const qJob = searchParams.get('jobId');
@@ -57,7 +57,10 @@ export function AiAssessmentsPage() {
     if (qCand) setCandidateId(qCand);
   }, [searchParams]);
 
-  const { data: jobsRes } = useQuery({ queryKey: ['jobs', { limit: 100 }], queryFn: () => jobApi.list({ limit: 100 }) });
+  const { data: jobsRes } = useQuery({
+    queryKey: ['jobs', { limit: 100 }],
+    queryFn: () => jobApi.list({ limit: 100 }),
+  });
   const { data: candidatesRes } = useQuery({
     queryKey: ['candidates', { limit: 100 }],
     queryFn: () => candidateApi.list({ limit: 100 }),
@@ -70,20 +73,15 @@ export function AiAssessmentsPage() {
     queryKey: ['hr-assessments'],
     queryFn: () => aiInterviewApi.listAssessments({ limit: 50 }),
   });
-  const { data: activeAssessmentRes } = useQuery({
-    queryKey: ['hr-assessment', activeAssessmentId],
-    queryFn: () => aiInterviewApi.getAssessmentById(activeAssessmentId),
-    enabled: Boolean(activeAssessmentId),
-  });
 
   const languages = langsRes?.data || [];
   const jobs = jobsRes?.data || [];
   const candidates = candidatesRes?.data || [];
   const assessments = assessmentsRes?.data || [];
-  const activeAssessment = activeAssessmentRes?.data;
 
-  const pendingCount = assessments.filter((a) => a.status === 'ASSIGNED' || a.status === 'IN_PROGRESS').length;
-  const evaluatedCount = assessments.filter((a) => a.status === 'EVALUATED').length;
+  const pendingCount = assessments.filter(
+    (a) => a.status === 'ASSIGNED' || a.status === 'IN_PROGRESS'
+  ).length;
 
   const filteredCandidates = jobId
     ? [...candidates].sort((a, b) => {
@@ -131,13 +129,15 @@ export function AiAssessmentsPage() {
         questions: draftQuestions,
       });
     },
-    onSuccess: (res) => {
+    onSuccess: () => {
       setDraftQuestions([]);
-      setActiveAssessmentId(res.data.id);
       queryClient.invalidateQueries({ queryKey: ['hr-assessments'] });
+      if (candidateId) {
+        queryClient.invalidateQueries({ queryKey: ['candidate-assessments', candidateId] });
+      }
       showToast({
         title: 'Test assigned to candidate',
-        message: 'It is now visible on the Candidate Portal.',
+        message: 'Results will appear inside that Candidate profile once submitted.',
         type: 'success',
       });
     },
@@ -165,7 +165,9 @@ export function AiAssessmentsPage() {
               AI Assessments (MCQ + Coding Compiler)
             </h1>
             <p className="text-sm text-indigo-100/85">
-              Generate role-tailored MCQ and coding tests from any JD, then assign them directly to candidates&apos; portals.
+              Generate role-tailored MCQ and coding tests from any JD, then assign them directly to
+              candidates&apos; portals. Inspect all assessment scores and code submissions inside the
+              Candidates section.
             </p>
           </div>
 
@@ -178,10 +180,12 @@ export function AiAssessmentsPage() {
               <p className="text-lg font-extrabold leading-none">{pendingCount}</p>
               <p className="text-[11px] text-indigo-200 mt-1">Pending</p>
             </div>
-            <div className="rounded-2xl bg-emerald-500/20 border border-emerald-300/30 px-4 py-2.5 text-center min-w-[90px]">
-              <p className="text-lg font-extrabold leading-none text-emerald-200">{evaluatedCount}</p>
-              <p className="text-[11px] text-emerald-100 mt-1">Evaluated</p>
-            </div>
+            <Link
+              to={APP_ROUTES.CANDIDATES}
+              className="inline-flex items-center gap-2 rounded-2xl bg-white text-slate-900 hover:bg-indigo-50 px-4 py-3 text-xs sm:text-sm font-bold shadow-md transition"
+            >
+              <Users className="h-4 w-4 text-indigo-600" /> View Results in Candidates
+            </Link>
           </div>
         </div>
       </div>
@@ -190,8 +194,10 @@ export function AiAssessmentsPage() {
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-base font-bold text-slate-900">Generate & Assign AI Test</h2>
-            <p className="text-xs text-slate-500">Select a JD and candidate, configure question mix, then preview and assign.</p>
+            <h2 className="text-base font-bold text-slate-900">Generate &amp; Assign AI Test</h2>
+            <p className="text-xs text-slate-500">
+              Select a JD and candidate, configure question mix, then preview and assign.
+            </p>
           </div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 border border-indigo-100 px-3 py-1 text-xs font-semibold text-indigo-700">
             <Terminal className="h-3.5 w-3.5" /> {selectedLangs.length} Compilers Active
@@ -200,7 +206,9 @@ export function AiAssessmentsPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
           <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1">Target Job Description (JD)</label>
+            <label className="block text-xs font-semibold text-slate-600 mb-1">
+              Target Job Description (JD)
+            </label>
             <select
               value={jobId}
               onChange={(e) => setJobId(e.target.value)}
@@ -235,7 +243,9 @@ export function AiAssessmentsPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1">Assessment Title</label>
+            <label className="block text-xs font-semibold text-slate-600 mb-1">
+              Assessment Title
+            </label>
             <input
               value={title}
               onChange={(e) => setTitle(e.target.value)}
@@ -258,7 +268,9 @@ export function AiAssessmentsPage() {
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1">Coding Problems</label>
+            <label className="block text-xs font-semibold text-slate-600 mb-1">
+              Coding Problems
+            </label>
             <input
               type="number"
               min={0}
@@ -282,7 +294,9 @@ export function AiAssessmentsPage() {
             </select>
           </div>
           <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1">Duration (mins)</label>
+            <label className="block text-xs font-semibold text-slate-600 mb-1">
+              Duration (mins)
+            </label>
             <input
               type="number"
               min={10}
@@ -306,7 +320,9 @@ export function AiAssessmentsPage() {
         <div className="rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-slate-700">
-              Coding Compilers Enabled: <strong>{selectedLangs.length}</strong> of {languages.length || 12} (JS, TS, Python, C, C++, Java, Go, Rust, PHP, Ruby, Bash, SQL)
+              Coding Compilers Enabled: <strong>{selectedLangs.length}</strong> of{' '}
+              {languages.length || 12} (JS, TS, Python, C, C++, Java, Go, Rust, PHP, Ruby, Bash,
+              SQL)
             </span>
             <button
               type="button"
@@ -376,10 +392,17 @@ export function AiAssessmentsPage() {
 
             <div className="space-y-3 max-h-[460px] overflow-y-auto pr-1">
               {draftQuestions.map((q, idx) => (
-                <div key={idx} className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2 text-sm">
+                <div
+                  key={idx}
+                  className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2 text-sm"
+                >
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 uppercase">
-                      {q.questionType === 'CODING' ? <Code2 className="h-3.5 w-3.5" /> : <ClipboardList className="h-3.5 w-3.5" />}
+                      {q.questionType === 'CODING' ? (
+                        <Code2 className="h-3.5 w-3.5" />
+                      ) : (
+                        <ClipboardList className="h-3.5 w-3.5" />
+                      )}
                       Q{idx + 1} · {q.questionType} · {q.difficulty} · {q.points} pts
                     </span>
                     <button
@@ -410,10 +433,14 @@ export function AiAssessmentsPage() {
                   )}
                   {q.questionType === 'CODING' && (
                     <div className="text-xs text-slate-600 space-y-1">
-                      {q.constraints && <p><span className="font-semibold">Constraints:</span> {q.constraints}</p>}
+                      {q.constraints && (
+                        <p>
+                          <span className="font-semibold">Constraints:</span> {q.constraints}
+                        </p>
+                      )}
                       <p>
-                        <span className="font-semibold">Test Cases:</span> {q.testCases?.length || 0} (
-                        {q.testCases?.filter((t) => !t.isHidden).length || 0} sample,{' '}
+                        <span className="font-semibold">Test Cases:</span> {q.testCases?.length || 0}{' '}
+                        ({q.testCases?.filter((t) => !t.isHidden).length || 0} sample,{' '}
                         {q.testCases?.filter((t) => t.isHidden).length || 0} hidden)
                       </p>
                     </div>
@@ -425,141 +452,58 @@ export function AiAssessmentsPage() {
         )}
       </div>
 
-      {/* Assigned Assessments & Inspector */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-3">
-          <h2 className="text-sm font-bold text-slate-900">Assigned Tests ({assessments.length})</h2>
-          {listLoading ? (
-            <LoadingSkeleton rows={3} />
-          ) : assessments.length === 0 ? (
-            <p className="text-xs text-slate-500 py-8 text-center">No assessments assigned yet.</p>
-          ) : (
-            <div className="space-y-2.5 max-h-[540px] overflow-y-auto pr-1">
-              {assessments.map((a) => (
-                <button
-                  key={a.id}
-                  type="button"
-                  onClick={() => setActiveAssessmentId(a.id)}
-                  className={`w-full text-left rounded-xl border p-3.5 transition ${
-                    activeAssessmentId === a.id
-                      ? 'border-indigo-500 bg-indigo-50/70 shadow-sm'
-                      : 'border-slate-200 hover:bg-slate-50'
-                  }`}
-                >
-                  <p className="text-sm font-bold text-slate-900 truncate">{a.title}</p>
-                  <p className="text-xs text-slate-500 truncate mt-0.5">
-                    {a.candidateEmail || a.candidateId.slice(0, 8)} · {a.job?.title || 'Job'}
-                  </p>
-                  <div className="mt-2.5 flex items-center justify-between">
+      {/* Dispatch Queue — Results are shown inside the Candidate Section */}
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h2 className="text-base font-bold text-slate-900">
+              Dispatched Assessments ({assessments.length})
+            </h2>
+            <p className="text-xs text-slate-500">
+              All candidate scores, MCQ answers, source code submissions, and AI reviews are shown inside the Candidate section.
+            </p>
+          </div>
+          <Link
+            to={APP_ROUTES.CANDIDATES}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 text-xs font-bold text-indigo-700 transition"
+          >
+            Open Candidates Section <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+
+        {listLoading ? (
+          <LoadingSkeleton rows={3} />
+        ) : assessments.length === 0 ? (
+          <p className="text-xs text-slate-500 py-8 text-center">No assessments assigned yet.</p>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            {assessments.map((a) => (
+              <div
+                key={a.id}
+                className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col justify-between gap-3"
+              >
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-sm font-bold text-slate-900 truncate">{a.title}</p>
                     <StatusBadge status={a.status} />
-                    {typeof a.totalScore === 'number' && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700">
-                        <Award className="h-3 w-3" /> {a.totalScore}%
-                      </span>
-                    )}
                   </div>
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-
-        <div className="lg:col-span-2 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          {!activeAssessment ? (
-            <div className="py-14 text-center text-slate-500 space-y-2">
-              <CheckCircle2 className="h-10 w-10 mx-auto text-slate-300" />
-              <p className="text-sm font-medium text-slate-700">Select an assigned test to inspect</p>
-              <p className="text-xs text-slate-400">
-                View MCQ answers, candidate source code, compiler test-case results, and AI code reviews.
-              </p>
-            </div>
-          ) : (
-            <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
-                <div>
-                  <h2 className="text-lg font-bold text-slate-900">{activeAssessment.title}</h2>
-                  <p className="text-xs text-slate-500 flex items-center gap-2 mt-0.5">
-                    <span>{activeAssessment.candidateEmail || activeAssessment.candidateId}</span>
-                    <span>·</span>
-                    <span className="inline-flex items-center gap-1">
-                      <Clock className="h-3 w-3" /> {activeAssessment.durationMinutes} mins
-                    </span>
+                  <p className="text-xs text-slate-500 truncate">{a.job?.title || 'Job Role'}</p>
+                  <p className="text-[11px] text-slate-400 inline-flex items-center gap-1">
+                    <Clock className="h-3 w-3" /> {a.durationMinutes} mins ·{' '}
+                    {new Date(a.createdAt).toLocaleDateString()}
                   </p>
                 </div>
-                <div className="flex items-center gap-2">
-                  <StatusBadge status={activeAssessment.status} />
-                  {typeof activeAssessment.totalScore === 'number' && (
-                    <span className="rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white">
-                      Total: {activeAssessment.totalScore}%
-                    </span>
-                  )}
-                </div>
-              </div>
 
-              {activeAssessment.aiFeedback && (
-                <div className="rounded-xl bg-gradient-to-r from-indigo-50 to-slate-50 border border-indigo-200 p-4 text-xs space-y-1">
-                  <p className="font-bold text-indigo-900">
-                    AI Evaluation Summary (MCQ: {activeAssessment.mcqScore ?? '—'}% | Coding:{' '}
-                    {activeAssessment.codingScore ?? '—'}%)
-                  </p>
-                  <p className="text-indigo-800 leading-relaxed">{activeAssessment.aiFeedback}</p>
-                </div>
-              )}
-
-              <div className="space-y-3">
-                {(activeAssessment.questions || []).map((q) => {
-                  const sub = q.submission;
-                  return (
-                    <div key={q.id} className="rounded-xl border border-slate-200 p-4 text-xs space-y-2">
-                      <div className="flex items-center justify-between">
-                        <span className="font-bold text-indigo-700 uppercase">
-                          Q{q.orderIndex} · {q.questionType} ({q.points} pts)
-                        </span>
-                        {sub && (
-                          <span className="font-bold text-emerald-700">
-                            Earned: {sub.scoreEarned ?? 0}/{q.points}
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-sm font-semibold text-slate-900">{q.questionText}</p>
-                      {q.questionType === 'MCQ' && sub && (
-                        <p className="text-slate-600">
-                          Candidate chose:{' '}
-                          <strong>Option {String.fromCharCode(65 + (sub.selectedOptionIndex ?? 0))}</strong> (
-                          {sub.isCorrect
-                            ? 'Correct'
-                            : `Incorrect — Correct: ${String.fromCharCode(65 + (q.correctOptionIndex ?? 0))}`}
-                          )
-                        </p>
-                      )}
-                      {q.questionType === 'CODING' && sub && (
-                        <div className="space-y-2">
-                          <p className="text-slate-600">
-                            Language: <strong>{sub.language || '—'}</strong> · Passed{' '}
-                            <strong>
-                              {sub.passedTestCases ?? 0}/{sub.totalTestCases ?? 0}
-                            </strong>{' '}
-                            test cases
-                          </p>
-                          {sub.sourceCode && (
-                            <pre className="rounded-xl bg-slate-950 text-slate-100 p-3.5 overflow-x-auto text-[11px]">
-                              {sub.sourceCode}
-                            </pre>
-                          )}
-                          {sub.aiCodeReview && (
-                            <p className="text-indigo-800 bg-indigo-50 border border-indigo-100 rounded-lg p-2.5">
-                              {sub.aiCodeReview}
-                            </p>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
+                <Link
+                  to={`/candidates/${a.candidateId}?tab=assessments&assessmentId=${a.id}`}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-indigo-200 bg-white hover:bg-indigo-50 px-3 py-2 text-xs font-bold text-indigo-700 transition"
+                >
+                  View Result in Candidate Profile <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
               </div>
-            </div>
-          )}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
